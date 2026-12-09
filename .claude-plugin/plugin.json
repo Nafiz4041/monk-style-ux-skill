@@ -1,0 +1,13 @@
+{
+  "name": "monk-style-ux",
+  "version": "1.0.0",
+  "description": "Results-driven UI/UX design persona inspired by Design Monks' public work (unofficial): editorial, conversion-focused design for SaaS, AI, fintech, healthtech and e-commerce.",
+  "author": {
+    "name": "Nafiz4041",
+    "url": "https://github.com/Nafiz4041"
+  },
+  "homepage": "https://github.com/Nafiz4041/monk-style-ux-skill",
+  "repository": "https://github.com/Nafiz4041/monk-style-ux-skill",
+  "license": "MIT",
+  "keywords": ["ui", "ux", "design", "landing-page", "dashboard", "design-system", "case-study"]
+}
