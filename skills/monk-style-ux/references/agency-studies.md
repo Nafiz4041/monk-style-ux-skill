@@ -205,3 +205,23 @@ Corporate websites for Bangladeshi groups (Daffodil, BRAC University, Joules Pow
 - Corporate = big blue/teal photo heroes, clear nav, news grids.
 - Strong illustration culture: comic series (IDLC), flat vector landscapes of Bangladesh, cricket illustrations,
   character design, menu/pizza-box illustration (Salt), retro travel posters (St Kitts).
+
+---
+
+## Immersive 3D & interactive web study (2026-12-19), Awwwards
+
+**What was studied:**
+- The **93 latest Sites of the Day** and the **30 Sites of the Year**: 123 sites, with each one's listed interactions, colour palette and technology.
+- **Lusion** and **Igloo Inc**, opened live and scrolled.
+
+Key studios behind them:
+- Active Theory, Lusion, abeto, Immersive Garden, Resn, Monks, Merci Michel, makemepulse
+- Obys, Locomotive, Studio Freight, Emotion Agency, The First The Last, OFF+BRAND
+- Bruno Simon, Jesper Landberg
+
+**Findings:**
+- 63% of the recent winners use 3D/WebGL; GSAP is in 55%. Scroll interactions are highlighted on 32 sites and mouse interactions on 19.
+- Lusion: black preloader with a big counter (000→100) and a progress bar. Blue #1A2FFB and pale lavender palette, cursor-reactive 3D scenes.
+- Igloo Inc (SOTY): scrolling first draws a wireframe igloo with numbered construction points, then it becomes a photoreal snowy world. Grey-blue monochrome, almost no UI.
+- Lando Norris (SOTY): lime #D2FF00 + near-black, 3D helmet, gesture interactions, built in Webflow + GSAP + WebGL.
+- Patterns, recipes and performance rules: `interactive-3d-motion.md`. New direction #22 Immersive 3D World and hero archetypes H17–H19.

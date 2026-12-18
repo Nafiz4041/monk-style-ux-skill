@@ -16,12 +16,44 @@ tower, a Gen Z brand and a baby store each get a completely different look.
 > named here. Their names, logos and work belong to them and their clients. The skill describes
 > styles in its own words and tells the AI to create original designs, never copies of their work.
 
+## What's new in v2.1: 3D and interactive websites
+
+Version 2.1 adds sites that react to scrolling, cursor movement and 3D models. It draws on a study
+of **123 Awwwards winners**: the 93 latest Sites of the Day and 30 Sites of the Year, including
+Igloo Inc, Lusion, Lando Norris, Active Theory and Bruno Simon.
+
+- **Immersion levels L0–L4.** The scale runs from simple hover effects to full explorable 3D
+  worlds. The AI picks the lowest level that tells the story.
+- **A pattern library** of what award winners do:
+  - 3D camera journeys on scroll
+  - pinned exploded product views
+  - day-to-night scroll stories
+  - horizontal chapters
+  - cursor-reactive particles, magnetic buttons and shader hovers
+  - 360° product viewers
+  - mini-games
+  - counting preloaders and WebGL page transitions
+- **Ready code recipes:**
+  - GSAP ScrollTrigger + Lenis smooth scroll
+  - Three.js model on scroll
+  - React Three Fiber camera journey
+  - Spline and `<model-viewer>` (with AR)
+  - CSS scroll-driven animations
+  - cursor effects
+- **A new direction, #22 Immersive 3D World,** and 3 new hero layouts: 3D world, interactive object
+  and cursor-reactive field.
+- **Performance and accessibility rules:**
+  - poster fallbacks
+  - reduced-motion and mobile versions
+  - all text kept in HTML
+  - the CTA never waits for WebGL to load
+
 ## What's new in v2
 
 Version 1 copied one agency's look, so every design came out the same: purple accent, Inter,
 floating cards over a photo, and a giant footer wordmark. Version 2 fixes that:
 
-- **21 style directions**, for example:
+- **21 style directions** (22 in v2.1), for example:
   - Swiss Editorial, Quiet Luxury Serif, Cinematic Dark and Soft Clinical
   - Bold Colour-Block, Scrapbook Pop, Kids Rounded and Dark Tech Neon
   - Abstract 3D, Clean Product UI, Nature-Photo, Editorial Magazine and Retro Poster
@@ -56,9 +88,10 @@ study, the AI will:
 ```
 skills/monk-style-ux/
   SKILL.md                          process, Direction Card, anti-sameness rules, checklist
-  references/style-directions.md    21 art directions with palettes, fonts, layout, imagery
-  references/industry-playbook.md   36 industries → which directions fit; Bangladesh notes
-  references/layout-archetypes.md   16 hero layouts, section patterns, page rhythm, grids
+  references/style-directions.md    22 art directions with palettes, fonts, layout, imagery
+  references/interactive-3d-motion.md  3D / scroll / cursor patterns, code recipes, performance rules
+  references/industry-playbook.md   36 industries → which directions fit; when to add 3D; Bangladesh notes
+  references/layout-archetypes.md   19 hero layouts, section patterns, page rhythm, grids
   references/agency-studies.md      notes on all 18 studios (~1,390 works)
   references/page-blueprints.md     content order for pages and apps
   references/design-monks-style.md  the Design Monks direction in depth
@@ -112,8 +145,9 @@ To share it with a team through a project, copy it into the project's `.claude/s
 1. Go to **Explore GPTs → Create → Configure**.
 2. Paste the contents of [`chatgpt/instructions.md`](chatgpt/instructions.md) into **Instructions**.
 3. Under **Knowledge**, upload every `.md` file from
-   [`skills/monk-style-ux/references/`](skills/monk-style-ux/references/) (11 files). The most
-   important are `style-directions.md`, `industry-playbook.md` and `layout-archetypes.md`.
+   [`skills/monk-style-ux/references/`](skills/monk-style-ux/references/) (12 files). The most
+   important are `style-directions.md`, `industry-playbook.md`, `layout-archetypes.md` and
+   `interactive-3d-motion.md`.
 4. Turn on **Code Interpreter** if you want it to produce downloadable HTML files.
 
 For a **ChatGPT Project** instead, paste `chatgpt/instructions.md` into the project's instructions
@@ -141,6 +175,8 @@ You don't have to name the skill: any design request triggers it in Claude.
 - "Give me 3 different directions for a pharma company homepage."
 - "Build a SaaS dashboard for a logistics company in React + Tailwind."
 - "Redesign this, but it must look nothing like the last one."
+- "Make an immersive 3D landing page for our new drone: the model should turn as I scroll."
+- "Portfolio site with a cursor-reactive hero and horizontal project chapters."
 - "Audit this onboarding flow and redesign the worst screen."
 - "Design it in the Design Monks style." (forces direction #21)
 

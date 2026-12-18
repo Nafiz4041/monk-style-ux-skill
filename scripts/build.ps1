@@ -28,7 +28,7 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 $body = [IO.File]::ReadAllText((Join-Path $skill 'SKILL.md'), $utf8)
 $body = $body -replace '(?s)^---.*?---\s*', ''
 $parts = @($body)
-foreach ($f in 'style-directions','industry-playbook','layout-archetypes','page-blueprints','agency-studies','design-monks-style','portfolio-catalog','ux-audit','case-study','sources') {
+foreach ($f in 'style-directions','interactive-3d-motion','industry-playbook','layout-archetypes','page-blueprints','agency-studies','design-monks-style','portfolio-catalog','ux-audit','case-study','sources') {
   $text = [IO.File]::ReadAllText((Join-Path $skill "references\$f.md"), $utf8)
   $parts += "`n`n---`n`n<!-- references/$f.md -->`n`n$text"
 }

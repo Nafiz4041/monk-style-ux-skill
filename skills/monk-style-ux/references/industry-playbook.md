@@ -50,3 +50,17 @@ separates agency work from templates. Hero archetypes refer to `layout-archetype
 - Mobile-first and bandwidth-aware: compress hero media, offer poster images for video, lazy-load.
 - Payments: show bKash / Nagad / card logos near checkout CTAs; COD (cash on delivery) is common.
 - Phone numbers and WhatsApp/Messenger contact buttons are expected conversion paths.
+
+## When to add 3D / interactivity (see `interactive-3d-motion.md`)
+| Situation | Immersion level | Idea |
+|---|---|---|
+| Product launch (hardware, car, watch, sneaker, drone) | L3 | Hero object (H18) with scroll-scrubbed exploded view + 360° viewer |
+| Luxury real estate / architecture | L2–L3 | Day-to-night scroll story, 3D site map, zoom-into-apartment tunnel |
+| Agency / designer portfolio | L2–L4 | Cursor-reactive field (H19), WebGL project wheel, or a whole world (H17) |
+| Crypto / Web3 / gaming / music release | L3–L4 | Explorable world, mini-game, sound |
+| AI / deep-tech brand | L2–L3 | Particle/point-cloud hero, data globe, scroll-built diagram |
+| Museum, heritage, NGO story | L2–L3 | Scrollytelling with a 3D reconstruction or map |
+| Food & drink brand | L2 | 3D product pour/rotation, illustrated scroll story |
+| SaaS marketing | L1–L2 | Product UI animating on scroll, one 3D hero object at most |
+| E-commerce catalogue / checkout, government, banking app | L0–L1 | Micro-interactions only; speed first |
+| Bangladesh mass-market sites | L1 (L2 for premium real estate) | Keep pages light for mobile data; posters instead of autoplay video |

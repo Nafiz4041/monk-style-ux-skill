@@ -1,7 +1,7 @@
 # Style directions library
 
-21 distinct art directions, distilled from ~1,400 published works by 18 studios (see
-`agency-studies.md`). **Top studios have no single house style.** They pick a direction for each
+22 distinct art directions, distilled from ~1,400 published works by 18 studios and 123 Awwwards winners (see
+`agency-studies.md` and `interactive-3d-motion.md`). **Top studios have no single house style.** They pick a direction for each
 client from its industry, audience, price tier and personality. Do the same: pick ONE direction
 per project (optionally borrowing one element from a second), then build tokens from its recipe.
 
@@ -432,3 +432,46 @@ Hex values are starting recipes. Adapt them to the brand.
 - **Type:** grotesk with emphasised key words (two-tone weight/colour, italic serif accent, inline image pills).
 - **Layout:** lifestyle photo with floating white UI cards, stat rows, light/dark section rhythm, annotated screens, giant footer wordmark.
 - **Use only when chosen.** These moves are this direction's, not defaults for every project.
+
+## 22. Immersive 3D World
+- **Feel:** cinematic, explorable, unforgettable. The site *is* the experience.
+- **Best for:** launches, campaign microsites, crypto/Web3 and gaming brands, hardware and automotive reveals, music releases, studios' own portfolios, cultural storytelling (museums, heritage).
+- **Seen at (Awwwards Sites of the Year/Day):**
+  - Igloo Inc by abeto: a wireframe igloo builds into a snowy world as you scroll.
+  - Lusion v3: reactive cursor and scroll scenes, with a counting preloader.
+  - Messenger: a tiny planet you walk around.
+  - Bruno Simon: drive a car through the portfolio.
+  - Lando Norris by OFF+BRAND: lime and black, with a 3D helmet.
+  - Monet 100: walk on water into a painting.
+  - Yogi Suria: one red thread through six chapters.
+  - Spyker: one day of ownership, morning to night.
+  - Persepolis Reimagined (Monks): a 3D reconstruction.
+- **Palettes:**
+  - A: monochrome world (cool greys #B6BAC5 / #383E4E) with one light colour.
+  - B: black #000 + one signal colour (#D2FF00 lime, #FF3A26 red, #FC4F00 orange).
+  - C: painterly scene colours lifted from the art (cream #FBF4E6 + navy #1C2440).
+  - The 3D lighting carries most of the colour; the UI stays nearly invisible.
+- **Type:** small, quiet UI type (Inter Tight / Geist / Neue Montreal-like Manrope, or a mono) + one display face for chapter titles. The text overlays the scene and must stay legible (scrim or blend mode).
+- **Layout:**
+  - Fixed full-screen canvas, with HTML chapters scrolling over it.
+  - Minimal corner UI: logo top-left, menu and sound toggle top-right, scroll cue and progress bottom.
+  - Chapter counters ("02 / 06").
+- **Shape:** almost no containers; thin lines, small labels anchored to 3D points (hotspots).
+- **Imagery:** real-time 3D scenes (Blender → GLB), particles, point clouds, volumetric light, fog.
+- **Motion:**
+  - scroll-driven camera path
+  - cursor parallax/tilt
+  - preloader 000→100
+  - wireframe → render build-up
+  - WebGL transitions between chapters
+  - optional ambient sound
+- **Signature moves:**
+  - One continuous world, no cuts.
+  - Time or story changes on scroll.
+  - A playable moment.
+- **Avoid:**
+  - long unskippable intros
+  - text baked into WebGL
+  - hiding the CTA
+  - using it for checkout, dashboards or content-heavy pages
+- **Build:** follow `interactive-3d-motion.md` (immersion L3–L4, recipes 3.3–3.4, performance rules in section 5).

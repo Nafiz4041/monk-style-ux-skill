@@ -1,4 +1,4 @@
-# Layout archetypes
+# Layout archetypes (19 heroes)
 
 The studied studios vary the **structure** as much as the colours. A centred headline + two
 buttons + screenshot + three feature cards is one option out of many, not the default. Pick a
@@ -24,6 +24,11 @@ hero archetype and a section rhythm that suit the chosen style direction.
 | H14 | **Lifestyle photo + floating UI cards** | Real person photo with small white UI widgets layered | Design Monks Editorial | Design Monks |
 | H15 | **Video/cinematic loop** | Muted autoplay film, minimal overlay text, scroll cue | Cinematic, Sport, Luxury | Fantasy |
 | H16 | **Horizontal chapters** | Hero is chapter 1 of a sideways-scrolling story | Editorial, Illustrated | Tubik museum |
+| H17 | **3D world / camera journey** | Fixed full-screen WebGL scene; scrolling flies the camera through chapters | Immersive 3D World, Abstract 3D | Igloo Inc, Yogi Suria, Pioneer (Resn) |
+| H18 | **Interactive hero object** | One 3D product/object centre stage that turns with scroll and tilts with the cursor, with hotspots | Cinematic Dark, Sculptural 3D, Sport | Lando Norris helmet, Nick Ho, Opal Tadpole |
+| H19 | **Cursor-reactive field** | Particles, fluid or shader under a short headline that react to the pointer | Dark Tech, Immersive 3D World | Lusion, Emotion Agency, Ethiack |
+
+For heroes H17–H19, follow `interactive-3d-motion.md` (immersion levels, build recipes, performance rules).
 
 ## B. Navigation styles
 - Minimal: logo left + "Menu" text right (Luxury, Swiss, Cinematic).

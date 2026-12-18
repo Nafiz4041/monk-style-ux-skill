@@ -1,6 +1,6 @@
 ---
 name: monk-style-ux
-description: Agency-grade UI/UX design skill built from a study of ~1,390 published works by 18 top studios (Design Monks, Musemind, Dcastalia, Orizon, Halo Lab, Ramotion, Shakuro, Zajno, Tubik and more; unofficial, not affiliated). It gives every project its own art direction, chosen from 21 style directions and 16 hero layouts, so designs do not all look the same. Use whenever the user asks to design, critique, redesign or build any UI (landing page, website, SaaS dashboard, mobile app, e-commerce store, portfolio, corporate site, game UI, design system, UX audit or Behance/Dribbble-style case study), or says "monk style", "Design Monks style", or asks for agency-quality, premium, modern or unique UI. Applies to HTML/CSS/React/Flutter code, Figma work and written design specs.
+description: Agency-grade UI/UX design skill built from a study of ~1,390 published works by 18 top studios (Design Monks, Musemind, Dcastalia, Orizon, Halo Lab, Ramotion, Shakuro, Zajno, Tubik and more; unofficial, not affiliated). It gives every project its own art direction, chosen from 22 style directions and 19 hero layouts, including immersive 3D, WebGL, scroll-driven and cursor-reactive websites (patterns from 123 Awwwards winners), so designs do not all look the same. Use whenever the user asks to design, critique, redesign or build any UI (landing page, website, SaaS dashboard, mobile app, e-commerce store, portfolio, corporate site, game UI, 3D or interactive website, scroll animation, design system, UX audit or Behance/Dribbble-style case study), or says "monk style", "Design Monks style", or asks for agency-quality, premium, modern or unique UI. Applies to HTML/CSS/React/Flutter code, Figma work and written design specs.
 ---
 
 # Monk-Style UX — art-directed, results-driven design
@@ -20,9 +20,10 @@ and every pixel still serves a business goal.
 
 | Need | Read |
 |---|---|
-| **21 style directions** (palettes, fonts, layout, imagery, signature moves) | `references/style-directions.md` (always) |
+| **22 style directions** (palettes, fonts, layout, imagery, signature moves) | `references/style-directions.md` (always) |
 | Which directions fit which industry, plus Bangladesh-market notes | `references/industry-playbook.md` (always) |
-| 16 hero archetypes, section patterns, page rhythm, grid presets | `references/layout-archetypes.md` (always for pages) |
+| 19 hero archetypes, section patterns, page rhythm, grid presets | `references/layout-archetypes.md` (always for pages) |
+| **3D, WebGL, scroll-driven and cursor-reactive interaction**: immersion levels L0–L4, pattern library from 123 Awwwards winners, GSAP/Lenis/Three.js/R3F/Spline/model-viewer recipes, performance and accessibility rules | `references/interactive-3d-motion.md` (always when motion, 3D, "interactive", "animated", "immersive", "WebGL" or a scroll story is wanted; check it for every website) |
 | What each of the 18 studios does (examples to cite) | `references/agency-studies.md` |
 | Content order for landing, SaaS, mobile, e-commerce, healthcare and game pages | `references/page-blueprints.md` |
 | The Design Monks direction in depth + all 67 of their projects | `references/design-monks-style.md`, `references/portfolio-catalog.md` |
@@ -80,7 +81,10 @@ Imagery:       photo type, 3D, illustration, product UI, none
 Hero:          archetype H# from layout-archetypes.md
 Sections:      ordered list of section patterns (no pattern twice in a row)
 Signature:     the 1–2 moves people will remember (e.g. clipped giant word, index table, stickers)
-Motion:        2–3 specific behaviours
+Immersion:     L0–L4 (interactive-3d-motion.md §1) + the stack (CSS / GSAP+Lenis / Three.js / R3F / Spline / model-viewer)
+Interactions:  each one as trigger → effect, e.g. "scroll 0–100% → camera flies igloo→city",
+               "pointer → hero object tilts ±8°", "hover case row → image preview follows cursor"
+Storyboard:    for L2+, 4–8 frames of what the screen shows at each scroll point
 Avoid:         what this direction must NOT use
 ```
 
@@ -134,7 +138,20 @@ around them. Pick the direction whose structure, imagery and shape suit those as
   - choose one imagery family per project; don't mix stock photo, 3D and illustration without a rule
   - use realistic placeholders (e.g. Unsplash with specific keywords), never grey boxes
   - inline SVG icons from one set (Lucide, Phosphor, Tabler), at a stroke weight that matches the type
-- **One memorable "moment" per page** (see layout-archetypes D.4).
+- **One memorable "moment" per page** (see layout-archetypes D.4). Often it is interactive:
+  - a scroll-scrubbed product
+  - a cursor-reactive hero
+  - a 3D object
+  - a horizontal chapter
+
+  Pick the lowest immersion level that tells the story. Most business sites are L1–L2 with one L3
+  moment; launches, portfolios and campaigns can go to L3–L4.
+- **Interactive builds:**
+  - Layer them: HTML/CSS first (works with no JavaScript), then motion, then 3D.
+  - Keep all text in HTML.
+  - Lazy-load the canvas and provide a poster image.
+  - Clamp DPR to 2 or less, and pause rendering off-screen.
+  - Ship the reduced-motion and mobile versions in the same code.
 - **Copy voice follows the direction:**
   - luxury: few words, poetic
   - SaaS: outcome + how
@@ -163,6 +180,13 @@ around them. Pick the direction whose structure, imagery and shape suit those as
 - [ ] Fonts load (Google Fonts / Fontshare links included). Bangla text uses a Bengali font when needed.
 - [ ] Imagery follows one family and has alt text.
 - [ ] `prefers-reduced-motion` is respected.
+- [ ] If there's motion or 3D:
+  - [ ] The immersion level and interactions match the card.
+  - [ ] The CTA never depends on WebGL loading.
+  - [ ] Loaders finish in about 3s or less (or can be skipped).
+  - [ ] Touch and keyboard equivalents exist for hover and drag.
+  - [ ] Sound is off by default.
+  - [ ] The 3D has a poster/static fallback.
 
 ## Boundaries
 

@@ -71,3 +71,9 @@ For each studio:
 3. If a genuinely new look appears, add it as a direction in `style-directions.md` and map it in `industry-playbook.md`.
 
 For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-monks-style.md`.
+
+## Reviewed 2026-12-19 (v2.1: interactive & 3D web)
+- Awwwards Sites of the Day (93 latest): https://www.awwwards.com/websites/sites_of_the_day/
+- Awwwards Sites of the Year (30): https://www.awwwards.com/websites/sites_of_the_year/
+- Live visits: https://lusion.co, https://www.igloo.inc
+- Each site's Awwwards page lists its "Elements" (scroll, mouse, loading, transition…), palette and technologies. These were collected for every site above.
