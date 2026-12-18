@@ -2,6 +2,11 @@
 
 Adapt, don't paste. Drop sections that don't serve the conversion goal.
 
+> These blueprints set the **content order** only. The look comes from the chosen style direction
+> (`style-directions.md`) and hero/section archetypes (`layout-archetypes.md`). Words like "pill",
+> "accented words" or "floating cards" below apply only when the chosen direction uses them.
+> Swap section patterns freely so two pages built from the same blueprint look different.
+
 ## A. Marketing / landing page (SaaS, fintech, startup)
 
 1. **Nav** — logo · links · pill CTA.

@@ -1,4 +1,6 @@
-# Portfolio catalog — every Behance project, with its style recipe
+# Design Monks portfolio catalog — every Behance project, with its style recipe
+
+(For the other 17 studios see `agency-studies.md`.)
 
 All 67 projects on behance.net/designmonksux, reviewed 2026-12-10 (every image of every project).
 Use this to pick a reference direction: "make it like their Zerion / ORIA / Geopulse".

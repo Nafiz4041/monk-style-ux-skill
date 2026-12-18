@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Monk-Style UX: a UI/UX design skill for Claude.",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "monk-style-ux",
       "source": "./",
-      "description": "Results-driven UI/UX design persona inspired by Design Monks' public work (unofficial).",
-      "version": "1.0.0",
+      "description": "Agency-grade UI/UX skill with 21 style directions from 18 top studios (unofficial).",
+      "version": "2.0.0",
       "category": "design"
     }
   ]

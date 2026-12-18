@@ -1,4 +1,9 @@
-# Visual language
+# Design Monks direction (direction #21)
+
+> This file describes ONE style direction out of 21 (see `style-directions.md`). Use it only when
+> the Art Direction step picks "Design Monks Editorial SaaS", or the user asks for Design Monks /
+> monk style. Do not apply its headline tricks, floating cards, accent purple or footer wordmark
+> to other directions.
 
 Distilled from all 67 Behance projects, ~100 Dribbble/Instagram shots and their YouTube tutorials
 (see `portfolio-catalog.md` for each project). Values are a faithful recipe, not their source files.
@@ -122,14 +127,14 @@ with names (e.g. "Vibrant Flame Orange", "Seashell", "Dark Chocolate").
 Scroll reveals (fade + 16–24px rise), counters on stats, marquee logo rows, card hover lift,
 arrow nudge on buttons, glow pulse on live dashboard data. Respect `prefers-reduced-motion`.
 
-## 8. Starter CSS tokens (current-era default; swap accent per industry)
+## 8. Starter CSS tokens for this direction (set the accent per industry; never keep a placeholder)
 
 ```css
 :root {
   --bg: #FFFFFF; --bg-soft: #F6F7F9; --bg-dark: #0B0B0F;
   --ink: #0F1115; --ink-muted: #6B7280; --ink-faint: #A1A7B3; --line: rgba(15,17,21,.08);
-  --accent: #6B3BFF;          /* replace with the brand's one accent */
-  --accent-deep: #1F1B4D; --accent-tint: #EEEAFE;
+  --accent: #3BE37F;          /* EXAMPLE (fintech green). Pick from the industry table in section 3 */
+  --accent-deep: #0E2A1B; --accent-tint: #E3FBEC;
   --radius-sm: 12px; --radius-md: 16px; --radius-lg: 24px; --radius-xl: 32px; --radius-pill: 999px;
   --shadow-card: 0 10px 30px -12px rgba(15,17,21,.14);
   --shadow-float: 0 24px 48px -16px rgba(15,17,21,.28);

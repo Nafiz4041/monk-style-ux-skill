@@ -1,7 +1,39 @@
 # Sources
 
 All observations below come from public pages. This skill is unofficial and not affiliated with
-or endorsed by Design Monks; their names, logos and work belong to them and their clients.
+or endorsed by Design Monks or any other studio named here. Their names, logos and work belong to
+them and their clients.
+
+## Reviewed 2026-12-19 (v2: multi-studio study, ~1,390 works from 18 studios)
+Bangladesh-founded:
+- Design Monks: https://www.behance.net/designmonksux (details below)
+- Musemind: https://www.behance.net/musemindagency (76 projects)
+- Dcastalia: https://www.behance.net/dcastalia (63 projects)
+- Digitomark: https://dribbble.com/digitomark (10 shots; same work as Dcastalia)
+- Orizon: https://dribbble.com/orizon (96 shots)
+- FocoTik: https://www.behance.net/focotikagency (47 projects)
+- Notionhive: https://www.behance.net/notionhive (44 projects)
+
+International:
+- Halo Lab: https://www.behance.net/halolab (72)
+- Ramotion: https://www.behance.net/ramotion (60)
+- Cuberto: https://www.behance.net/cuberto (30)
+- Shakuro: https://www.behance.net/shakuro (57)
+- Outcrowd: https://dribbble.com/outcrowd (96)
+- Fireart Studio: https://dribbble.com/fireart-d (96)
+- Tubik: https://dribbble.com/tubik (96)
+- Zajno: https://dribbble.com/zajno (96)
+- Dipa Inhouse: https://dribbble.com/dipainhouse (96)
+- Fantasy: https://dribbble.com/fantasy (96)
+- Ofspace: https://dribbble.com/ofspace (96)
+
+Found but not used:
+- Plainthing: Dribbble handle not found.
+- Unikorns: page did not load.
+- "Outcrowd Agency" on Behance: a different, unrelated company.
+
+Notes per studio: `agency-studies.md`. Distilled into `style-directions.md`,
+`layout-archetypes.md` and `industry-playbook.md`.
 
 ## Reviewed 2026-12-10
 - **Behance** https://www.behance.net/designmonksux — all 67 projects, every image module viewed
@@ -33,5 +65,9 @@ or endorsed by Design Monks; their names, logos and work belong to them and thei
 - Founders: Atiqur Rahaman (CEO), Abdullah Al Noman (COO). Studio in Dhaka; US entity.
 
 ## Refreshing this skill
-Re-open their Behance "Projects" tab; anything newer than ORIA (Dec 2026) is new. Add rows to
-`portfolio-catalog.md` and adjust `visual-language.md` if the style shifts.
+For each studio:
+1. Re-open its profile. Anything newer than the first title noted in `agency-studies.md` is new.
+2. Add observations to `agency-studies.md`.
+3. If a genuinely new look appears, add it as a direction in `style-directions.md` and map it in `industry-playbook.md`.
+
+For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-monks-style.md`.
