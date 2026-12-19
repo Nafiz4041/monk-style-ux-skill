@@ -4,6 +4,31 @@ All observations below come from public pages. This skill is unofficial and not 
 or endorsed by Design Monks or any other studio named here. Their names, logos and work belong to
 them and their clients.
 
+## Reviewed 2026-12-20 (v3: library classified by business type and style)
+- **Awwwards** (https://www.awwwards.com/websites/): 2,794 award-winning sites with a detail page read for each.
+  - Collected from 45 pages of Sites of the Day, 3 of Sites of the Month and 2 of Sites of the Year.
+  - Also collected from the first 5 pages of 45 category and style listings, keeping only sites with an
+    award badge (SOTD, HM, DEV, SOTM, SOTY). Industry listings: architecture, art & illustration,
+    business, culture & education, agencies, e-commerce, events, experimental, fashion, film & TV,
+    food & drink, games, hotel & restaurant, institutions, luxury, magazines, mobile apps, music,
+    photography, promotional, real estate, social responsibility, sports, startups, technology,
+    web & interactive. Style listings: minimal, retro, typography, illustration, colourful, clean,
+    animation, 3D, storytelling, graphic design, flat design, photographic, scrolling, transitions,
+    microinteractions, unusual navigation, horizontal layout, interaction design, portfolio.
+  - Fields kept per site: title, studio, award, date, jury score (with Design / Usability / Creativity /
+    Content sub-scores for SOTDs), description, highlighted elements, palette, category/style/technology
+    tags and live URL.
+- **Studio portfolios re-collected** for classification: 9 Behance profiles (590 projects) and 9 Dribbble
+  profiles (778 shots; logged-out Dribbble shows at most 96 per profile).
+- Classification: keyword rules over title, description and highlighted elements, plus Awwwards
+  category tags, into 34 business types; Awwwards style tags into 10 style groups (+ dark-first from
+  the palette). Output in `library/`. The raw data is in `library/data/*.csv`.
+- **Checked but not used:** Godly and Lapa Ninja (pages render in the browser only; Lapa is landing-page
+  inspiration rather than awards), CSS Design Awards (did not load), Land-book and FWA (Awwwards
+  already covers the award tier).
+- **Theory:** the UX/UI canon summarised in `ux-foundations.md` and `ui-craft.md` (books listed there),
+  the Laws of UX list (https://lawsofux.com), WCAG 2.2 and Core Web Vitals thresholds.
+
 ## Reviewed 2026-12-19 (v2: multi-studio study, ~1,390 works from 18 studios)
 Bangladesh-founded:
 - Design Monks: https://www.behance.net/designmonksux (details below)
@@ -33,7 +58,7 @@ Found but not used:
 - "Outcrowd Agency" on Behance: a different, unrelated company.
 
 Notes per studio: `agency-studies.md`. Distilled into `style-directions.md`,
-`layout-archetypes.md` and `industry-playbook.md`.
+`layout-archetypes.md` and `business-types.md`.
 
 ## Reviewed 2026-12-10
 - **Behance** https://www.behance.net/designmonksux — all 67 projects, every image module viewed
@@ -68,7 +93,7 @@ Notes per studio: `agency-studies.md`. Distilled into `style-directions.md`,
 For each studio:
 1. Re-open its profile. Anything newer than the first title noted in `agency-studies.md` is new.
 2. Add observations to `agency-studies.md`.
-3. If a genuinely new look appears, add it as a direction in `style-directions.md` and map it in `industry-playbook.md`.
+3. If a genuinely new look appears, add it as a direction in `style-directions.md` and map it in `business-types.md`.
 
 For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-monks-style.md`.
 

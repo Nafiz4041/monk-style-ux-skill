@@ -1,6 +1,6 @@
 # Style directions library
 
-22 distinct art directions, distilled from ~1,400 published works by 18 studios and 123 Awwwards winners (see
+34 distinct art directions, distilled from ~1,370 published works by 18 studios and 2,794 Awwwards winners (see
 `agency-studies.md` and `interactive-3d-motion.md`). **Top studios have no single house style.** They pick a direction for each
 client from its industry, audience, price tier and personality. Do the same: pick ONE direction
 per project (optionally borrowing one element from a second), then build tokens from its recipe.
@@ -475,3 +475,192 @@ Hex values are starting recipes. Adapt them to the brand.
   - hiding the CTA
   - using it for checkout, dashboards or content-heavy pages
 - **Build:** follow `interactive-3d-motion.md` (immersion L3–L4, recipes 3.3–3.4, performance rules in section 5).
+
+---
+
+# New in v3: minimal, retro, luxury and maximal families
+
+Directions 23–34 were added after classifying 2,794 Awwwards winners by style (`library/styles/`).
+Each lists the matching style file where you can find real award-winning examples.
+
+## 23. Ultra-Minimal Gallery
+- **Feel:** silent, confident, expensive; the work or product is the only thing on the page.
+- **Best for:** photographers, architects, fashion labels, galleries, premium product brands, designers.
+- **Seen at:** `library/styles/minimal.md` (Awwwards "minimal" + "clean" winners).
+- **Palettes:**
+  - A: white #FFFFFF, ink #0B0B0B, grey #A3A3A3 — nothing else.
+  - B: warm paper #F2EFEA, charcoal #1E1E1C, stone #B9B3A8.
+  - C: inverted: near-black #0E0E0E, off-white #EDEDED.
+- **Type:** one family only, small sizes (12–16 px UI, one large display moment); e.g. Geist, Inter Tight, Switzer, or a single serif (Newsreader). Uppercase micro-labels with tracking +8%.
+- **Layout:** huge margins, content in 1–3 places per screen, images at true aspect ratio, captions as
+  metadata ("01 — Kyoto, 2024"), asymmetric placement on a strict grid, horizontal galleries.
+- **Shape:** 0 radius, no borders, no shadows, no buttons (text links with underline/arrow).
+- **Imagery:** large, uncropped, consistent grade; lots of empty space around each image.
+- **Motion:** slow fades and image unmasks (1.2–1.6 s), smooth scroll, cursor label ("View"), page
+  transitions where the image travels into the next page.
+- **Signature moves:** a single line of text in an empty screen; the index list; the image that fills the screen on click.
+- **Avoid:** icons, cards, gradients, more than one accent, any decoration.
+
+## 24. Japanese Calm (Ma / Wabi-sabi)
+- **Feel:** quiet, natural, imperfect, respectful; the space between things matters (ma).
+- **Best for:** tea, ceramics, wellness, spas, ryokan-style hotels, skincare, slow-living brands, AI brands wanting calm.
+- **Palettes:**
+  - A: rice paper #F3EFE6, sumi ink #1F1E1B, moss #6B7A55, clay #B07A56.
+  - B: fog #E6E4DF, indigo (aizome) #27344A, persimmon #D2693C.
+- **Type:** light serif (Shippori Mincho, Zen Old Mincho, Cormorant) + small grotesk; vertical text
+  (`writing-mode: vertical-rl`) for labels; Japanese characters only if the brand is Japanese.
+- **Layout:** asymmetric, lots of negative space, vertical rhythm, thin dividing lines, content
+  aligned to one side.
+- **Shape:** 0–2 px radius, hairlines, natural textures (paper, linen) at very low opacity.
+- **Imagery:** natural light, shadows, close-ups of materials, seasonal motifs; muted grading.
+- **Motion:** very slow (1.5–2 s), ink-bleed reveals, falling leaves/steam particles at low density.
+- **Signature moves:** vertical text label; an enso/circle or single brush stroke; seasons on scroll.
+- **Avoid:** clichés (cherry blossom everywhere, red sun), cultural costume, busy layouts.
+
+## 25. Bauhaus & Constructivist Geometry
+- **Feel:** rational, bold, educational, modernist.
+- **Best for:** schools, museums, architecture, fintech, design tools, cultural institutions, editorial.
+- **Palettes:**
+  - A: primaries — red #E1251B, blue #1F4BA5, yellow #F4C21B, black #111, off-white #F1ECE2.
+  - B: constructivist — red #D7261E, black #121212, cream #EFE6D2.
+- **Type:** geometric/grotesk display (Outfit, Jost, Archivo Black, Unbounded) + clean text sans;
+  type set on angles or rotated 90°; huge numerals.
+- **Layout:** compositions of circles, squares and triangles as layout elements; diagonal axes
+  (constructivist); strong grid with blocks of primary colour.
+- **Shape:** perfect circles, squares, semicircles; 0 radius elsewhere; thick bars.
+- **Imagery:** geometric illustration, cut-out photos, B/W photography with colour blocks.
+- **Motion:** shapes slide, rotate and snap into compositions on scroll (scrubbed); playful but precise.
+- **Signature moves:** the hero is a geometric composition that rebuilds as you scroll; rotated type columns.
+- **Avoid:** gradients, soft shadows, rounded cards.
+
+## 26. Art Deco Glamour
+- **Feel:** glamorous, celebratory, 1920s luxury.
+- **Best for:** spirits, perfume, jewellery, hotels/bars, theatres, events and galas, premium chocolate.
+- **Palettes:**
+  - A: deep green #0F2A24, gold #C9A35A, cream #F4EAD5, black #0B0B0B.
+  - B: midnight navy #101A33, champagne #E7D3A7, coral #E06D50.
+- **Type:** high-contrast display (Poiret One, Limelight, Bodoni Moda, Playfair Display SC, Italiana)
+  + a refined text serif; all-caps with wide tracking.
+- **Layout:** symmetry, central axes, framed panels, stepped/arched frames, fan and sunburst patterns.
+- **Shape:** arches, chevrons, thin double borders, ornamental dividers (SVG).
+- **Imagery:** rich photography with warm light, gold foil textures, ornamental illustrations.
+- **Motion:** sunburst lines drawing in, gold shimmer on hover, symmetric curtain reveals.
+- **Signature moves:** arched image frames; a gold line ornament that draws itself; centred monogram.
+- **Avoid:** cheap gold gradients (#FFD700), too much ornament on small screens.
+
+## 27. Memphis & 80s Retro Pop
+- **Feel:** loud, playful, optimistic, a bit absurd.
+- **Best for:** snacks, soft drinks, toys, youth brands, festivals, creative agencies, fast-casual food.
+- **Palettes:**
+  - A: cream #FFF6E5, black #111, hot pink #FF5FA2, teal #1BC5B4, yellow #FFD23F, purple #7D5BFF.
+  - B: mint #A8E6CF, coral #FF8B6A, cobalt #2340FF, black #0F0F0F.
+- **Type:** chunky display (Bagel Fat One, Rubik Mono One, Chango, Bungee) + rounded/grotesk text.
+- **Layout:** stickers, squiggles, confetti, dotted and zig-zag patterns scattered on a grid; tilted cards.
+- **Shape:** mixed geometric shapes with thick black outlines, offset solid shadows.
+- **Imagery:** cut-out product photos, flat illustrations, patterns.
+- **Motion:** bouncy (back/elastic easing), wobble on hover, shapes that react to the cursor, draggable stickers.
+- **Signature moves:** a pattern-filled hero with draggable shapes; tilted, rotating product.
+- **Avoid:** using it for serious finance/health; too many colours without a dominant.
+
+## 28. 70s Groovy Warmth
+- **Feel:** warm, nostalgic, laid-back, soulful.
+- **Best for:** coffee, bakeries, craft beer, music venues, wellness, vintage fashion, festivals, plant shops.
+- **Palettes:**
+  - A: cream #F6E9D2, burnt orange #D9622B, mustard #E3A72F, brown #5B3A29, olive #7C7F3A.
+  - B: peach #F7C59F, rust #B4472E, teal #2A7C76, chocolate #3B2418.
+- **Type:** soft, round serif display (Shrikhand, Gloock, Fraunces in "soft" axis, Cooper-like) + warm sans.
+- **Layout:** rounded arches, stacked rainbow stripes, wavy dividers, circular badges.
+- **Shape:** big radii, pills, wavy SVG section edges, sunburst backgrounds.
+- **Imagery:** warm grainy film photography, retro illustration, halftone.
+- **Motion:** wavy text, slow rotating badges, stripes that stretch on scroll.
+- **Signature moves:** a rotating circular badge ("Since 1974 • Small batch •"); stripe rainbows.
+- **Avoid:** muddy contrast (check text on orange/mustard), too many fonts.
+
+## 29. Retro-Futurism, Chrome & Synthwave
+- **Feel:** nostalgic future — 80s sci-fi, chrome type, neon grids, space age.
+- **Best for:** music (electronic), games, Web3, automotive/EV teasers, tech events, nightlife.
+- **Palettes:**
+  - A: night #0B0420, magenta #FF2BD6, cyan #22E6FF, sunset orange #FF8A3D.
+  - B: space-age: cream #EFE7D6, orange #F26B1D, brown #3D2A1E, silver #C9CCD1.
+- **Type:** wide/extended display (Michroma, Syncopate, Orbitron sparingly, Monoton), chrome text
+  effects via gradients + highlights; mono for UI.
+- **Layout:** perspective grid floor, horizon sun, HUD-style frames and readouts.
+- **Shape:** beveled/chamfered corners, scanlines, thin neon outlines.
+- **Imagery:** 3D chrome objects, palm/space silhouettes, CRT and VHS textures.
+- **Motion:** grid scrolling toward the horizon, glitch transitions, flicker on hover, scrubbed camera flights.
+- **Signature moves:** chrome logo with moving reflections; a grid floor that moves with scroll.
+- **Avoid:** illegible neon text on dark (check contrast), overusing glow.
+
+## 30. Desktop OS / Windowed Interface
+- **Feel:** nostalgic, nerdy, playful — the website behaves like an old computer desktop.
+- **Best for:** developer tools, creative portfolios, indie games, design tools, coding schools, music.
+- **Palettes:**
+  - A: classic grey #C0C0C0, teal desktop #008080, navy title bar #000080, white #FFFFFF.
+  - B: modern take: off-white #F4F4F0, black #111, one accent (#3D5AFE or #FF4D00).
+- **Type:** pixel/bitmap (Silkscreen, Pixelify Sans, VT323) for chrome + system-like UI font (Geist, IBM Plex Sans) for content.
+- **Layout:** draggable windows, icons on a desktop, taskbar/menubar navigation, dialogs and folders as sections.
+- **Shape:** 0–4 px radius, 1–2 px bevelled borders, title bars with buttons.
+- **Imagery:** pixel icons, screenshots, dithered images.
+- **Motion:** windows open with zoom-from-icon, drag to rearrange, boot-up loader, typewriter text.
+- **Signature moves:** the desktop hero you can play with; a fake terminal; "Recycle Bin" 404.
+- **Avoid:** making real content hard to find — provide a normal nav/fallback on mobile.
+
+## 31. Raw Brutalist Web
+- **Feel:** honest, anti-design, intellectual, unpolished on purpose.
+- **Best for:** art spaces, avant-garde fashion, developer tools, independent publishers, design studios.
+- **Palettes:**
+  - A: white #FFFFFF, black #000, default link blue #0000EE, visited #551A8B.
+  - B: grey #E5E5E5, black, one fluorescent (#00FF00 or #FF3300).
+- **Type:** system/monospace (Times New Roman–like Tinos, Courier-like Courier Prime, IBM Plex Mono,
+  Arial-like Arimo), large sizes, unstyled-looking but carefully set.
+- **Layout:** visible table/grid lines, dense lists, raw HTML aesthetics, overlapping elements, marquee text.
+- **Shape:** 0 radius, 1 px black borders everywhere, no shadows.
+- **Imagery:** unprocessed photos, screenshots, scans.
+- **Motion:** almost none — or abrupt (no easing), cursor trails, hard cuts.
+- **Signature moves:** a giant table of contents as the home page; blue underlined links as the design.
+- **Avoid:** using it where trust/comfort is needed (health, finance); breaking accessibility.
+
+## 32. Kinetic Typography
+- **Feel:** energetic, loud, rhythmic — the type is the image.
+- **Best for:** agencies, events, music, sports, manifestos, fashion campaigns, conferences.
+- **Palettes:**
+  - A: black #0A0A0A + white + one electric colour (#C6FF00, #FF3B00, #3A5BFF).
+  - B: single saturated background (#FF4D2E) with black type.
+- **Type:** variable fonts with width/weight axes (Archivo, Bricolage Grotesque, Big Shoulders, Anybody,
+  Roboto Flex), condensed display at 15–30 vw.
+- **Layout:** full-width words, marquees, stacked lines, words that cross the viewport, text masks over video.
+- **Shape:** none — type and space only.
+- **Imagery:** minimal; video inside letterforms.
+- **Motion:** scroll-scrubbed letter spacing/weight/width, split-letter reveals, velocity-reactive
+  marquees, hover-distorted letters. Respect reduced motion strictly.
+- **Signature moves:** a headline that stretches as you scroll; a marquee that reverses with scroll direction.
+- **Avoid:** motion that makes reading impossible, more than one moving headline per screen.
+
+## 33. Dark Luxury Noir
+- **Feel:** mysterious, seductive, ultra-premium, night-time.
+- **Best for:** whisky/cognac, watches, supercars, nightclubs, luxury real estate, fragrance, fashion houses.
+- **Palettes:**
+  - A: black #070707, charcoal #161616, warm white #EDE8DF, brass #B08D57.
+  - B: oxblood #3A0D12, black #0A0A0A, ivory #F1EADB.
+- **Type:** elegant high-contrast serif (Bodoni Moda, Cormorant, Playfair Display, Instrument Serif)
+  + small spaced sans caps.
+- **Layout:** cinematic full-bleed scenes, centred compositions, lots of black space, small text.
+- **Shape:** 0 radius, thin metallic lines, no cards.
+- **Imagery:** low-key lighting, deep shadows, macro details, smoke, reflections.
+- **Motion:** slow light sweeps across products, spotlight that follows the cursor, video scrub.
+- **Signature moves:** a spotlight reveal; the product emerging from darkness as you scroll.
+- **Avoid:** low contrast body text (grey on black), gold gradients that look cheap.
+
+## 34. Maximalist Collage / Anti-design
+- **Feel:** chaotic, rebellious, culturally loud, internet-native.
+- **Best for:** streetwear, music, art collectives, youth activism, festivals, creative agencies.
+- **Palettes:** clashing on purpose — e.g. acid green #B6FF00 + hot red #FF2E2E + blue #1D2CF3 + black,
+  or a scanned-paper base #EDE6D8 with fluorescent overprints.
+- **Type:** mix 3–4 faces on purpose (a serif, a grotesk, a hand-script, a pixel font), different
+  sizes in one line, stretched and rotated words.
+- **Layout:** overlapping layers, cut-out photos, tape, stickers, scribbles, collage on a hidden grid.
+- **Shape:** torn paper edges, rough cut-outs, hand-drawn circles and arrows.
+- **Imagery:** photocopy/xerox texture, halftone, grain, scans, hand drawings.
+- **Motion:** jittery stop-motion (steps()), draggable collage pieces, glitch transitions.
+- **Signature moves:** a draggable collage hero; hand-drawn annotations on content.
+- **Avoid:** losing the CTA and navigation in the noise — they must stay clean and consistent.

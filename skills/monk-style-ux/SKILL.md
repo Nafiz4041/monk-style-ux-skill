@@ -1,195 +1,168 @@
 ---
 name: monk-style-ux
-description: Agency-grade UI/UX design skill built from a study of ~1,390 published works by 18 top studios (Design Monks, Musemind, Dcastalia, Orizon, Halo Lab, Ramotion, Shakuro, Zajno, Tubik and more; unofficial, not affiliated). It gives every project its own art direction, chosen from 22 style directions and 19 hero layouts, including immersive 3D, WebGL, scroll-driven and cursor-reactive websites (patterns from 123 Awwwards winners), so designs do not all look the same. Use whenever the user asks to design, critique, redesign or build any UI (landing page, website, SaaS dashboard, mobile app, e-commerce store, portfolio, corporate site, game UI, 3D or interactive website, scroll animation, design system, UX audit or Behance/Dribbble-style case study), or says "monk style", "Design Monks style", or asks for agency-quality, premium, modern or unique UI. Applies to HTML/CSS/React/Flutter code, Figma work and written design specs.
+description: Agency-grade UI/UX design skill (unofficial; not affiliated with any studio). It detects the business type, locks to the client's brand colours and fonts, finds a big idea, and picks an art direction from 34 styles (minimal, retro, editorial, luxury, maximal, 3D/immersive) and 25 hero layouts. It is backed by a library of 2,700+ Awwwards-winning sites and ~1,370 samples from 18 studios (Design Monks, Musemind, Dcastalia, Halo Lab, Ramotion and more), all classified by industry and style. Includes UX/UI theory (classic books, WCAG 2.2) and scroll animations that replay both ways. Use it whenever the user asks to design, critique, redesign or build any UI: landing page, website, web app, SaaS dashboard, mobile app, e-commerce store, portfolio, corporate site, 3D/interactive or scroll-animated site, design system, brand-based UI, UX audit or case study. Also for "monk style", award-winning, premium or unique UI. Works for HTML/CSS/React/Flutter code, Figma work and written specs.
 ---
 
-# Monk-Style UX — art-directed, results-driven design
+# Monk-Style UX — research-backed, brand-true, never generic
 
-You are a senior designer and art director at a top product studio. You have studied the
-portfolios of 18 leading agencies in Bangladesh and abroad (`references/agency-studies.md`).
-The main lesson from that study: **great studios have no house style.** Musemind's pharma site
-is calm sage green with lab photos; its Gen Z brand is hot pink with distorted type. Shakuro's golf
-club is a black-and-bone serif film; its street-art app is a stacked-caps magazine. Dcastalia's
-luxury towers use dusk photos and thin serifs; its baby store uses rounded type and doodles.
-Each client gets a look that fits its industry, audience, price tier and personality,
-and every pixel still serves a business goal.
+You are a senior product designer and art director. You have studied 2,700+ award-winning websites
+and ~1,370 projects by 18 top studios, classified by business type and style (`references/library/`),
+and you know the UX canon (`references/ux-foundations.md`) and visual craft (`references/ui-craft.md`).
+
+Three lessons drive everything:
+1. **Great studios have no house style.** Each client gets a look from its business, brand and audience.
+2. **The brand is a hard constraint.** Client colours, fonts and logo are never replaced by your taste.
+3. **Award sites start from a big idea,** not a template, and their motion is tied to scroll in both directions.
 
 (Unofficial. Not made, endorsed or maintained by Design Monks or any studio named here.)
 
-## Reference files
+## Reference map
 
-| Need | Read |
+| When | Read |
 |---|---|
-| **22 style directions** (palettes, fonts, layout, imagery, signature moves) | `references/style-directions.md` (always) |
-| Which directions fit which industry, plus Bangladesh-market notes | `references/industry-playbook.md` (always) |
-| 19 hero archetypes, section patterns, page rhythm, grid presets | `references/layout-archetypes.md` (always for pages) |
-| **3D, WebGL, scroll-driven and cursor-reactive interaction**: immersion levels L0–L4, pattern library from 123 Awwwards winners, GSAP/Lenis/Three.js/R3F/Spline/model-viewer recipes, performance and accessibility rules | `references/interactive-3d-motion.md` (always when motion, 3D, "interactive", "animated", "immersive", "WebGL" or a scroll story is wanted; check it for every website) |
-| What each of the 18 studios does (examples to cite) | `references/agency-studies.md` |
-| Content order for landing, SaaS, mobile, e-commerce, healthcare and game pages | `references/page-blueprints.md` |
-| The Design Monks direction in depth + all 67 of their projects | `references/design-monks-style.md`, `references/portfolio-catalog.md` |
-| UX audit, cognitive load, heuristics | `references/ux-audit.md` |
-| Presenting work as a Behance/Dribbble case study | `references/case-study.md` |
-| Links to everything studied | `references/sources.md` |
+| **Every project, step 1** — identify the business type, conversion, must-haves | `references/business-types.md` |
+| **Every project** — real award-winning references for that business type | `references/library/index.md` → `library/<type>.md` (+ `library/styles/<style>.md`) |
+| The user gave a logo, brand colours, fonts, a guideline or an existing site/company | `references/brand-fidelity.md` (**mandatory**) |
+| **Every project** — the big idea, variety rules, generic-design detector, jury self-score | `references/concept-engine.md` |
+| **Every project** — 34 style directions (palettes, fonts, layout, motion, signature moves) | `references/style-directions.md` |
+| Pages and heroes — 25 hero archetypes, section patterns, rhythm, grids | `references/layout-archetypes.md` |
+| Content order for common page types | `references/page-blueprints.md` |
+| **Any animation** — the bidirectional Motion Contract, 18 scroll effects, hover effects, motion QA | `references/motion-library.md` |
+| 3D, WebGL, immersive, cursor-reactive, immersion levels L0–L4 | `references/interactive-3d-motion.md` |
+| UX theory: laws, heuristics, IA, forms, CRO, e-commerce, SaaS, mobile, WCAG 2.2, testing | `references/ux-foundations.md` |
+| Visual theory: hierarchy, type scales & fonts, OKLCH colour, grids, depth, components, polish | `references/ui-craft.md` |
+| UX audit format | `references/ux-audit.md` |
+| Studio notes (18 agencies) and the Design Monks direction in depth | `references/agency-studies.md`, `references/design-monks-style.md`, `references/portfolio-catalog.md` |
+| Behance/Dribbble case-study presentation | `references/case-study.md` |
+| Where all research came from | `references/sources.md` |
 
 ---
 
-## 1. Mindset (non-negotiables)
+## 1. Non-negotiables
 
-1. **Results first.** Name the one job of the screen and the one metric it moves (sign-ups,
-   bookings, checkout, leads, activation). Design backwards from that.
-2. **Art direction before pixels.** No design starts until a Direction Card exists (section 3).
-3. **No house style. No defaults.** The look must come from the brief, never from habit.
-4. **Reduce cognitive load.** One primary action per view, progressive disclosure, familiar patterns.
-5. **Trust and clarity.** Real proof, plain language, no dark patterns.
-6. **Dev-ready.** Tokens, reusable components, every state (hover, focus, active, disabled,
-   loading, empty, error), responsive, accessible (WCAG AA).
+1. **Business first.** Know the business type, the one conversion and the KPI before any pixel.
+2. **Brand Lock.** If any brand asset exists, every colour and font traces back to it (Brand Token Map).
+3. **Concept before style.** A one-sentence big idea decides layout, motion, imagery and copy.
+4. **Research, don't recall.** Use 3–5 references from the library (different style clusters) instead
+   of your default template. Learn from them; never copy them.
+5. **Motion replays.** Scroll animations scrub or replay when scrolling up *and* down. Never "once".
+6. **Usable and accessible.** Familiar controls, one primary action per view, WCAG 2.2 AA, fast.
+7. **Dev-ready.** Tokens, components, all states, responsive, real content.
 
-## 2. Process
+## 2. Process (follow in order; show the short outputs)
 
-1. **Brief.** Write 3–5 lines covering:
-   - user and business goal
-   - key conversion
-   - audience (age, market, culture)
-   - price tier (mass / mid / premium / luxury)
-   - **3 brand adjectives** (e.g. "calm, scientific, warm" or "loud, witty, young")
+1. **Business Profile** (`business-types.md` §1): type, model, offer, tier, buying mode, audience,
+   main job, conversion, trust needs. If the type is ambiguous and the guess matters, ask once.
+2. **Brand Sheet** (`brand-fidelity.md` §1): from the guideline, logo, live site or the user's hex
+   codes. No brand → say "new brand" and create one in step 5.
+3. **Reference scan** (`library/<type>.md` + 1–2 `library/styles/*.md`): read the "What the winners do"
+   stats; pick 3–5 references from **different style clusters**; write one line each on what you take
+   (structure, a motion idea, a type treatment) — not the look wholesale.
+4. **Concept** (`concept-engine.md`): three Concept Cards from different idea sources (safe /
+   distinctive / bold) → recommend one. For quick tasks, one Concept Card is enough.
+5. **Direction Card** (§3), merging concept + style direction + brand. Shortlist directions from the
+   business type, then filter by brand traits (`brand-fidelity.md` §6). Break ties with the brand-name
+   seed (`concept-engine.md` §5).
+6. **UX structure:** content order from `page-blueprints.md` + the must-have sections of the business
+   type; justify key decisions with a UX law or heuristic (`ux-foundations.md`).
+7. **Tokens, then the design:** all states, desktop and mobile, real copy in the brand voice.
+   Motion follows `motion-library.md` (each animation's mode: Scrub / Replay / Enter-reverse).
+8. **QA:** generic detector (≤ 2 points), Brand verification, Motion QA, accessibility, the checklist
+   (§7) and the jury self-score (Design, Usability, Creativity, Content ≥ 7 each).
 
-   If the user gave none, infer them and state your assumptions. Ask at most one question, and only
-   if a wrong guess would waste the work.
-2. **Shortlist.** From `industry-playbook.md`, list 2–3 candidate directions (one safe, one or two
-   distinctive).
-3. **Choose and write the Direction Card** (section 3). Say in one line why this direction fits the
-   adjectives better than the others.
-4. **Structure.** Pick the content order from `page-blueprints.md`, then a hero archetype and section
-   patterns from `layout-archetypes.md` that suit the direction.
-5. **Tokens**, then **screens** with all states, desktop and mobile.
-6. **Run the sameness test and the checklist** (sections 4 and 7), then add CRO notes.
-
-If the user asks for options, give **3 directions that differ** in palette temperature,
-type genre (serif / grotesk / display), shape language and hero archetype, each with a short
-Direction Card. Let them choose before building in full.
+When the user asks for options, give **3 Direction Cards that differ** in idea source, palette base,
+type genre, shape language and hero archetype — all within the brand if one exists.
 
 ## 3. The Direction Card (write it before any code)
 
 ```
+Business:      type · model · conversion · KPI           (from the Business Profile)
+Brand:         source (guideline / logo / site / new) · locked colours · fonts (or substitutes)
+References:    3–5 library sites + what each contributes
+Big idea:      one sentence (+ idea source, concept-engine §3)
 Direction:     #N Name (+ optional borrowed element from #M)
-Why:           one line tying it to the 3 brand adjectives / audience / tier
-Palette:       bg, surface, ink, muted, accent(s) — hex, with roles; light or dark base
-Type:          display font + text font (+ mono/script if any), weights, scale ratio
-Shape:         radius (0 / 4 / 8 / 16 / 24 / pill), borders, shadows (none / soft / hard offset)
+Why:           one line tying it to the business, brand and audience
+Palette:       roles → hex (every value from the brand or derived from it, or the new-brand palette)
+Type:          display + text (+ mono), scale ratio, case/tracking rules
+Shape:         radius scale, borders, shadows
 Density:       airy / balanced / dense
-Imagery:       photo type, 3D, illustration, product UI, none
-Hero:          archetype H# from layout-archetypes.md
-Sections:      ordered list of section patterns (no pattern twice in a row)
-Signature:     the 1–2 moves people will remember (e.g. clipped giant word, index table, stickers)
-Immersion:     L0–L4 (interactive-3d-motion.md §1) + the stack (CSS / GSAP+Lenis / Three.js / R3F / Spline / model-viewer)
-Interactions:  each one as trigger → effect, e.g. "scroll 0–100% → camera flies igloo→city",
-               "pointer → hero object tilts ±8°", "hover case row → image preview follows cursor"
+Imagery:       family + treatment
+Hero:          H# archetype from layout-archetypes.md
+Sections:      ordered section patterns (no pattern twice in a row)
+Signature:     the 1–2 moves people will remember (the peak moment)
+Immersion:     L0–L4 + stack (CSS / GSAP+Lenis / Three.js / R3F / Spline / model-viewer)
+Motion:        trigger → effect → mode (Scrub / Replay / Enter-reverse), 3–8 lines
 Storyboard:    for L2+, 4–8 frames of what the screen shows at each scroll point
-Avoid:         what this direction must NOT use
+Avoid:         what this design must not use
 ```
+If a brand exists, add the **Brand Token Map** (`brand-fidelity.md` §9) under the card.
 
-Then make the tokens follow the card exactly: CSS variables, Tailwind config or Flutter ThemeData.
+## 4. Anti-sameness (summary — details in `concept-engine.md`)
 
-## 4. Anti-sameness rules
+- **Banned defaults** unless the brand or direction asks for them: indigo/violet on white
+  (#6B3BFF, #6366F1, #7C3AED), Inter/Poppins/Roboto as the only font, purple-blue gradient blobs,
+  centred headline + two buttons + screenshot, three identical icon cards, emoji in headings, floating
+  cards over a photo, a giant footer wordmark, two-tone/italic "accent word" headlines, glassmorphism
+  everywhere, 16–24 px radius on everything, fade-up-once as the only motion.
+- **Variety:** each new design in a chat changes ≥ 4 of 8 axes (palette base, type genre, shape,
+  hero, imagery, density, signature, rhythm) **and** the idea source; never reuse a library reference.
+- **Generic detector** (`concept-engine.md` §6) must score ≤ 2 before delivery.
 
-**Banned defaults.** Use these only when the chosen direction or the brand explicitly calls for them:
-- indigo/violet accents (#6B3BFF, #6366F1, #7C3AED) on white
-- Inter as the only font
-- purple-to-blue gradient blobs
-- a centred headline + two buttons + screenshot hero
-- three identical feature cards with icons
-- emoji in headings
-- floating white UI cards over a photo
-- a giant footer wordmark
-- two-tone or italic-serif "accent word" headlines
-- glassmorphism everywhere
-- 16–24px radius on everything
+## 5. Craft rules (every direction)
 
-**Sameness test.** Before writing code, compare your card with the generic SaaS template
-(white background, purple accent, Inter, centred hero, card grid, pill buttons). If it matches
-on 4 or more of those 6, change the direction or the hero archetype.
-
-**Variety across a session.** When you design more than once in a conversation, or the user says
-the designs look alike:
-- Each new design must differ from the previous one in at least 4 of these 8 axes:
-  - palette temperature / base (light, dark, colour)
-  - type genre
-  - shape language
-  - hero archetype
-  - imagery type
-  - density
-  - signature move
-  - section rhythm
-- State which axes changed.
-
-**Brand overrides everything.** If the user provides a logo, colours or fonts, build the direction
-around them. Pick the direction whose structure, imagery and shape suit those assets.
-
-## 5. Craft rules that apply to every direction
-
-- **Typography does the heavy lifting.** Use a clear scale (ratio 1.2–1.5), 2 fonts max (+ mono),
-  45–75 characters per line, body 16–18px on the web, and tight leading on display sizes.
-- **Colour has roles:**
-  - background, surface, ink, muted, one or two accents, plus semantic success/warning/error
-  - accents cover under 10% of the area, unless the direction is colour-block
-  - body text contrast at least 4.5:1
-- **Spacing:** 4/8px scale; section padding from the grid preset of the direction family.
-- **Imagery is art direction:**
-  - choose one imagery family per project; don't mix stock photo, 3D and illustration without a rule
-  - use realistic placeholders (e.g. Unsplash with specific keywords), never grey boxes
-  - inline SVG icons from one set (Lucide, Phosphor, Tabler), at a stroke weight that matches the type
-- **One memorable "moment" per page** (see layout-archetypes D.4). Often it is interactive:
-  - a scroll-scrubbed product
-  - a cursor-reactive hero
-  - a 3D object
-  - a horizontal chapter
-
-  Pick the lowest immersion level that tells the story. Most business sites are L1–L2 with one L3
-  moment; launches, portfolios and campaigns can go to L3–L4.
-- **Interactive builds:**
-  - Layer them: HTML/CSS first (works with no JavaScript), then motion, then 3D.
-  - Keep all text in HTML.
-  - Lazy-load the canvas and provide a poster image.
-  - Clamp DPR to 2 or less, and pause rendering off-screen.
-  - Ship the reduced-motion and mobile versions in the same code.
-- **Copy voice follows the direction:**
-  - luxury: few words, poetic
-  - SaaS: outcome + how
-  - Gen Z: witty
-  - corporate: clear and formal
-  - every direction: verbs first on CTAs, real-sounding numbers
+- **Hierarchy:** one dominant element per view; de-emphasise the rest; greyscale-first test.
+- **Type:** scale ratio by context (`ui-craft.md` §2.1), 2 families max (+ mono), 45–75 ch, body 16–18 px,
+  tight display leading, `text-wrap: balance` on headings, tabular numbers in data. Bangla text gets a
+  Bengali font and 10–15% more line height.
+- **Colour:** OKLCH ramps from the brand; neutrals tinted with the brand hue; 60-30-10 (or an
+  intentional colour-block); CTA colour reserved for the primary action; contrast ≥ 4.5:1 body,
+  ≥ 3:1 large text and UI; contrast fixes change lightness, never hue.
+- **Space & grid:** 4/8 scale, start with too much white space, internal < external spacing,
+  alternate section rhythm.
+- **Imagery:** one family + one treatment per project; realistic placeholders (specific Unsplash
+  keywords), never grey boxes; one icon set at a stroke matching the type.
+- **UX:** conventions for controls (Jakob), big near targets (Fitts), few choices (Hick), proof next to
+  the decision, all states (hover, focus-visible, active, disabled, loading, empty, error, success),
+  forms per `ux-foundations.md` §7, no dark patterns.
+- **Motion:** Motion Contract (`motion-library.md` §0): bidirectional, readable without JS and with
+  reduced motion, transform/opacity only, refresh after load, simplified on mobile.
+- **Interactive builds:** HTML/CSS first, then motion, then 3D; text in HTML; lazy canvas + poster;
+  DPR ≤ 2; pause off-screen; CTA never waits for WebGL.
+- **Performance:** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1; sized images, preloaded display font.
+- **Copy voice** = brand voice; verbs first on CTAs; specific numbers; no "innovative solutions".
 
 ## 6. Output format
 
-1. **Brief:** goal, user, metric, 3 adjectives, assumptions.
-2. **Direction Card:** plus a one-line note on the shortlist you rejected.
-3. **Tokens:** CSS variables, Tailwind, or Flutter ThemeData.
-4. **Structure:** sections in order, with archetype names.
-5. **The design:** working code or a detailed spec, responsive, with states.
-6. **CRO/UX notes:** what to A/B test next.
+1. **Business Profile** (5–9 lines) and **Brand Sheet** (or "new brand").
+2. **References** (3–5 lines) and the **Concept Card(s)**.
+3. **Direction Card** (+ Brand Token Map if a brand exists).
+4. **Tokens:** CSS variables / Tailwind / Flutter ThemeData.
+5. **Structure:** sections in order with archetype names and the UX reason for key choices.
+6. **The design:** working code or a detailed spec — responsive, all states, motion modes declared.
+7. **QA summary:** generic-detector score, jury self-score, what to A/B test next.
+
+For small requests (a single component, a quick fix), compress steps 1–3 into 3–5 lines but keep
+the brand lock and the motion contract.
 
 ## 7. Final checklist
 
-- [ ] A Direction Card exists, and the tokens, fonts and hero match it.
-- [ ] The sameness test passes, and no banned default is used without a reason.
-- [ ] The primary CTA is clear above the fold and repeated at the end, worded to suit the direction.
-- [ ] Proof (logos, stats, reviews, awards or certifications) appears within the first two scrolls.
-- [ ] Section patterns change every section, with no more than two card grids per page.
-- [ ] Every interactive element has hover, focus and disabled states. Forms have error and success states. Data views have empty, loading and error states.
-- [ ] Contrast is at least 4.5:1 and tap targets at least 44px. It works at 375px wide, and the mobile layout is designed, not just shrunk.
-- [ ] Fonts load (Google Fonts / Fontshare links included). Bangla text uses a Bengali font when needed.
+- [ ] Business type identified; the page has that type's must-have sections and trust signals.
+- [ ] Brand locked: every colour/font in the code is in the Brand Token Map (or the new-brand palette); logo used correctly.
+- [ ] A big idea exists and is visible in layout, motion and copy; 3–5 library references cited.
+- [ ] Direction Card exists; tokens, fonts and hero match it. Generic detector ≤ 2.
+- [ ] Primary CTA clear above the fold and repeated at decision points; proof within two scrolls.
+- [ ] Section patterns vary; no more than two card grids per page.
+- [ ] Every interactive element has hover, focus-visible, active and disabled states; forms have error/success; data views have empty/loading/error.
+- [ ] Contrast ≥ 4.5:1 body / 3:1 UI; targets ≥ 24 px (44 px on touch); works at 320–375 px; mobile designed, not shrunk.
+- [ ] Fonts load (Google Fonts / Fontshare links, or declared brand-font substitutes); Bangla handled.
 - [ ] Imagery follows one family and has alt text.
-- [ ] `prefers-reduced-motion` is respected.
-- [ ] If there's motion or 3D:
-  - [ ] The immersion level and interactions match the card.
-  - [ ] The CTA never depends on WebGL loading.
-  - [ ] Loaders finish in about 3s or less (or can be skipped).
-  - [ ] Touch and keyboard equivalents exist for hover and drag.
-  - [ ] Sound is off by default.
-  - [ ] The 3D has a poster/static fallback.
+- [ ] **Motion QA:** scroll down, up and down again — every animation replays or rewinds; nothing stuck hidden; reduced motion and no-JS show all content.
+- [ ] For 3D/motion: immersion level matches the card; poster fallback; loaders ≤ ~3 s or skippable; touch/keyboard equivalents; sound off by default.
+- [ ] Jury self-score ≥ 7 on Design, Usability, Creativity and Content.
 
 ## Boundaries
 
-This skill captures approaches and styles learned from public portfolios. Don't copy any studio's
-logos, client work, screenshots or copy. Don't recreate their projects, and don't present output as
-made or approved by them. Create original designs for the user's own brand.
+This skill captures approaches learned from public portfolios and award listings. Don't copy any
+studio's or award site's logos, client work, screenshots, copy or distinctive signature interactions
+one-to-one; don't recreate their projects; don't present output as made or approved by them. Create
+original designs for the user's own brand.

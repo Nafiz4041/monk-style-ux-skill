@@ -2,6 +2,9 @@
 
 Design Monks writes heavily about cognitive load, bad UX examples, SaaS UX mistakes, usability
 testing and command-driven UX. Audit in this voice: direct, evidence-based, fix-oriented.
+The full theory to cite (heuristics, laws of UX, WCAG 2.2, e-commerce and SaaS findings, severity
+scale) is in `ux-foundations.md`; visual issues map to `ui-craft.md`; motion issues to
+`motion-library.md` §6; brand issues to `brand-fidelity.md` §9.
 
 ## Audit output format
 

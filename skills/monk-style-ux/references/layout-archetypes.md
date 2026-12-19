@@ -1,4 +1,4 @@
-# Layout archetypes (19 heroes)
+# Layout archetypes (25 heroes)
 
 The studied studios vary the **structure** as much as the colours. A centred headline + two
 buttons + screenshot + three feature cards is one option out of many, not the default. Pick a
@@ -27,6 +27,12 @@ hero archetype and a section rhythm that suit the chosen style direction.
 | H17 | **3D world / camera journey** | Fixed full-screen WebGL scene; scrolling flies the camera through chapters | Immersive 3D World, Abstract 3D | Igloo Inc, Yogi Suria, Pioneer (Resn) |
 | H18 | **Interactive hero object** | One 3D product/object centre stage that turns with scroll and tilts with the cursor, with hotspots | Cinematic Dark, Sculptural 3D, Sport | Lando Norris helmet, Nick Ho, Opal Tadpole |
 | H19 | **Cursor-reactive field** | Particles, fluid or shader under a short headline that react to the pointer | Dark Tech, Immersive 3D World | Lusion, Emotion Agency, Ethiack |
+| H20 | **Playable desktop / OS** | The hero is a desktop with draggable windows, icons and a menubar; each window opens a section | Desktop OS, Retro | Indie games, dev tools, creative portfolios |
+| H21 | **Geometric composition** | Circles, squares and bars form a poster-like composition that rebuilds on scroll; type set on the grid | Bauhaus, Swiss, Colour-Block | Museums, schools, design tools |
+| H22 | **Stretch-type headline** | One giant variable-font word or line fills the width; scroll changes its weight/width; marquee below | Kinetic Typography, Sport, Events | Agencies, festivals, sports campaigns |
+| H23 | **Single-object minimal** | Almost empty screen: one image or product, one line of text, tiny metadata in the corners | Ultra-Minimal, Japanese Calm, Dark Luxury Noir | Photographers, fragrance, architecture |
+| H24 | **Draggable collage** | Stickers, cut-outs and photos scattered over the hero that the visitor can drag; headline stays fixed and clean | Maximalist Collage, Memphis, Scrapbook | Streetwear, snacks, festivals, music |
+| H25 | **Arched / framed portal** | A centred arch or Deco frame holds the image; scrolling zooms through the frame into the next section | Art Deco, Quiet Luxury, 70s Groovy | Hotels, spirits, perfume, restaurants |
 
 For heroes H17–H19, follow `interactive-3d-motion.md` (immersion levels, build recipes, performance rules).
 

@@ -101,6 +101,11 @@ Rules:
 
 ## 3. Build recipes
 
+> **Motion Contract:** every scroll animation here must play in both directions — scrubbed to the
+> scroll position, or replaying when the section is re-entered from above or below. Never animate
+> "once". The reusable reveal system, 18 reversible effects and the motion QA checklist are in
+> `motion-library.md`.
+
 ### 3.1 Smooth scroll + GSAP ScrollTrigger (L1–L2)
 ```js
 import Lenis from 'lenis';
@@ -133,7 +138,7 @@ gsap.to(track, {
 ```
 GSAP, including its plugins, is free to use. Use `gsap.matchMedia()` to give mobile simpler timelines.
 
-### 3.2 CSS-only scroll reveals (L1, no JavaScript)
+### 3.2 CSS-only scroll reveals (L1, no JavaScript; reversible because it is tied to scroll position)
 ```css
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -142,6 +147,7 @@ GSAP, including its plugins, is free to use. Use `gsap.matchMedia()` to give mob
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 ```
+For reveal-in *and* reveal-out, use the two-animation version in `motion-library.md` §2.1.
 Use the View Transitions API (`document.startViewTransition`, or `@view-transition { navigation: auto; }`
 for multi-page sites) for shared-element page transitions.
 
