@@ -1,7 +1,7 @@
 {
   "name": "monk-style-ux",
-  "version": "3.0.0",
-  "description": "Agency-grade UI/UX design skill (unofficial). Detects the business type, locks to your brand colours and fonts, finds a big idea and picks from 34 style directions, backed by 2,794 Awwwards winners and 1,368 studio samples classified by industry and style, UX/UI theory and scroll motion that replays both ways.",
+  "version": "4.0.0",
+  "description": "Agency-grade UI/UX design skill (unofficial). Routes each request (critique, fix, feature, redesign, new build, 3D), detects the business type, locks to your brand, picks from 35 style directions and 24 contemporary 2026 approaches, backed by 2,794 Awwwards winners and 1,368 studio samples, UX/UI theory, reversible scroll motion, a tested 3D example and honest QA.",
   "author": {
     "name": "Nafiz4041",
     "url": "https://github.com/Nafiz4041"
@@ -9,5 +9,21 @@
   "homepage": "https://github.com/Nafiz4041/monk-style-ux-skill",
   "repository": "https://github.com/Nafiz4041/monk-style-ux-skill",
   "license": "MIT",
-  "keywords": ["ui", "ux", "design", "branding", "landing-page", "dashboard", "design-system", "animation", "awwwards", "case-study"]
+  "keywords": [
+    "ui",
+    "ux",
+    "design",
+    "branding",
+    "landing-page",
+    "dashboard",
+    "design-system",
+    "animation",
+    "awwwards",
+    "case-study",
+    "3d",
+    "webgl",
+    "accessibility",
+    "art-direction",
+    "revision"
+  ]
 }

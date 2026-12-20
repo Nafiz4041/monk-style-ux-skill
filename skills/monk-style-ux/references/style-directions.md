@@ -1,6 +1,6 @@
 # Style directions library
 
-34 distinct art directions, distilled from ~1,370 published works by 18 studios and 2,794 Awwwards winners (see
+35 distinct art directions, distilled from ~1,370 published works by 18 studios and 2,794 Awwwards winners (see
 `agency-studies.md` and `interactive-3d-motion.md`). **Top studios have no single house style.** They pick a direction for each
 client from its industry, audience, price tier and personality. Do the same: pick ONE direction
 per project (optionally borrowing one element from a second), then build tokens from its recipe.
@@ -664,3 +664,83 @@ Each lists the matching style file where you can find real award-winning example
 - **Motion:** jittery stop-motion (steps()), draggable collage pieces, glitch transitions.
 - **Signature moves:** a draggable collage hero; hand-drawn annotations on content.
 - **Avoid:** losing the CTA and navigation in the noise — they must stay clean and consistent.
+
+## 35. Creator's Desk (tactile stationery on dark grain)
+*Added in v4 from a live study of mzacademybd.com (2026-12-21), a site the skill owner likes. Learn the
+system; do not copy its brand, photos, logo or copy.*
+- **Feel:** warm, human, hands-on, a studio desk at night. Real objects (badges, notebooks, tape,
+  tickets) sit on a dark grainy table, lit by one hot accent colour.
+- **Best for:** skills academies and bootcamps, creative courses, creator tools, agencies that hire,
+  communities, workshops, events with "passes", any brand that sells *practice* and *people*.
+- **Seen at:** mzacademybd.com (Next.js, studied live at 1440 px and 375 px).
+- **Palettes:** (a) canvas #0B0B0B, raised panel #1C1C1C, paper #E6DED9, cream text on dark
+  #FFF5E4, ink on paper #0F0F0F, accent #FC622A, clay photo backdrop #AC7969, muted #8F8F8F.
+  (b) Same structure for another brand: canvas #0D0F0C, paper #ECE8DD, accent = the brand's hottest
+  colour (e.g. lime #C6F432 or blue #2F5BFF). **The accent always comes from the client brand.**
+- **Type:** a tight neo-grotesk for everything, regular weight with negative tracking on display
+  (H1 72 px / 400 / -0.03em, line height 1.5 when stickers sit inline) - free: Inter Tight, Cabinet
+  Grotesk, General Sans (Fontshare). A handwriting face only for annotations and form fields
+  (Caveat, Gochi Hand, Reenie Beanie). Tiny uppercase labels (10-11 px, +0.08em) for field names.
+  Bangla: Hind Siliguri / Noto Sans Bengali for text, a hand face with Bengali support for notes.
+- **Layout:** centred section titles, generous dark gaps, one "object" per section. Each section is
+  a different physical metaphor, so no two sections look alike (rhythm comes from objects, not from
+  alternating backgrounds).
+- **Components (the signature):**
+  - *ID badge / lanyard card* for alumni or team: paper card in a dark clip frame with two punch
+    holes, slightly tilted photo on a clay backdrop, labelled "Name" / "Occupation" lines with the
+    value in handwriting. Shown as a slow marquee or carousel.
+  - *Spiral notebook* for outcomes: two orange pages joined by black ring binding (rings vertical on
+    desktop, horizontal on mobile when the pages stack); dark sibling cards for the rest.
+  - *Taped photo on torn paper* for course cards: tilted thumbnail, tape strips at corners, paper
+    card with real price, struck-through old price, discount tag, handwritten "What you will learn"
+    with a drawn arrow, a ruled checklist, accent CTA.
+  - *Ticket stub comparison*: three columns, the brand column is paper-coloured with notched
+    semicircle cut-outs top and bottom and dashed perforations; competitors are dark. Stacks
+    vertically on mobile with the notches between parts.
+  - *Bento grid with die-cut stickers*: dark cells with dashed dividers, people cut out with an
+    accent outline, outline-style stickers (book, cap, camera) overlapping cell edges.
+  - *Form as a notepad*: paper panel split by a dashed perforation; left half photo + handwritten
+    "Let's talk"; right half underline-only inputs, a handwritten title, a full-width accent submit.
+  - *Giant footer wordmark* cropped by the bottom edge, with legal details (licence, address,
+    payment logos) above it.
+- **Shape:** 16-20 px radius on panels, 8-10 px on buttons; dashed 1 px dividers; notches made with
+  radial-gradient masks; stickers rotated -8 to 12 degrees; never rotate text blocks or inputs.
+- **Imagery:** real people photographed against one flat backdrop colour, cut out cleanly; real
+  classroom/studio photos for proof; outline stickers drawn in the accent colour at one stroke
+  width. A fine noise texture (2-5 % opacity) over every dark surface.
+- **Motion (L1, calm):** slow alumni marquee (100 s+ loop, pause on hover/focus and a visible pause
+  control, stopped under reduced motion), carousel story transitions with arrow buttons, sticker
+  pop-in **Replay** on section entry, hero sticker chips that cycle every few seconds. No scroll
+  hijack. Honour `prefers-reduced-motion` (the live site has a reduced-motion rule).
+- **Signature moves:** stickers and faces set inline inside the headline (H26); every section is a
+  different desk object; the brand column of a comparison is a physical ticket.
+- **Avoid:** fake skeuomorphism without content (tape on everything), more than one accent colour,
+  handwriting for body text or prices, decorative stickers covering text, low-contrast grey on the
+  dark panels (#8F8F8F on #1C1C1C is 5.3:1, fine; anything darker fails), emoji instead of
+  drawn stickers, **white text on a mid-orange accent** (#FFF on #FC622A is 3.0:1, fails for normal
+  text; use ink #0F0F0F on the accent = 6.3:1, as the live site does).
+
+**Recipe CSS (tested in `demo/creators-desk.html`):**
+```css
+:root{--canvas:#0b0b0b;--panel:#1c1c1c;--paper:#e6ded9;--cream:#fff5e4;--ink:#0f0f0f;--accent:#fc622a}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* inline sticker chip in a headline */
+.chip{display:inline-grid;place-items:center;height:.9em;aspect-ratio:1;border-radius:.22em;
+  vertical-align:-.08em;background:var(--accent);margin-inline:.08em}
+/* ticket stub: notches top and bottom + dashed perforated sides */
+.ticket{background:var(--paper);color:var(--ink);border-inline:2px dashed #0006;
+  --r:18px;-webkit-mask:radial-gradient(var(--r) at 50% 0,#0000 98%,#000) top/100% 51% no-repeat,
+  radial-gradient(var(--r) at 50% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(var(--r) at 50% 0,#0000 98%,#000) top/100% 51% no-repeat,
+  radial-gradient(var(--r) at 50% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+/* spiral binding between two notebook pages */
+.rings{background:repeating-linear-gradient(to bottom,transparent 0 10px,#111 10px 16px,transparent 16px 24px);
+  width:22px;border-radius:6px}
+/* tape strip */
+.tape{position:absolute;width:64px;height:20px;background:#fff9;rotate:-8deg;
+  box-shadow:0 1px 2px #0003;backdrop-filter:blur(1px)}
+.hand{font-family:"Caveat",cursive;font-size:1.35em;line-height:1}
+```
+

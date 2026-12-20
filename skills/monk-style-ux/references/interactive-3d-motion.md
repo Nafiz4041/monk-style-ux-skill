@@ -51,7 +51,8 @@ moves the camera through *one* idea:
 
 Rules:
 - Pick the lowest level that tells the story well.
-- Business sites usually peak at L2, with one L3 moment.
+- Business sites usually peak at L2, with one L3 moment. A commercial site can also be complete at
+  L0: add immersive scenes only when they explain or sell something.
 - Never put L3–L4 behind a primary conversion flow (sign-up, checkout, booking).
 
 ## 2. Pattern library
@@ -100,6 +101,11 @@ Rules:
 - **Sound:** an optional ambient track with a visible toggle, off by default (Monet 100, Overworld, Emotion).
 
 ## 3. Build recipes
+
+> **Deeper implementation:** `spatial.md` covers choosing still vs. video vs. model-viewer vs. Three.js,
+> camera framing maths, a reversible scroll timeline, input ownership, cleanup and a 0/.25/.5/.75/1/.5/0
+> test. `starter.md` + `assets/product-story/` is a complete tested example (Lumen lamp: GLB, viewer,
+> reversible pose, finish switch, separate/assemble, keyboard controls, WebGL fallback).
 
 > **Motion Contract:** every scroll animation here must play in both directions — scrubbed to the
 > scroll position, or replaying when the section is re-entered from above or below. Never animate

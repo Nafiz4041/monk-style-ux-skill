@@ -102,3 +102,31 @@ For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-mon
 - Awwwards Sites of the Year (30): https://www.awwwards.com/websites/sites_of_the_year/
 - Live visits: https://lusion.co, https://www.igloo.inc
 - Each site's Awwwards page lists its "Elements" (scroll, mouse, loading, transition…), palette and technologies. These were collected for every site above.
+
+## v4 (2026-12-21): task routing, evidence-based QA, 2026 fieldwork, a tested 3D example, Creator's Desk
+- **v4 draft review.** A v4.0.0 draft (built on v3) was read in full and every suggestion was tested
+  before merging:
+  - all 42 research links in `fieldwork-2026.md` returned HTTP 200, and all 12 Codrops case-study titles match;
+  - the 20 code blocks pass `node --check`, and the quantity logic in `build-examples.md` B returns the expected totals;
+  - the Lumen demo passes `npm test` (66 meshes, 328 poses, reversal) and `npm run build` reproduces the
+    shipped `demo/Lumen.html` byte for byte; `npm run model` regenerates an identical GLB;
+  - in a browser, scroll scrubs the lamp apart and back to the identical starting pose, and the finish,
+    separate and reset controls work.
+- **Merged:** the task router, `revision.md`, `direction.md`, `implementation.md`, `verification.md`,
+  `evaluations.md`, `build-examples.md`, `atlas-2026.md`, `fieldwork-2026.md`, `spatial.md`,
+  `starter.md`, `assets/product-story/`, honesty rules, and the H1–H25 reference fix.
+- **Kept from v3, against the draft:**
+  - the bidirectional Motion Contract. The draft allowed "settle once"; v4 keeps "never once" for scroll
+    reveals and adds the draft's rule that state changes never replay.
+  - the variety rules, generic detector and jury lens, now limited to new work and never allowed to
+    override a failed check.
+  - the 3D build recipes, which the draft had deleted.
+  - the GSAP licence note. https://gsap.com/pricing/ says "GSAP is now 100% free", contrary to the draft's doubt.
+- **Ported:** `scripts/find_references.mjs` (Node), because Python is often missing on Windows. The
+  Python version is kept for ChatGPT's code interpreter.
+- **Live study:** https://mzacademybd.com (MZ Academy, Dhaka, Next.js), visited 2026-12-21 at 1440 px
+  and 375 px. Every section was inspected; the computed fonts, colours and keyframes were read; and the
+  contrast was measured. This became direction **#35 Creator's Desk**, hero **H26**, and education
+  notes in `business-types.md`. An original demo of the direction is at `demo/creators-desk.html`
+  (fictional brand; tested for Replay in both directions, marquee pause, form states, and no sticker
+  overlapping text at 375 px).

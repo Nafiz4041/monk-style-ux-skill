@@ -86,6 +86,9 @@ When starting a design (or when the user asks for options):
 
 ## 5. Variety rules (no two designs alike)
 
+> These rules apply to **new** designs and to requested alternatives. A **revision** keeps every
+> approved decision (font, palette, hero, photos) and changes only what was asked; see `revision.md`.
+
 - **Within a conversation:** each new design changes at least 4 of these 8 axes vs. the previous one:
   palette base, type genre, shape language, hero archetype, imagery family, density, signature move,
   section rhythm. Also change the **idea source** (§3) — never two "metaphor" concepts in a row.
@@ -125,6 +128,10 @@ Before delivering, score your design 1–10 on each and write one sentence per s
 - **Creativity:** the big idea, originality, the peak moment.
 - **Content:** copy quality, imagery, storytelling, real information.
 If any score is below 7, fix that area first. Creativity below 7 means the concept step was skipped.
+
+A self-score is a critique aid, not evidence. It never overrides a failed check from
+`verification.md`: a missing required task, a broken control, an inaccessible flow or a visual you
+could not render. Report those as fail or unverified, whatever the score.
 
 ---
 

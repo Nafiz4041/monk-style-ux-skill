@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen · Portable lamp study</title>
+<style>
+*{box-sizing:border-box}
+:root{font:100%/1.45 Arial,Helvetica,sans-serif;color:#23241f;background:#f2f1eb}
+body,h1,h2,p{margin:0}
+button,a{color:inherit;font:inherit;text-underline-offset:.3em}
+button{min-height:44px;padding:0 .88rem;cursor:pointer;background:none;border:1px solid #888981;border-radius:5px}
+button:hover{border-color:black}
+button[aria-pressed=true]{background:#252621;color:white;border-color:#252621}
+button[data-color]:before{content:"";display:inline-block;background:var(--paint);width:.78rem;height:.78rem;border-radius:50%;margin-right:.4rem;border:1px solid #eee9;vertical-align:-.06em}
+:focus-visible{outline:3px solid #0059bc;outline-offset:4px}
+#stage{min-height:100vh;min-height:100svh;padding:0 5vw;display:grid;grid-template-rows:auto 1fr auto}
+.story{height:268vh;height:268svh}
+.story #stage{position:sticky;top:0;height:100vh;height:100svh}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1.1rem 0;font-size:.9rem}
+header{border-bottom:1px solid #b1b1a8}
+header strong,footer span:first-child{font:600 .77rem/1.35 monospace;text-transform:uppercase;letter-spacing:.09em}
+footer{border-top:1px solid #b1b1a8}
+section{display:grid;grid-template-columns:38% 62%;align-items:center;padding:2vh 0}
+h1{font-size:clamp(4rem,9.8vw,12rem);line-height:1.02;letter-spacing:-.085em;font-weight:500;margin-left:-.065em}
+#chapter{color:#95401c;font-size:1.25rem;letter-spacing:-.03em}
+.copy{font-size:clamp(1rem,1.4vw,1.35rem);max-width:30ch;margin:1rem 0 1.6rem;letter-spacing:-.015em}
+#well{position:relative;width:100%;height:68vh;height:68svh;isolation:isolate}
+#well:before{content:"";position:absolute;background:radial-gradient(ellipse closest-side,#5543314a,transparent);width:64%;height:13%;left:18%;bottom:8%;opacity:var(--shadow,1);z-index:-1}
+svg,canvas{width:100%;height:100%;display:block}
+canvas{touch-action:pan-y pinch-zoom;cursor:grab}
+canvas:active{cursor:grabbing}
+.ready .fallback,#story:not(.ready) .interactive{display:none}
+.controls, .row{display:flex;gap:.45rem;flex-wrap:wrap}
+.controls{flex-direction:column;gap:.65rem;font-size:.92rem}
+#details{background:#20221f;color:#f2f1eb;padding:9vw 5vw}
+h2{font-size:clamp(2.1rem,5vw,6rem);line-height:1.06;font-weight:400;letter-spacing:-.055em}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;padding:0;list-style:none;margin:3rem 0}
+li{border-top:1px solid #71736a;padding:1rem 0}
+li strong{display:block;font-size:1.3rem;margin-bottom:.65rem}
+#details a:focus-visible{outline-color:#ffd3ad}
+@media(max-width:760px){
+ section{display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+ article{display:contents}
+ h1{font-size:clamp(3rem,15vw,5rem)}
+ #chapter{font-size:1rem}
+ .copy{margin:.5rem 0;max-width:40ch}
+ #well{height:38vh;height:38svh}
+ .controls{order:2;align-items:center}
+ button{padding:0 .62rem}
+ ol{grid-template-columns:auto}
+ header,footer{padding:.85rem 0}
+}
+@media(max-height:610px),(max-width:350px){#well{height:18rem}}
+@media(prefers-reduced-motion:reduce){.story{height:auto}.story #stage{height:auto;position:static}}
+</style>
+</head>
+<body>
+<main>
+<div id="story">
+<div id="stage">
+<header><strong>Object study &nbsp; 01</strong><a id="details-link" href="#details">Skip to details</a></header>
+<section aria-labelledby="title">
+<article>
+<p id="chapter">Portable light</p>
+<h1 id="title">Lumen</h1>
+<p class="copy">A wide enamel shade, a ribbed diffuser and a dial you can find in the dark.</p>
+<div class="interactive controls">
+<div class="row" role="group" aria-label="Enamel finish">
+<button style="--paint:#e35729" data-color="#e35729" aria-pressed="true">Ember</button>
+<button style="--paint:#38558b" data-color="#38558b" aria-pressed="false">Cobalt</button>
+</div>
+<div class="row" role="group" aria-label="Model view">
+<button id="left" aria-label="Turn left 45 degrees">−45°</button>
+<button id="right" aria-label="Turn right 45 degrees">+45°</button>
+<button id="parts">Separate</button>
+<button id="reset">Reset view</button>
+</div>
+</div>
+</article>
+<div id="well">
+<canvas id="view" class="interactive" aria-label="A lamp with a domed metal shade, wire handle, fluted lens and broad base. Use the view buttons or drag horizontally." role="img"></canvas>
+<svg class="fallback" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side elevation of an orange portable lamp with a wire handle and a ribbed lens" viewBox="-180 -180 360 360">
+<path d="M-27 -84a27 27 0 0 1 54 0" fill="none" stroke="#45473e" stroke-width="6"/>
+<rect x="-42" y="-36" width="84" height="93" rx="5" fill="#ffe2a7"/>
+<path d="M-35 -34V54M-25 -34V54M-15 -34V54M-5 -34V54M5 -34V54M15 -34V54M25 -34V54M35 -34V54" stroke="#fff4d2" stroke-width="4"/>
+<path d="M-68 95H68V112H-68ZM-47 49H47V61H-47ZM-18 -89H18V-79H-18Z" fill="#242421"/>
+<path d="M-113 -34Q-115 -43 -100 -50Q0 -114 100 -50Q115 -43 113 -34ZM-45 55H45Q44 71 73 79Q82 83 76 102H-76Q-82 83 -73 79Q-44 71 -45 55Z" fill="#e35729"/>
+<circle cy="88" r="12" fill="#272825"/><path d="M0 78V84" stroke="#fff" stroke-width="2"/>
+</svg>
+</div>
+</section>
+<footer><span>Monk UX / 04</span><span class="interactive">Drag to turn or use the controls.</span><span class="fallback" id="fallbackNote">Static elevation</span></footer>
+</div>
+</div>
+<div id="details">
+<h2>Three parts of one light.</h2>
+<ol>
+<li><strong>01 &nbsp; Shade</strong>A wire handle arches above the shallow dome. A pale underside faces the lens.</li>
+<li><strong>02 &nbsp; Diffuser</strong>A translucent cylinder sits between two thin rings. Vertical ribs run around its surface.</li>
+<li><strong>03 &nbsp; Base</strong>A single front dial projects from the enamel housing. A dark foot supports the lamp.</li>
+</ol>
+<p>Fictional product study · <a href="#story">Return to Lumen</a></p>
+</div>
+</main>
+<!--BUNDLE-->
+</body>
+</html>

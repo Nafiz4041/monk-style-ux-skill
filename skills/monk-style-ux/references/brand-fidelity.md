@@ -6,7 +6,8 @@ output still comes back in the model's favourite palette and fonts. This file ma
 an existing website, or a company name that already exists.
 
 ## 0. Priority order (when things conflict)
-1. **Accessibility and legal requirements** (contrast, readable sizes) — adjust *lightness* only.
+1. **Accessibility and legal requirements** (contrast, readable sizes) — first use an approved compliant pair,
+   surface or variant; otherwise adjust *lightness* only, never hue.
 2. **The brand** (logo, colours, fonts, voice, imagery rules).
 3. **The chosen style direction** — it adapts to the brand, never the other way round.
 4. Trends and personal taste — last.
@@ -197,7 +198,7 @@ use the closest free substitute and **say so** in the output:
 
 ## 9. Brand Token Map & verification (mandatory output when a brand exists)
 
-Add this table under the Direction Card:
+Add this table under the Direction Card (for a small revision, keep it in your notes and show only what changed):
 ```
 | Token                | Value     | Source                     |
 |----------------------|-----------|----------------------------|
@@ -215,7 +216,7 @@ Add this table under the Direction Card:
 - [ ] Fonts are the brand's or the declared substitutes.
 - [ ] The logo is the real file, correct version, with clear space.
 - [ ] Voice matches the brand adjectives.
-- [ ] Contrast fixes changed lightness only, never hue.
+- [ ] Contrast fixes used an approved pair or changed lightness only (never hue); logo untouched.
 
 ---
 

@@ -1,0 +1,8 @@
+{
+  "name":"monk-ux-product-study",
+  "private":true,
+  "type":"module",
+  "scripts":{"model":"node export.mjs","test":"node check.mjs","build":"node bundle.mjs"},
+  "dependencies":{"three":"0.187.0"},
+  "devDependencies":{"esbuild":"0.25.11"}
+}

@@ -35,6 +35,16 @@ it plays again. 3D/WebGL specifics are in `interactive-3d-motion.md`.
 8. **Never hijack scroll speed** beyond a light smooth-scroll (Lenis `lerp` 0.08–0.12); never
    disable native scrolling; keyboard, trackpad, touch and anchor links must still work.
 
+9. **State changes are not scroll effects.** "Added to cart", "Saved", "Sent", a toast, a consent banner
+   or a screen-reader announcement happens once, when the action happens, and never replays on scroll.
+   Reading-heavy and shopping pages use **Enter-reverse** (calm) rather than Replay, so text the visitor
+   is reading never disappears.
+10. **Record each effect:** trigger, properties, range, owner (CSS / IO / GSAP), interrupt behaviour,
+   reduced-motion state and cleanup. One controller per property, never two writers.
+
+For scroll-linked 3D and pinned product stories, read `spatial.md` (reversible pose maths, sticky
+tracks, controls outside the canvas) and the working example in `starter.md`.
+
 Write motion in the Direction Card as:
 `trigger → effect → mode`, e.g. `section enters at 85% → lines rise from mask (stagger .06) → Replay`.
 
@@ -154,10 +164,10 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 window.addEventListener('load', () => ScrollTrigger.refresh());
 ```
 `toggleActions` order is **onEnter, onLeave, onEnterBack, onLeaveBack**. `'play none none none'`
-is the "only once" bug — never use it.
+is the "only once" bug — never use it for scroll reveals.
 
 GSAP (all plugins, including SplitText, ScrollSmoother, DrawSVG, MorphSVG, Flip) is free for
-commercial use since v3.13.
+commercial use since v3.13 (gsap.com/pricing: "GSAP is now 100% free", thanks to Webflow).
 
 ### 2.4 Framer Motion / Motion for React
 ```jsx

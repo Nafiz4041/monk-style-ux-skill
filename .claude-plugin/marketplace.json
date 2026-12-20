@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Monk-Style UX: a UI/UX design skill for Claude.",
-    "version": "3.0.0"
+    "version": "4.0.0"
   },
   "plugins": [
     {
       "name": "monk-style-ux",
       "source": "./",
-      "description": "Agency-grade UI/UX skill (unofficial): business-type detection, Brand Lock, 34 style directions, a library of 2,794 Awwwards winners by industry and style, UX/UI theory and reversible scroll motion.",
-      "version": "3.0.0",
+      "description": "Agency-grade UI/UX design skill (unofficial). Routes each request (critique, fix, feature, redesign, new build, 3D), detects the business type, locks to your brand, picks from 35 style directions and 24 contemporary 2026 approaches, backed by 2,794 Awwwards winners and 1,368 studio samples, UX/UI theory, reversible scroll motion, a tested 3D example and honest QA.",
+      "version": "4.0.0",
       "category": "design"
     }
   ]

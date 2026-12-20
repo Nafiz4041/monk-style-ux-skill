@@ -4,7 +4,7 @@
 
 Classification is automatic (keyword rules over each site's title, description and highlighted elements, plus its Awwwards category). Agency and portfolio sites are filed as agencies/portfolios even when they describe their clients. A spot-check found about 4 in 5 sites in the right business type, so read the description before citing a reference. Studio samples are classified from their titles only; mockups, logos and icon sets stay in `other.md`.
 
-How to use: identify the business type first (`../business-types.md`), open that category file, then open 1–2 style files for the direction you are considering. Read the "What the winners do" stats, pick 3–5 references from **different style clusters**, and say which idea you take from each.
+How to use: identify the business type first (`../business-types.md`), open that category file, then open 1–2 style files for the direction you are considering. Read the "What the winners do" stats, pick 3–5 references from **different style clusters**, and say which idea you take from each. A catalogue entry is a lead: the live site may have changed, so never claim an interaction you have not seen. For a fast keyword search run `node scripts/find_references.mjs "fashion print" --style minimal` (or the `.py` version) from the skill folder.
 
 ## By business type
 

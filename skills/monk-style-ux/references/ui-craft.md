@@ -132,7 +132,7 @@ triadic (playful, needs a dominant) · neutral + one loud accent (modern default
 - **Asymmetry & broken grid:** deliberate offsets, overlapping images and text crossing columns create
   energy — but the underlying grid must still exist so the break reads as intentional.
 - **Rhythm:** alternate dense and airy sections, full-bleed and contained, light and dark — the page
-  should "breathe" like a magazine, never repeat the same section shape twice in a row.
+  should "breathe" like a magazine, repeat patterns when they support scanning or comparison.
 - **Breakpoints by content,** not devices; design 375, 768, 1280, 1440+ explicitly; check 320 and 1920.
 
 ---

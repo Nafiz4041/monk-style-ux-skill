@@ -4,7 +4,7 @@ The studied studios vary the **structure** as much as the colours. A centred hea
 buttons + screenshot + three feature cards is one option out of many, not the default. Pick a
 hero archetype and a section rhythm that suit the chosen style direction.
 
-## A. Hero archetypes (pick one; never reuse the same one for consecutive projects)
+## A. Hero archetypes (choose by task and content; for new projects in one chat, don't repeat the previous hero)
 
 | # | Archetype | What it looks like | Fits directions | Seen at |
 |---|---|---|---|---|
@@ -34,6 +34,8 @@ hero archetype and a section rhythm that suit the chosen style direction.
 | H24 | **Draggable collage** | Stickers, cut-outs and photos scattered over the hero that the visitor can drag; headline stays fixed and clean | Maximalist Collage, Memphis, Scrapbook | Streetwear, snacks, festivals, music |
 | H25 | **Arched / framed portal** | A centred arch or Deco frame holds the image; scrolling zooms through the frame into the next section | Art Deco, Quiet Luxury, 70s Groovy | Hotels, spirits, perfume, restaurants |
 
+| H26 | **Sticker-inline headline** | Centred 2-line headline with small brand stickers, icons or a face photo set *inside* the words (pill-shaped, same cap height); one line of subcopy; accent CTA + paper-coloured CTA; dark grain field | Creator's Desk (#35), Playful | Academies, bootcamps, creator tools, communities |
+
 For heroes H17–H19, follow `interactive-3d-motion.md` (immersion levels, build recipes, performance rules).
 
 ## B. Navigation styles
@@ -44,7 +46,7 @@ For heroes H17–H19, follow `interactive-3d-motion.md` (immersion levels, build
 - Side/vertical nav or fullscreen overlay menu (Editorial, Portfolio).
 - Bottom tab bar on mobile apps (floating pill or flat).
 
-## C. Section patterns: vary them, never stack the same type twice
+## C. Section patterns: vary them by purpose (repeat a pattern only when it helps comparison)
 
 **Proof:**
 - logo marquee

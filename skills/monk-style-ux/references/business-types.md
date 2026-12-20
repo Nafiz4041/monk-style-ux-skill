@@ -4,7 +4,7 @@ Step 1 of every design: **identify what kind of business this is**, because the 
 the conversion goal, the must-have pages, the trust signals, the UX priorities and which styles fit.
 Then open the matching file in `library/` for real award-winning references.
 
-Direction numbers refer to `style-directions.md`; hero codes (H1–H19) to `layout-archetypes.md`;
+Direction numbers refer to `style-directions.md`; hero codes (H1–H25) to `layout-archetypes.md`;
 immersion levels (L0–L4) to `interactive-3d-motion.md`.
 
 ---
@@ -260,7 +260,13 @@ Look (safe / distinctive directions) · Hero · Motion · Pitfalls · Library**.
 - Must-have: programs/courses with outcomes, admissions steps & deadlines, fees/scholarships,
   faculty, campus life, events, apply CTA; edtech: curriculum, instructors, free trial, certificates.
 - Look: safe 15 Corporate (universities) / 19 Illustrated (edtech); distinctive 12 Editorial,
-  5 Colour-Block, 25 Bauhaus, 30 Desktop OS (coding schools). Motion: L1.
+  5 Colour-Block, 25 Bauhaus, 30 Desktop OS (coding schools), **35 Creator's Desk** (skills
+  academies, bootcamps, creative courses: alumni as ID badges, outcomes in a notebook, course cards
+  with real prices). Motion: L1.
+- Course academies (Bangladesh and similar markets) also need: price in ৳ with the discount shown
+  honestly, a phone-first contact form (name + mobile required, email optional), alumni proof with
+  real names and jobs, an offline/in-person vs. recorded comparison, and the trade licence and address
+  in the footer.
 
 **Art, culture, museums & foundations** — `library/art-culture-museum.md`
 - Must-have: exhibitions (current/upcoming/past), visit info (hours, tickets, accessibility),
@@ -394,6 +400,7 @@ Safe pick = the expected direction; distinctive picks = what separates agency wo
 | Grocery / delivery app | 10 Clean Product | 5 Colour-Block | H6 | Musemind Gromuse, FocoTik Tazai Mart |
 | Kids / baby / toys | 7 Kids Rounded | 19 Illustrated | H11 | Dcastalia Avonee, Musemind WonderBuddy |
 | Education / edtech (adult) | 19 Illustrated | 10 Clean Product, 5 Colour-Block | H2, H11 | Halo Lab Toko, Skillex |
+| Skills academy / creative bootcamp | 35 Creator's Desk | 19 Illustrated, 8 Dark Tech | H26, H2 | mzacademybd.com (studied 2026-12-21) |
 | University / school | 15 Corporate | 12 Editorial | H1 | Notionhive BRAC University, Dcastalia NZUAC |
 | Travel / tourism | 11 Nature-Photo | 2 Luxury, 19 Illustrated, 13 Retro posters | H6, H1 | Orizon Walktour, Notionhive St Kitts |
 | Airline / mobility / automotive | 3 Cinematic Dark | 9 Abstract 3D | H12, H15 | Fantasy Velar, FocoTik QUASAR |

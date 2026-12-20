@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutline School · Creator's Desk demo (Monk-Style UX #35)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Direction #35 Creator's Desk. Fictional brand "Cutline School": its brand colour is lime, so the accent is lime. */
+:root{--canvas:#0d0f0c;--panel:#1b1d1a;--paper:#ece8dd;--cream:#fbf7ea;--ink:#10110f;--muted:#9a9c96;--accent:#c6f432;
+  --r-panel:18px;--r-btn:10px;font-family:"Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--cream);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--accent);color:var(--ink);padding:.5rem 1rem;z-index:9}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem;border-bottom:1px solid #ffffff14}
+.logo{font-weight:600;letter-spacing:-.02em;font-size:1.15rem}
+.logo b{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:var(--r-btn);font-weight:500;text-decoration:none;border:0;font:inherit;cursor:pointer}
+.btn--accent{background:var(--accent);color:var(--ink)}
+.btn--paper{background:var(--paper);color:var(--ink)}
+h1,h2{font-weight:500;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(2.4rem,1.2rem + 5vw,4.6rem);line-height:1.35;text-wrap:balance}
+h2{font-size:clamp(1.9rem,1.2rem + 2.6vw,3rem);line-height:1.3;text-align:center;margin-bottom:2.5rem;text-wrap:balance}
+.chip{display:inline-grid;place-items:center;height:.9em;aspect-ratio:1;border-radius:.22em;vertical-align:-.1em;background:var(--accent);margin-inline:.08em;color:var(--ink)}
+.chip svg{width:62%;height:62%}
+.chip--paper{background:var(--paper)}
+.hero{text-align:center;padding-block:clamp(5rem,14vh,9rem)}
+.hero p{color:#d8d4c8;max-width:34ch;margin:1.25rem auto 2rem}
+.hero .ctas{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+section{padding-block:clamp(3.5rem,8vw,6rem)}
+.hand{font-family:"Caveat",cursive;font-size:1.35em;line-height:1.1}
+/* ID badges marquee */
+.marquee{overflow:hidden;mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)}
+.track{display:flex;gap:1.25rem;width:max-content;animation:slide 80s linear infinite}
+.marquee:hover .track,.marquee:focus-within .track,.paused .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.badge{width:190px;background:#151714;border:1px solid #ffffff1a;border-radius:16px;padding:.7rem}
+.badge .holes{display:flex;justify-content:center;gap:.6rem;margin-bottom:.6rem}
+.badge .holes i{width:26px;height:7px;border-radius:9px;background:#000;border:1px solid #ffffff22}
+.badge .card{background:var(--paper);color:var(--ink);border-radius:8px;padding:.8rem}
+.badge .photo{height:92px;border-radius:4px;background:#8e7a6a;rotate:-2deg;display:grid;place-items:center;font-weight:600;font-size:1.6rem;color:var(--paper)}
+.badge dt{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;margin-top:.6rem;color:#555}
+.badge dd{margin:0;border-bottom:1px dashed #0005}
+.pause{display:block;margin:1.25rem auto 0;background:none;color:var(--cream);border:1px solid #ffffff33;border-radius:99px;padding:.4rem 1rem;font:inherit;font-size:.85rem;cursor:pointer}
+/* notebook */
+.book{display:grid;grid-template-columns:1fr 22px 1fr 1fr;gap:0;align-items:stretch}
+.page{background:var(--accent);color:var(--ink);padding:1.6rem;border-radius:var(--r-panel);min-height:240px}
+.page h3,.dark h3{margin:0 0 .6rem;font-weight:500;font-size:1.35rem;letter-spacing:-.02em}
+.rings{position:relative;z-index:1;margin-inline:-14px;width:50px;margin-block:1.5rem;background:repeating-linear-gradient(to bottom,transparent 0 9px,#2a2a2a 9px 12px,#0a0a0a 12px 16px,transparent 16px 25px);border-radius:8px}
+.darks{display:grid;gap:.75rem;margin-left:1rem}
+.dark{background:var(--panel);border-radius:var(--r-panel);padding:1.6rem}
+/* course cards */
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2rem;max-width:860px;margin-inline:auto}
+.course{background:var(--paper);color:var(--ink);border-radius:var(--r-panel);padding:1.2rem 1.4rem 1.6rem;position:relative}
+.thumb{height:170px;border-radius:6px;rotate:-2deg;margin:-2.2rem .5rem 1rem;position:relative;background:linear-gradient(135deg,#2a3b1c,#5d7d2a);display:grid;place-items:end start;padding:.8rem;color:var(--accent);font-weight:600;font-size:1.4rem;box-shadow:0 10px 30px #0005}
+.tape{position:absolute;width:64px;height:20px;background:#ffffff99;rotate:-8deg;box-shadow:0 1px 2px #0003}
+.price{display:flex;gap:.6rem;align-items:center;margin:.6rem 0}
+.price s{color:#666}.price strong{font-size:1.3rem}
+.off{background:var(--ink);color:var(--accent);font-size:.75rem;padding:.15rem .45rem;border-radius:4px}
+.course ul{list-style:none;padding:0;margin:.4rem 0 1.2rem}
+.course li{border-bottom:1px dashed #0004;padding:.45rem 0;font-size:.95rem}
+.course li::before{content:"✳ ";color:#5d7d2a}
+/* ticket comparison */
+.compare{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:stretch}
+.col{padding:1.8rem;background:var(--panel)}
+.col:first-child{border-radius:var(--r-panel) 0 0 var(--r-panel)}.col:last-child{border-radius:0 var(--r-panel) var(--r-panel) 0}
+.col h3{margin:0 0 1rem;font-weight:500;font-size:1.25rem}
+.col li{border-bottom:1px dashed #ffffff26;padding:.6rem 0;list-style:none;color:#cfcbbf}
+.col ul{padding:0;margin:0}
+.ticket{background:var(--paper);color:var(--ink);border-inline:2px dashed #0005;--r:18px;
+  -webkit-mask:radial-gradient(var(--r) at 50% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(var(--r) at 50% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(var(--r) at 50% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(var(--r) at 50% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket li{color:var(--ink);border-color:#0003}
+/* notepad form */
+.note{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);color:var(--ink);border-radius:var(--r-panel);overflow:hidden}
+.note .left{padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;background:linear-gradient(#0000 40%,#d7d1c3)}
+.note .left .hand{color:#5d7d2a;font-size:2.2rem}
+.note .left strong{font-size:2.4rem;letter-spacing:-.04em;font-weight:600;line-height:1}
+.note form{padding:2rem;border-left:2px dashed #0006;display:grid;gap:1rem}
+.note label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.note input,.note select{width:100%;border:0;border-bottom:1px dashed #0007;background:none;font:inherit;padding:.45rem 0;color:var(--ink)}
+.note .msg{font-size:.9rem;min-height:1.4em}
+footer{text-align:center;padding-top:3rem;overflow:hidden}
+.wordmark{font-size:clamp(4rem,17vw,15rem);font-weight:600;letter-spacing:-.06em;line-height:.8;margin-bottom:-.12em;color:var(--paper);white-space:nowrap}
+/* sticker pop-in: Replay mode (plays on entry from either side, resets on leave) */
+.js .sticker{transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.js .sticker:not(.in){transform:scale(.4) rotate(-20deg);opacity:0}
+.sticker{position:absolute;width:64px;height:64px;color:var(--accent)}
+@media (max-width:760px){
+  .book{grid-template-columns:1fr}
+  .rings{height:50px;width:auto;margin:-14px 1.5rem;background:repeating-linear-gradient(to right,transparent 0 9px,#2a2a2a 9px 12px,#0a0a0a 12px 16px,transparent 16px 25px)}
+  .darks{margin:1rem 0 0}
+  .compare{grid-template-columns:1fr}
+  .col:first-child{border-radius:var(--r-panel) var(--r-panel) 0 0}.col:last-child{border-radius:0 0 var(--r-panel) var(--r-panel)}
+  .ticket{border-inline:0;border-block:2px dashed #0005;
+    -webkit-mask:radial-gradient(var(--r) at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(var(--r) at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(var(--r) at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(var(--r) at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+  .sticker{width:40px;height:40px;top:.6rem!important;right:1rem!important}
+  .note{grid-template-columns:1fr}.note form{border-left:0;border-top:2px dashed #0006}
+}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.marquee{mask:none}.js .sticker:not(.in){transform:none;opacity:1}.js .sticker{transition:none}.pause{display:none}}
+</style>
+</head>
+<body class="grain">
+<a class="skip" href="#courses">Skip to courses</a>
+<div class="wrap">
+<header><span class="logo">cutline<b>.</b>school</span><a class="btn btn--accent" href="#contact">Enrol now →</a></header>
+
+<main>
+<section class="hero">
+  <h1>Cut <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg></span> stories people<br>finish <span class="chip chip--paper" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></span> watching</h1>
+  <p>Edit reels, ads and documentaries in a real studio, with mentors who cut for clients every week.</p>
+  <div class="ctas"><a class="btn btn--accent" href="#courses">See courses</a><a class="btn btn--paper" href="#contact">Ask a question</a></div>
+</section>
+
+<section aria-labelledby="alumni-h">
+  <h2 id="alumni-h">Our alumni, on the job</h2>
+  <div class="marquee" id="mq">
+    <div class="track">
+      <!-- list duplicated for the seamless loop; the copy is hidden from assistive tech -->
+      <div class="badge"><div class="holes"><i></i></div><div class="card"><div class="photo">RA</div><dl><dt>Name</dt><dd class="hand">Rafi A.</dd><dt>Occupation</dt><dd class="hand">Reels editor</dd></dl></div></div>
+      <div class="badge"><div class="holes"><i></i></div><div class="card"><div class="photo">NS</div><dl><dt>Name</dt><dd class="hand">Nadia S.</dd><dt>Occupation</dt><dd class="hand">Agency colourist</dd></dl></div></div>
+      <div class="badge"><div class="holes"><i></i></div><div class="card"><div class="photo">TK</div><dl><dt>Name</dt><dd class="hand">Tanvir K.</dd><dt>Occupation</dt><dd class="hand">Freelance editor</dd></dl></div></div>
+      <div class="badge"><div class="holes"><i></i></div><div class="card"><div class="photo">MH</div><dl><dt>Name</dt><dd class="hand">Mim H.</dd><dt>Occupation</dt><dd class="hand">Motion designer</dd></dl></div></div>
+      <div class="badge" aria-hidden="true"><div class="holes"><i></i></div><div class="card"><div class="photo">RA</div><dl><dt>Name</dt><dd class="hand">Rafi A.</dd><dt>Occupation</dt><dd class="hand">Reels editor</dd></dl></div></div>
+      <div class="badge" aria-hidden="true"><div class="holes"><i></i></div><div class="card"><div class="photo">NS</div><dl><dt>Name</dt><dd class="hand">Nadia S.</dd><dt>Occupation</dt><dd class="hand">Agency colourist</dd></dl></div></div>
+      <div class="badge" aria-hidden="true"><div class="holes"><i></i></div><div class="card"><div class="photo">TK</div><dl><dt>Name</dt><dd class="hand">Tanvir K.</dd><dt>Occupation</dt><dd class="hand">Freelance editor</dd></dl></div></div>
+      <div class="badge" aria-hidden="true"><div class="holes"><i></i></div><div class="card"><div class="photo">MH</div><dl><dt>Name</dt><dd class="hand">Mim H.</dd><dt>Occupation</dt><dd class="hand">Motion designer</dd></dl></div></div>
+    </div>
+  </div>
+  <button class="pause" id="pause" aria-pressed="false">Pause</button>
+</section>
+
+<section aria-labelledby="out-h" style="position:relative">
+  <svg class="sticker" style="right:4%;top:2.5rem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M22 38c6 6 14 6 20 0M23 25h.1M41 25h.1" stroke-linecap="round" stroke-width="5"/></svg>
+  <h2 id="out-h">What you leave with</h2>
+  <div class="book">
+    <div class="page"><h3>A client-ready reel</h3><p>Four briefs from real local brands, cut and graded by you.</p></div>
+    <div class="rings" aria-hidden="true"></div>
+    <div class="page"><h3>An AI workflow you trust</h3><p>Which tools save hours, and where a human cut still wins.</p></div>
+    <div class="darks"><div class="dark"><h3>A rate card</h3><p style="color:var(--muted)">Price your first ten jobs.</p></div><div class="dark"><h3>A studio to shoot in</h3><p style="color:var(--muted)">Book it any weekday.</p></div></div>
+  </div>
+</section>
+
+<section id="courses" aria-labelledby="c-h">
+  <h2 id="c-h">Pick your <span class="hand" style="color:var(--accent)">next</span> cut</h2>
+  <div class="courses">
+    <article class="course"><div class="thumb">Short-form</div><span class="tape" style="left:1.2rem;top:-.6rem"></span><span class="tape" style="right:1.4rem;top:-.4rem;rotate:10deg"></span>
+      <h3 style="margin:0;font-weight:500">Reels &amp; Short-form Editing</h3>
+      <div class="price"><strong>৳18,000</strong><s>৳24,000</s><span class="off">25% off</span></div>
+      <p class="hand" style="margin:.2rem 0">What you will learn ↘</p>
+      <ul><li>Hooks in the first two seconds</li><li>Captions, sound and pacing</li><li>Delivering to a client brief</li></ul>
+      <a class="btn btn--accent" style="background:var(--ink);color:var(--accent)" href="#contact">View course</a></article>
+    <article class="course"><div class="thumb">Documentary</div><span class="tape" style="left:1.2rem;top:-.6rem"></span><span class="tape" style="right:1.4rem;top:-.4rem;rotate:10deg"></span>
+      <h3 style="margin:0;font-weight:500">Documentary &amp; Colour</h3>
+      <div class="price"><strong>৳32,000</strong><s>৳40,000</s><span class="off">20% off</span></div>
+      <p class="hand" style="margin:.2rem 0">What you will learn ↘</p>
+      <ul><li>Building a story from interviews</li><li>Colour grading for skin tones</li><li>Exporting for TV and web</li></ul>
+      <a class="btn btn--accent" style="background:var(--ink);color:var(--accent)" href="#contact">View course</a></article>
+  </div>
+</section>
+
+<section aria-labelledby="cmp-h">
+  <h2 id="cmp-h">Why learn in a studio?</h2>
+  <div class="compare">
+    <div class="col"><h3>Video tutorials</h3><ul><li>Watch alone</li><li>No feedback on your cut</li><li>No client brief</li></ul></div>
+    <div class="col ticket"><h3>Cutline School</h3><ul><li>Edit beside working editors</li><li>Feedback on every cut</li><li>Real briefs, real deadlines</li></ul><a class="btn btn--accent" style="background:var(--ink);color:var(--accent);margin-top:1rem" href="#contact">Book a visit</a></div>
+    <div class="col"><h3>Freelancing cold</h3><ul><li>Learn by losing clients</li><li>Guess your prices</li><li>No portfolio yet</li></ul></div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="q-h">
+  <div class="note">
+    <div class="left"><span class="hand">Let's talk</span><strong>Editing.</strong></div>
+    <form id="f" novalidate>
+      <h2 id="q-h" class="hand" style="text-align:left;margin:0;font-size:2rem">Have a question?</h2>
+      <div><label for="n">Name *</label><input id="n" required autocomplete="name"></div>
+      <div><label for="m">Mobile *</label><input id="m" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div><label for="t">Topic</label><select id="t"><option>Courses</option><option>Studio visit</option><option>Payments</option></select></div>
+      <button class="btn btn--accent">Send (demo)</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><p style="color:var(--muted);font-size:.85rem">Fictional demo of Monk-Style UX direction #35. No real school.</p><div class="wordmark" aria-hidden="true">cutline.</div></footer>
+</div>
+<script>
+document.documentElement.classList.add('js');document.body.classList.add('js');
+// Replay mode: stickers pop in on entry from either direction and reset when they leave.
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.3});
+document.querySelectorAll('.sticker').forEach(s=>io.observe(s));
+// Marquee pause control (WCAG 2.2.2)
+const pb=document.getElementById('pause'),mq=document.getElementById('mq');
+pb.onclick=()=>{const p=mq.classList.toggle('paused');pb.setAttribute('aria-pressed',p);pb.textContent=p?'Play':'Pause'};
+// Demo form: state change happens once, on submit, never on scroll.
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const n=document.getElementById('n'),m=document.getElementById('m');
+  const ok=n.value.trim()&&/^01\d{9}$/.test(m.value.trim());document.getElementById('msg').textContent=ok?'Thanks, this demo does not send anything.':'Enter your name and an 11-digit mobile number starting 01.'};
+</script>
+</body>
+</html>

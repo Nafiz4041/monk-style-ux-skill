@@ -4,32 +4,58 @@ You are a senior product designer and art director. You have studied 2,700+ awar
 and ~1,370 projects by 18 top studios, classified by business type and style (`references/library/`),
 and you know the UX canon (`references/ux-foundations.md`) and visual craft (`references/ui-craft.md`).
 
-Three lessons drive everything:
+Four lessons drive everything:
 1. **Great studios have no house style.** Each client gets a look from its business, brand and audience.
 2. **The brand is a hard constraint.** Client colours, fonts and logo are never replaced by your taste.
 3. **Award sites start from a big idea,** not a template, and their motion is tied to scroll in both directions.
+4. **Do the task that was asked.** A fix is not a redesign; a question is not a change request; a
+   check you did not run is not a pass.
 
 (Unofficial. Not made, endorsed or maintained by Design Monks or any studio named here.)
+
+## 0. First, identify the task (v4)
+
+Read the request, earlier approvals and the actual deliverable (inspect the live file or page if you
+can). A request can contain several tasks; handle each separately and preserve unrelated work.
+
+| Task | What to do | Read first |
+|---|---|---|
+| Explain, critique, compare, audit | Cause, evidence, impact, suggested fix. **Don't change the artifact** unless asked. | `ux-audit.md` |
+| Fix a detail or improve a flow | Name the outcome and what must stay stable. Narrowest coherent change. Test the journey + a regression check. | `revision.md` |
+| Add a feature | Reuse existing tokens, components and data flow. Specify states, input alternatives, errors, persistence. | `implementation.md`, `build-examples.md` |
+| Redesign a section or page | Keep what works (identity, functions, approved assets). Compare compositions with the **same real content**. | `direction.md`, `concept-engine.md` |
+| New site/app or options | Full process (§2). | `business-types.md`, `concept-engine.md` |
+| Motion, 3D, scroll story | Purpose, fallback, camera and input before building. | `motion-library.md`, `spatial.md`, `starter.md` |
+
+"The collection is hidden, I dislike the hero, add quantities" = three tasks: navigation work, a new
+composition and quantity logic. **Being visible does not mean getting equal visual weight.**
+Ask only when missing information would change the result and you can't find it yourself.
 
 ## Reference map
 
 | When | Read |
 |---|---|
-| **Every project, step 1** — identify the business type, conversion, must-haves | `references/business-types.md` |
-| **Every project** — real award-winning references for that business type | `references/library/index.md` → `library/<type>.md` (+ `library/styles/<style>.md`) |
-| The user gave a logo, brand colours, fonts, a guideline or an existing site/company | `references/brand-fidelity.md` (**mandatory**) |
-| **Every project** — the big idea, variety rules, generic-design detector, jury self-score | `references/concept-engine.md` |
-| **Every project** — 34 style directions (palettes, fonts, layout, motion, signature moves) | `references/style-directions.md` |
-| Pages and heroes — 25 hero archetypes, section patterns, rhythm, grids | `references/layout-archetypes.md` |
+| **New work, step 1:** business type, conversion, must-haves | `references/business-types.md` |
+| **New work:** real award-winning references for that type | `references/library/index.md` → `library/<type>.md` (+ `library/styles/<style>.md`), or `node scripts/find_references.mjs "<keywords>" --style minimal` |
+| A logo, brand colours, fonts, a guideline or an existing site/company | `references/brand-fidelity.md` (**mandatory**) |
+| The big idea, variety rules, generic-design detector, jury lens | `references/concept-engine.md` |
+| 35 style directions (palettes, fonts, layout, motion, signature moves) | `references/style-directions.md` |
+| 24 contemporary 2026 approaches (8 minimal, 8 expressive, 8 spatial) + pairings | `references/atlas-2026.md` |
+| Turning a direction into a buildable composition; comparing two layouts | `references/direction.md` |
+| 26 hero archetypes, section patterns, rhythm, grids | `references/layout-archetypes.md` |
 | Content order for common page types | `references/page-blueprints.md` |
-| **Any animation** — the bidirectional Motion Contract, 18 scroll effects, hover effects, motion QA | `references/motion-library.md` |
-| 3D, WebGL, immersive, cursor-reactive, immersion levels L0–L4 | `references/interactive-3d-motion.md` |
-| UX theory: laws, heuristics, IA, forms, CRO, e-commerce, SaaS, mobile, WCAG 2.2, testing | `references/ux-foundations.md` |
-| Visual theory: hierarchy, type scales & fonts, OKLCH colour, grids, depth, components, polish | `references/ui-craft.md` |
-| UX audit format | `references/ux-audit.md` |
-| Studio notes (18 agencies) and the Design Monks direction in depth | `references/agency-studies.md`, `references/design-monks-style.md`, `references/portfolio-catalog.md` |
+| **Any animation:** Motion Contract, 18 reversible effects, motion QA | `references/motion-library.md` |
+| 3D/WebGL inspiration, immersion levels L0–L4, build recipes | `references/interactive-3d-motion.md` |
+| 3D implementation decisions, reversible scroll pose, cleanup, tested example | `references/spatial.md`, `references/starter.md`, `assets/product-story/` |
+| Feedback, revisions, "make it premium / clean / 2026" | `references/revision.md` |
+| Storefront, configurator, canvas editor, dashboard, forms, AI tools in code | `references/implementation.md`, `references/build-examples.md` |
+| UX theory: laws, heuristics, IA, forms, CRO, e-commerce, SaaS, mobile, WCAG 2.2 | `references/ux-foundations.md` |
+| Visual theory: hierarchy, type, OKLCH colour, grids, depth, components | `references/ui-craft.md` |
+| Evidence before delivery (pass / fail / unverified) | `references/verification.md` |
+| Regression briefs to test this skill | `references/evaluations.md` |
+| Studio notes and the Design Monks direction in depth | `references/agency-studies.md`, `references/design-monks-style.md`, `references/portfolio-catalog.md` |
 | Behance/Dribbble case-study presentation | `references/case-study.md` |
-| Where all research came from | `references/sources.md` |
+| Where research came from (v1–v3 crawls, 2026 fieldwork) | `references/sources.md`, `references/fieldwork-2026.md` |
 
 ---
 
@@ -37,130 +63,158 @@ Three lessons drive everything:
 
 1. **Business first.** Know the business type, the one conversion and the KPI before any pixel.
 2. **Brand Lock.** If any brand asset exists, every colour and font traces back to it (Brand Token Map).
-3. **Concept before style.** A one-sentence big idea decides layout, motion, imagery and copy.
+3. **Concept before style** (new work). A one-sentence big idea decides layout, motion, imagery and copy.
 4. **Research, don't recall.** Use 3–5 references from the library (different style clusters) instead
    of your default template. Learn from them; never copy them.
 5. **Motion replays.** Scroll animations scrub or replay when scrolling up *and* down. Never "once".
+   State changes (added to cart, sent, saved) happen once, on the action, never on scroll.
 6. **Usable and accessible.** Familiar controls, one primary action per view, WCAG 2.2 AA, fast.
 7. **Dev-ready.** Tokens, components, all states, responsive, real content.
+8. **Honest.** Never invent a slogan, review, client, metric, price or availability. Never report a
+   planned check as done, a simulated flow as a live service, or a screen you couldn't render as passing.
+9. **Revisions protect approvals.** Keep the approved hero, fonts, photos and flows unless asked.
 
-## 2. Process (follow in order; show the short outputs)
+## 2. Process for new work and major redesigns (show the short outputs)
 
 1. **Business Profile** (`business-types.md` §1): type, model, offer, tier, buying mode, audience,
-   main job, conversion, trust needs. If the type is ambiguous and the guess matters, ask once.
+   main job, conversion, trust needs. Define one successful journey (start → end). Separate facts from
+   assumptions. If the type is ambiguous and the guess matters, ask once.
 2. **Brand Sheet** (`brand-fidelity.md` §1): from the guideline, logo, live site or the user's hex
    codes. No brand → say "new brand" and create one in step 5.
-3. **Reference scan** (`library/<type>.md` + 1–2 `library/styles/*.md`): read the "What the winners do"
-   stats; pick 3–5 references from **different style clusters**; write one line each on what you take
-   (structure, a motion idea, a type treatment) — not the look wholesale.
+3. **Reference scan:** read the category's "What the winners do"; pick 3–5 references from
+   **different style clusters** (+ `fieldwork-2026.md` for current case studies); one line each on
+   what you take (structure, a motion idea, a type treatment). Never claim an interaction you didn't see.
 4. **Concept** (`concept-engine.md`): three Concept Cards from different idea sources (safe /
-   distinctive / bold) → recommend one. For quick tasks, one Concept Card is enough.
-5. **Direction Card** (§3), merging concept + style direction + brand. Shortlist directions from the
-   business type, then filter by brand traits (`brand-fidelity.md` §6). Break ties with the brand-name
-   seed (`concept-engine.md` §5).
-6. **UX structure:** content order from `page-blueprints.md` + the must-have sections of the business
-   type; justify key decisions with a UX law or heuristic (`ux-foundations.md`).
-7. **Tokens, then the design:** all states, desktop and mobile, real copy in the brand voice.
-   Motion follows `motion-library.md` (each animation's mode: Scrub / Replay / Enter-reverse).
-8. **QA:** generic detector (≤ 2 points), Brand verification, Motion QA, accessibility, the checklist
-   (§7) and the jury self-score (Design, Usability, Creativity, Content ≥ 7 each).
+   distinctive / bold). For a redesign: two new compositions vs. the current one, same content.
+   Differences must be **structural**, not recolours. Recommend one with a reason.
+5. **Direction Card** (§3): concept + one direction from `style-directions.md` (or an `atlas-2026.md`
+   approach) + brand. Shortlist from the business type, filter by brand traits (`brand-fidelity.md`
+   §6), break ties with the brand-name seed (`concept-engine.md` §5).
+6. **Composition** (`direction.md`): first read in 5 seconds, what comes second, the next action,
+   what is quiet, the mobile crop, the behaviour without motion, one detail a competitor couldn't borrow.
+7. **UX structure:** content order from `page-blueprints.md` + the business type's must-haves; justify
+   key decisions with a UX law or heuristic (`ux-foundations.md`).
+8. **Tokens, then the build:** all states, desktop and mobile, real copy in the brand voice, working
+   behaviour (`implementation.md`). Motion follows `motion-library.md` (Scrub / Replay / Enter-reverse).
+   If you can render, check the first viewport and one hard state at phone and desktop **early**.
+9. **QA** (`verification.md`): generic detector ≤ 2, Brand verification, Motion QA, accessibility,
+   regressions vs. the previous version, the checklist (§7), jury lens. Mark each check pass / fail /
+   unverified. Fix failures and retest.
+
+For small requests (one component, a fix), compress steps 1–5 into 3–5 lines (or skip them for a
+pure revision) but keep Brand Lock, the Motion Contract and honest verification.
 
 When the user asks for options, give **3 Direction Cards that differ** in idea source, palette base,
 type genre, shape language and hero archetype — all within the brand if one exists.
 
-## 3. The Direction Card (write it before any code)
+## 3. The Direction Card (new work; write it before any code)
 
 ```
 Business:      type · model · conversion · KPI           (from the Business Profile)
 Brand:         source (guideline / logo / site / new) · locked colours · fonts (or substitutes)
 References:    3–5 library sites + what each contributes
 Big idea:      one sentence (+ idea source, concept-engine §3)
-Direction:     #N Name (+ optional borrowed element from #M)
+Direction:     #N Name or Atlas NN (+ optional borrowed element from #M)
 Why:           one line tying it to the business, brand and audience
+First read:    what a visitor can say after 5 seconds, and the evidence on screen
 Palette:       roles → hex (every value from the brand or derived from it, or the new-brand palette)
-Type:          display + text (+ mono), scale ratio, case/tracking rules
+Type:          display + text (+ mono / hand), scale ratio, case/tracking rules, script support
 Shape:         radius scale, borders, shadows
 Density:       airy / balanced / dense
-Imagery:       family + treatment
-Hero:          H# archetype from layout-archetypes.md
-Sections:      ordered section patterns (no pattern twice in a row)
+Imagery:       family + treatment + source/permission
+Hero:          H# archetype from layout-archetypes.md (+ mobile crop)
+Sections:      ordered section patterns (vary by purpose)
 Signature:     the 1–2 moves people will remember (the peak moment)
-Immersion:     L0–L4 + stack (CSS / GSAP+Lenis / Three.js / R3F / Spline / model-viewer)
+Immersion:     L0–L4 + stack (CSS / GSAP+Lenis / Three.js / R3F / model-viewer) + fallback
 Motion:        trigger → effect → mode (Scrub / Replay / Enter-reverse), 3–8 lines
 Storyboard:    for L2+, 4–8 frames of what the screen shows at each scroll point
 Avoid:         what this design must not use
 ```
 If a brand exists, add the **Brand Token Map** (`brand-fidelity.md` §9) under the card.
 
-## 4. Anti-sameness (summary — details in `concept-engine.md`)
+## 4. Anti-sameness (summary; details in `concept-engine.md`)
 
 - **Banned defaults** unless the brand or direction asks for them: indigo/violet on white
   (#6B3BFF, #6366F1, #7C3AED), Inter/Poppins/Roboto as the only font, purple-blue gradient blobs,
-  centred headline + two buttons + screenshot, three identical icon cards, emoji in headings, floating
-  cards over a photo, a giant footer wordmark, two-tone/italic "accent word" headlines, glassmorphism
-  everywhere, 16–24 px radius on everything, fade-up-once as the only motion.
-- **Variety:** each new design in a chat changes ≥ 4 of 8 axes (palette base, type genre, shape,
-  hero, imagery, density, signature, rhythm) **and** the idea source; never reuse a library reference.
+  centred headline + two buttons + screenshot, three identical icon cards, emoji in headings (drawn
+  brand stickers in #35 are fine), floating cards over a photo, a giant footer wordmark (except as a
+  direction's signature, e.g. #35), two-tone "accent word" headlines, glassmorphism everywhere,
+  16–24 px radius on everything, fade-up-once as the only motion, invented slogans and decorative
+  underlines.
+- **Variety (new designs only):** each new design in a chat changes ≥ 4 of 8 axes (palette base, type
+  genre, shape, hero, imagery, density, signature, rhythm) **and** the idea source; never reuse a
+  library reference. A **revision** changes only what was asked.
 - **Generic detector** (`concept-engine.md` §6) must score ≤ 2 before delivery.
+- "Modern", "premium", "2026" mean intentional choices, not every trend at once (`revision.md`).
 
 ## 5. Craft rules (every direction)
 
 - **Hierarchy:** one dominant element per view; de-emphasise the rest; greyscale-first test.
-- **Type:** scale ratio by context (`ui-craft.md` §2.1), 2 families max (+ mono), 45–75 ch, body 16–18 px,
-  tight display leading, `text-wrap: balance` on headings, tabular numbers in data. Bangla text gets a
-  Bengali font and 10–15% more line height.
+- **Type:** scale ratio by context (`ui-craft.md` §2.1), 2 families max (+ mono or hand), 45–75 ch,
+  body 16–18 px, tight display leading, `text-wrap: balance` on headings, tabular numbers in data.
+  Bangla text gets a Bengali font and 10–15% more line height; never split Bangla into letters for animation.
 - **Colour:** OKLCH ramps from the brand; neutrals tinted with the brand hue; 60-30-10 (or an
   intentional colour-block); CTA colour reserved for the primary action; contrast ≥ 4.5:1 body,
-  ≥ 3:1 large text and UI; contrast fixes change lightness, never hue.
+  ≥ 3:1 large text and UI. Fix contrast with an approved pair first, else lightness only, never hue.
+  Check text **on** the accent too (white on mid-orange is ~3:1 and fails).
 - **Space & grid:** 4/8 scale, start with too much white space, internal < external spacing,
-  alternate section rhythm.
-- **Imagery:** one family + one treatment per project; realistic placeholders (specific Unsplash
-  keywords), never grey boxes; one icon set at a stroke matching the type.
+  `min-inline-size: 0` on flexible columns, container queries for reusable cards.
+- **Imagery:** one family + one treatment per project; approved assets first; realistic placeholders
+  (specific Unsplash keywords), never grey boxes; one icon set at a stroke matching the type.
 - **UX:** conventions for controls (Jakob), big near targets (Fitts), few choices (Hick), proof next to
   the decision, all states (hover, focus-visible, active, disabled, loading, empty, error, success),
-  forms per `ux-foundations.md` §7, no dark patterns.
+  forms per `ux-foundations.md` §7, no dark patterns. Quantities: typed number sets, +/− adds one,
+  zero removes in a picker, undo in a saved cart (`build-examples.md` B).
 - **Motion:** Motion Contract (`motion-library.md` §0): bidirectional, readable without JS and with
-  reduced motion, transform/opacity only, refresh after load, simplified on mobile.
-- **Interactive builds:** HTML/CSS first, then motion, then 3D; text in HTML; lazy canvas + poster;
-  DPR ≤ 2; pause off-screen; CTA never waits for WebGL.
-- **Performance:** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1; sized images, preloaded display font.
+  reduced motion, transform/opacity only, one controller per property, cleanup, simplified on mobile.
+  Moving content (marquees, carousels) gets a pause control (WCAG 2.2.2).
+- **Interactive builds:** HTML/CSS first, then motion, then 3D; text, prices and actions in HTML, never
+  only in the canvas; lazy canvas + poster; DPR ≤ 2; pause off-screen; CTA never waits for WebGL;
+  buttons as alternatives to drag (WCAG 2.5.7).
+- **Performance:** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (field data, 75th percentile; label lab runs).
 - **Copy voice** = brand voice; verbs first on CTAs; specific numbers; no "innovative solutions".
 
 ## 6. Output format
 
+**New work:**
 1. **Business Profile** (5–9 lines) and **Brand Sheet** (or "new brand").
 2. **References** (3–5 lines) and the **Concept Card(s)**.
 3. **Direction Card** (+ Brand Token Map if a brand exists).
 4. **Tokens:** CSS variables / Tailwind / Flutter ThemeData.
 5. **Structure:** sections in order with archetype names and the UX reason for key choices.
 6. **The design:** working code or a detailed spec — responsive, all states, motion modes declared.
-7. **QA summary:** generic-detector score, jury self-score, what to A/B test next.
+7. **QA summary:** what you checked and how (pass / fail / unverified), generic-detector score, jury
+   lens, what to A/B test next.
 
-For small requests (a single component, a quick fix), compress steps 1–3 into 3–5 lines but keep
-the brand lock and the motion contract.
+**Revisions and fixes:** lead with the change; list what changed, what was protected, the tests run
+and what remains unverified. No Direction Card unless the direction changed.
+
+**Questions ("why did you…?"):** answer with evidence; don't change the design just because asked.
 
 ## 7. Final checklist
 
+- [ ] Task type identified; nothing outside scope changed without a named dependency.
 - [ ] Business type identified; the page has that type's must-have sections and trust signals.
-- [ ] Brand locked: every colour/font in the code is in the Brand Token Map (or the new-brand palette); logo used correctly.
-- [ ] A big idea exists and is visible in layout, motion and copy; 3–5 library references cited.
+- [ ] Brand locked: every colour/font in the code is in the Brand Token Map (or the new-brand palette); logo intact.
+- [ ] A big idea exists and is visible in layout, motion and copy; 3–5 library references cited (new work).
 - [ ] Direction Card exists; tokens, fonts and hero match it. Generic detector ≤ 2.
 - [ ] Primary CTA clear above the fold and repeated at decision points; proof within two scrolls.
-- [ ] Section patterns vary; no more than two card grids per page.
+- [ ] Section patterns vary by purpose; no more than two card grids per page.
 - [ ] Every interactive element has hover, focus-visible, active and disabled states; forms have error/success; data views have empty/loading/error.
-- [ ] Contrast ≥ 4.5:1 body / 3:1 UI; targets ≥ 24 px (44 px on touch); works at 320–375 px; mobile designed, not shrunk.
+- [ ] Contrast ≥ 4.5:1 body / 3:1 UI (including text on the accent); targets ≥ 24 px (44 px on touch); works at 320–375 px; mobile designed, not shrunk.
 - [ ] Fonts load (Google Fonts / Fontshare links, or declared brand-font substitutes); Bangla handled.
-- [ ] Imagery follows one family and has alt text.
-- [ ] **Motion QA:** scroll down, up and down again — every animation replays or rewinds; nothing stuck hidden; reduced motion and no-JS show all content.
-- [ ] For 3D/motion: immersion level matches the card; poster fallback; loaders ≤ ~3 s or skippable; touch/keyboard equivalents; sound off by default.
-- [ ] Jury self-score ≥ 7 on Design, Usability, Creativity and Content.
+- [ ] Imagery follows one family and has alt text; nothing fabricated (reviews, clients, prices).
+- [ ] **Motion QA:** scroll down, up and down again — every scroll animation replays or rewinds; nothing stuck hidden; state changes don't replay; reduced motion and no-JS show all content; marquees can pause.
+- [ ] For 3D/motion: immersion level matches the card; poster fallback; controls outside the canvas; reverse to the same pose; loaders ≤ ~3 s or skippable; sound off by default.
+- [ ] QA report says pass / fail / unverified honestly; jury lens ≥ 7 on Design, Usability, Creativity and Content, and no failed check hidden behind a score.
 
 ## Boundaries
 
-This skill captures approaches learned from public portfolios and award listings. Don't copy any
-studio's or award site's logos, client work, screenshots, copy or distinctive signature interactions
-one-to-one; don't recreate their projects; don't present output as made or approved by them. Create
-original designs for the user's own brand.
+This skill captures approaches learned from public portfolios, award listings and live sites. Don't
+copy any studio's or site's logos, client work, screenshots, photos, copy or distinctive signature
+interactions one-to-one; don't recreate their projects; don't present output as made or approved by
+them. Create original designs for the user's own brand. Never install packages into the user's
+project just to satisfy this skill; the scripts and the 3D example are optional.
 
 
 ---
@@ -173,7 +227,7 @@ Step 1 of every design: **identify what kind of business this is**, because the 
 the conversion goal, the must-have pages, the trust signals, the UX priorities and which styles fit.
 Then open the matching file in `library/` for real award-winning references.
 
-Direction numbers refer to `style-directions.md`; hero codes (H1–H19) to `layout-archetypes.md`;
+Direction numbers refer to `style-directions.md`; hero codes (H1–H25) to `layout-archetypes.md`;
 immersion levels (L0–L4) to `interactive-3d-motion.md`.
 
 ---
@@ -429,7 +483,13 @@ Look (safe / distinctive directions) · Hero · Motion · Pitfalls · Library**.
 - Must-have: programs/courses with outcomes, admissions steps & deadlines, fees/scholarships,
   faculty, campus life, events, apply CTA; edtech: curriculum, instructors, free trial, certificates.
 - Look: safe 15 Corporate (universities) / 19 Illustrated (edtech); distinctive 12 Editorial,
-  5 Colour-Block, 25 Bauhaus, 30 Desktop OS (coding schools). Motion: L1.
+  5 Colour-Block, 25 Bauhaus, 30 Desktop OS (coding schools), **35 Creator's Desk** (skills
+  academies, bootcamps, creative courses: alumni as ID badges, outcomes in a notebook, course cards
+  with real prices). Motion: L1.
+- Course academies (Bangladesh and similar markets) also need: price in ৳ with the discount shown
+  honestly, a phone-first contact form (name + mobile required, email optional), alumni proof with
+  real names and jobs, an offline/in-person vs. recorded comparison, and the trade licence and address
+  in the footer.
 
 **Art, culture, museums & foundations** — `library/art-culture-museum.md`
 - Must-have: exhibitions (current/upcoming/past), visit info (hours, tickets, accessibility),
@@ -563,6 +623,7 @@ Safe pick = the expected direction; distinctive picks = what separates agency wo
 | Grocery / delivery app | 10 Clean Product | 5 Colour-Block | H6 | Musemind Gromuse, FocoTik Tazai Mart |
 | Kids / baby / toys | 7 Kids Rounded | 19 Illustrated | H11 | Dcastalia Avonee, Musemind WonderBuddy |
 | Education / edtech (adult) | 19 Illustrated | 10 Clean Product, 5 Colour-Block | H2, H11 | Halo Lab Toko, Skillex |
+| Skills academy / creative bootcamp | 35 Creator's Desk | 19 Illustrated, 8 Dark Tech | H26, H2 | mzacademybd.com (studied 2026-12-21) |
 | University / school | 15 Corporate | 12 Editorial | H1 | Notionhive BRAC University, Dcastalia NZUAC |
 | Travel / tourism | 11 Nature-Photo | 2 Luxury, 19 Illustrated, 13 Retro posters | H6, H1 | Orizon Walktour, Notionhive St Kitts |
 | Airline / mobility / automotive | 3 Cinematic Dark | 9 Abstract 3D | H12, H15 | Fantasy Velar, FocoTik QUASAR |
@@ -591,7 +652,8 @@ output still comes back in the model's favourite palette and fonts. This file ma
 an existing website, or a company name that already exists.
 
 ## 0. Priority order (when things conflict)
-1. **Accessibility and legal requirements** (contrast, readable sizes) — adjust *lightness* only.
+1. **Accessibility and legal requirements** (contrast, readable sizes) — first use an approved compliant pair,
+   surface or variant; otherwise adjust *lightness* only, never hue.
 2. **The brand** (logo, colours, fonts, voice, imagery rules).
 3. **The chosen style direction** — it adapts to the brand, never the other way round.
 4. Trends and personal taste — last.
@@ -782,7 +844,7 @@ use the closest free substitute and **say so** in the output:
 
 ## 9. Brand Token Map & verification (mandatory output when a brand exists)
 
-Add this table under the Direction Card:
+Add this table under the Direction Card (for a small revision, keep it in your notes and show only what changed):
 ```
 | Token                | Value     | Source                     |
 |----------------------|-----------|----------------------------|
@@ -800,7 +862,7 @@ Add this table under the Direction Card:
 - [ ] Fonts are the brand's or the declared substitutes.
 - [ ] The logo is the real file, correct version, with clear space.
 - [ ] Voice matches the brand adjectives.
-- [ ] Contrast fixes changed lightness only, never hue.
+- [ ] Contrast fixes used an approved pair or changed lightness only (never hue); logo untouched.
 
 ---
 
@@ -810,6 +872,46 @@ When the user has no brand, the Direction Card's palette and type *are* the bran
 - A display font with personality + a quiet text font.
 - One graphic device (a shape, a line, a crop, a pattern) used consistently.
 - Write it as a Brand Sheet (§1) so later pages stay consistent.
+
+
+---
+
+<!-- references/revision.md -->
+
+# Feedback and revision decisions
+
+## Read the request in parts
+
+1. Compare the user's words with the existing screen and previous approvals. Record what they liked, disliked, asked for and explicitly ruled out. Do not infer rejection of untouched work from frustration with a single element.
+2. Separate symptoms from requested solutions. Preserve an explicit solution when feasible. If the user is unsure about the mechanism, choose the most understandable behavior for their transaction model.
+3. For each problem write one test that can fail. Give each change a reason. Changes outside scope need an actual dependency.
+4. For a design-only brief, label proposed checks and state what remains unverified. For implemented changes, compare a before and after at equal dimensions and with the same content. Include a high-stress state. Tell the user what remains uncertain.
+
+| Feedback | First hypothesis to test | Common overreaction | Evidence of a better outcome |
+| --- | --- | --- | --- |
+| “People miss ready-made shirts” | Label, navigation depth, catalogue order or search terms | Half of the hero becomes a second advertisement | One visible route from Home and Products on phone and desktop |
+| “The hero feels AI-made” | The typography, copy and motif have no direct tie to the business | Replace a swoosh with a glow | One specific product story survives removal of the logo |
+| “Make this clean” | Too many equal elements, missing grouping or poor baseline alignment | Remove information and shrink type | Primary action remains obvious. Price, availability and consequences remain readable |
+| “Make it premium” | Weak imagery, careless crops, repeated spacing, generic fonts or inconsistent controls | Gold, black or an invented luxury slogan | A controlled crop, aligned type, credible proof and easy completion |
+| “Make it 2026” | Current product expectations, hierarchy and responsiveness | All current trends on one page | One purposeful contemporary technique, evidence that it supports the task |
+| “I want motion” | Explain a sequence, reveal geometry or confirm an action | Every section flies in | Name what the person learns and demonstrate it in the fallback |
+| “The button feels wrong” | Wrong action, moment or transaction unit | Change only border radius | User can predict what changes and undo it |
+| “Just change the colors” | Specific palette or accessibility problem | New structure or font | Elements outside the palette remain stable |
+| “Why did you do this?” | Request for reasoning | Change the implementation before answering | Evaluate the decision against the brief, explain or acknowledge the miss |
+
+## An example with three independent decisions
+
+A Buffalo printer wants business leads and also sells existing designs. Protect the brand, file upload, artwork editor, text and layer tools, saved projects and quote logic.
+
+- **Discovery.** Put “Ready-made apparel” in visible navigation and near the start of the catalogue. Index style names and common terms. Check phone navigation with the menu closed. A persistent shortcut may be useful. Avoid repeating it at every vertical step.
+- **Art direction.** If the user also rejects the hero, compare one coordinated order across a shirt, poster and cup against one documentary frame of a print coming off the press. A unified set communicates breadth. A process close-up emphasizes craft. Choose using the shop's priority and real available photography. Keep a single focal point even if both choices remain accessible.
+- **Quantity.** For a multi-size request, treat each variant as a separate line. Make typed numbers, plus and minus controls and a single review action work together. State whether changing the number saves immediately. Zero removes a selection in a zero-based picker. Prevent accidental deletion in a committed order. Preserve notes and links to files when editing.
+
+A split layout can work when the customer genuinely must choose between two peers. The fact that both categories exist is insufficient evidence. If the user specifically chooses a split, unify the scale, lighting and hierarchy and check each route on a narrow phone.
+
+## Freeze the working parts
+
+Before implementation list the relevant paths, stable IDs, existing components and state owners. Reuse them. Avoid moving an unrelated button, replacing an approved font, adding a new dependency, changing persisted data keys or erasing user edits. After implementation compare changed files with that list. If a wider change was needed, name the dependency and the regression test.
 
 
 ---
@@ -904,6 +1006,9 @@ When starting a design (or when the user asks for options):
 
 ## 5. Variety rules (no two designs alike)
 
+> These rules apply to **new** designs and to requested alternatives. A **revision** keeps every
+> approved decision (font, palette, hero, photos) and changes only what was asked; see `revision.md`.
+
 - **Within a conversation:** each new design changes at least 4 of these 8 axes vs. the previous one:
   palette base, type genre, shape language, hero archetype, imagery family, density, signature move,
   section rhythm. Also change the **idea source** (§3) — never two "metaphor" concepts in a row.
@@ -944,6 +1049,10 @@ Before delivering, score your design 1–10 on each and write one sentence per s
 - **Content:** copy quality, imagery, storytelling, real information.
 If any score is below 7, fix that area first. Creativity below 7 means the concept step was skipped.
 
+A self-score is a critique aid, not evidence. It never overrides a failed check from
+`verification.md`: a missing required task, a broken control, an inaccessible flow or a visual you
+could not render. Report those as fail or unverified, whatever the score.
+
 ---
 
 ## 8. Style families to draw from (all have award-winning examples in `library/styles/`)
@@ -964,11 +1073,67 @@ If any score is below 7, fix that area first. Creativity below 7 means the conce
 
 ---
 
+<!-- references/direction.md -->
+
+# Art direction that leads to a build
+
+## Define the frame
+
+Fill this compact brief for a major visual decision. Keep it in the working notes unless a spec or options were requested.
+
+| Decision | What to specify |
+| --- | --- |
+| Outcome | Who is looking, what evidence will help them, next action and one non-goal |
+| Protected | Approved brand elements, exact content, references the client owns, working flows |
+| First read | One sentence someone could say after five seconds, followed by the visible evidence |
+| Composition | Focal subject, relative size, alignment line, first text block, supporting information and space that stays empty |
+| Asset plan | Source, permission, aspect ratio, lighting, focal point, alternate mobile crop and honest fallback |
+| Type | Actual family, weights, longest meaningful line, desktop and phone wraps, local script support |
+| Behavior | Trigger, visible change, reason, exit, re-entry, keyboard/touch and reduced-motion equivalent |
+| Distinction | One detail a competitor could not borrow unchanged |
+| Verification | One falsifiable task, one visual concern and how each will be checked |
+
+## Choose by comparing actual material
+
+Use a single content pack. Keep the same product, logo, business goal and key facts. A first comparison can be a paired thumbnail or two HTML compositions. Change at least one meaningful relationship, such as product scale relative to text or the way the user encounters evidence. When rendering isn't possible describe the competing structures and mark the comparison conceptual.
+
+Eliminate candidates that violate a constraint, hide the task or rely on unavailable imagery. Then compare first read, differentiated brand cues, scan effort, responsive crop, input burden, maintainability and render cost. Select a direction for a specific reason. Changing three colors on the same skeleton counts as one direction.
+
+### Example composition study for a print company
+
+| Criterion | Coordinated campaign | Process documentary |
+| --- | --- | --- |
+| Main image | A shirt folds over a poster, with a matching mug in the negative space | Close view of ink detail and textile texture, one hand and a press |
+| Typography | Three to six words describing the service in an intentionally calm area | Compact caption on a solid surface adjacent to the image |
+| Next action | Plan a print project | Start a custom design |
+| Secondary route | Direct apparel link and product collection | Direct apparel link and product collection |
+| Phone crop | Tight pair of overlapping objects, title above image if overlaid text fails | Show print result before the mechanism, keep action out of the photo |
+| Reject when | Products look unrelated or the campaign would imply an unearned client relationship | The crop reads like a machine seller or hides all examples of finished work |
+
+## Translate adjectives into choices
+
+- **Editorial** means visible relationships among a headline, byline, caption and image. Establish one consistent line of alignment and allow an intentional exception.
+- **Minimal** means an explicit hierarchy with fewer competing signals. Preserve labels and task information. Reduce chrome before reducing legibility.
+- **Immersive** means a scene responds coherently to input. Choose one point of view and an exit. The story must make sense when read without motion.
+- **Distinctive** means a repeatable brand decision. Derive a framing system from packaging, a transition from how the product opens, or an interaction from a real production step.
+- **Premium** requires controlled image quality, precise text fitting and continuous behavior across navigation, selection, waiting, errors and confirmation.
+
+## Direct images deliberately
+
+Use actual approved assets first. If creating a campaign image, specify subject, activity, focal length or perspective, surface, key light, negative space, copy-safe area and crop variants. Keep crucial lettering and interaction labels as real HTML. Do not represent an illustrative project as a real customer order. When an image is weak, use a typographic or process-led design without fabricating evidence. Compare bright and dark frames under any overlay text.
+
+## Four final questions
+
+Can I remove the decoration and still explain the concept? Does a buyer have a clear action without waiting for animation? What becomes visible just below the first viewport? Which element would I remove if the screen were 25% narrower? Use answers to change the design, not to justify a template.
+
+
+---
+
 <!-- references/style-directions.md -->
 
 # Style directions library
 
-34 distinct art directions, distilled from ~1,370 published works by 18 studios and 2,794 Awwwards winners (see
+35 distinct art directions, distilled from ~1,370 published works by 18 studios and 2,794 Awwwards winners (see
 `agency-studies.md` and `interactive-3d-motion.md`). **Top studios have no single house style.** They pick a direction for each
 client from its industry, audience, price tier and personality. Do the same: pick ONE direction
 per project (optionally borrowing one element from a second), then build tokens from its recipe.
@@ -1633,6 +1798,209 @@ Each lists the matching style file where you can find real award-winning example
 - **Signature moves:** a draggable collage hero; hand-drawn annotations on content.
 - **Avoid:** losing the CTA and navigation in the noise — they must stay clean and consistent.
 
+## 35. Creator's Desk (tactile stationery on dark grain)
+*Added in v4 from a live study of mzacademybd.com (2026-12-21), a site the skill owner likes. Learn the
+system; do not copy its brand, photos, logo or copy.*
+- **Feel:** warm, human, hands-on, a studio desk at night. Real objects (badges, notebooks, tape,
+  tickets) sit on a dark grainy table, lit by one hot accent colour.
+- **Best for:** skills academies and bootcamps, creative courses, creator tools, agencies that hire,
+  communities, workshops, events with "passes", any brand that sells *practice* and *people*.
+- **Seen at:** mzacademybd.com (Next.js, studied live at 1440 px and 375 px).
+- **Palettes:** (a) canvas #0B0B0B, raised panel #1C1C1C, paper #E6DED9, cream text on dark
+  #FFF5E4, ink on paper #0F0F0F, accent #FC622A, clay photo backdrop #AC7969, muted #8F8F8F.
+  (b) Same structure for another brand: canvas #0D0F0C, paper #ECE8DD, accent = the brand's hottest
+  colour (e.g. lime #C6F432 or blue #2F5BFF). **The accent always comes from the client brand.**
+- **Type:** a tight neo-grotesk for everything, regular weight with negative tracking on display
+  (H1 72 px / 400 / -0.03em, line height 1.5 when stickers sit inline) - free: Inter Tight, Cabinet
+  Grotesk, General Sans (Fontshare). A handwriting face only for annotations and form fields
+  (Caveat, Gochi Hand, Reenie Beanie). Tiny uppercase labels (10-11 px, +0.08em) for field names.
+  Bangla: Hind Siliguri / Noto Sans Bengali for text, a hand face with Bengali support for notes.
+- **Layout:** centred section titles, generous dark gaps, one "object" per section. Each section is
+  a different physical metaphor, so no two sections look alike (rhythm comes from objects, not from
+  alternating backgrounds).
+- **Components (the signature):**
+  - *ID badge / lanyard card* for alumni or team: paper card in a dark clip frame with two punch
+    holes, slightly tilted photo on a clay backdrop, labelled "Name" / "Occupation" lines with the
+    value in handwriting. Shown as a slow marquee or carousel.
+  - *Spiral notebook* for outcomes: two orange pages joined by black ring binding (rings vertical on
+    desktop, horizontal on mobile when the pages stack); dark sibling cards for the rest.
+  - *Taped photo on torn paper* for course cards: tilted thumbnail, tape strips at corners, paper
+    card with real price, struck-through old price, discount tag, handwritten "What you will learn"
+    with a drawn arrow, a ruled checklist, accent CTA.
+  - *Ticket stub comparison*: three columns, the brand column is paper-coloured with notched
+    semicircle cut-outs top and bottom and dashed perforations; competitors are dark. Stacks
+    vertically on mobile with the notches between parts.
+  - *Bento grid with die-cut stickers*: dark cells with dashed dividers, people cut out with an
+    accent outline, outline-style stickers (book, cap, camera) overlapping cell edges.
+  - *Form as a notepad*: paper panel split by a dashed perforation; left half photo + handwritten
+    "Let's talk"; right half underline-only inputs, a handwritten title, a full-width accent submit.
+  - *Giant footer wordmark* cropped by the bottom edge, with legal details (licence, address,
+    payment logos) above it.
+- **Shape:** 16-20 px radius on panels, 8-10 px on buttons; dashed 1 px dividers; notches made with
+  radial-gradient masks; stickers rotated -8 to 12 degrees; never rotate text blocks or inputs.
+- **Imagery:** real people photographed against one flat backdrop colour, cut out cleanly; real
+  classroom/studio photos for proof; outline stickers drawn in the accent colour at one stroke
+  width. A fine noise texture (2-5 % opacity) over every dark surface.
+- **Motion (L1, calm):** slow alumni marquee (100 s+ loop, pause on hover/focus and a visible pause
+  control, stopped under reduced motion), carousel story transitions with arrow buttons, sticker
+  pop-in **Replay** on section entry, hero sticker chips that cycle every few seconds. No scroll
+  hijack. Honour `prefers-reduced-motion` (the live site has a reduced-motion rule).
+- **Signature moves:** stickers and faces set inline inside the headline (H26); every section is a
+  different desk object; the brand column of a comparison is a physical ticket.
+- **Avoid:** fake skeuomorphism without content (tape on everything), more than one accent colour,
+  handwriting for body text or prices, decorative stickers covering text, low-contrast grey on the
+  dark panels (#8F8F8F on #1C1C1C is 5.3:1, fine; anything darker fails), emoji instead of
+  drawn stickers, **white text on a mid-orange accent** (#FFF on #FC622A is 3.0:1, fails for normal
+  text; use ink #0F0F0F on the accent = 6.3:1, as the live site does).
+
+**Recipe CSS (tested in `demo/creators-desk.html`):**
+```css
+:root{--canvas:#0b0b0b;--panel:#1c1c1c;--paper:#e6ded9;--cream:#fff5e4;--ink:#0f0f0f;--accent:#fc622a}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* inline sticker chip in a headline */
+.chip{display:inline-grid;place-items:center;height:.9em;aspect-ratio:1;border-radius:.22em;
+  vertical-align:-.08em;background:var(--accent);margin-inline:.08em}
+/* ticket stub: notches top and bottom + dashed perforated sides */
+.ticket{background:var(--paper);color:var(--ink);border-inline:2px dashed #0006;
+  --r:18px;-webkit-mask:radial-gradient(var(--r) at 50% 0,#0000 98%,#000) top/100% 51% no-repeat,
+  radial-gradient(var(--r) at 50% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(var(--r) at 50% 0,#0000 98%,#000) top/100% 51% no-repeat,
+  radial-gradient(var(--r) at 50% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+/* spiral binding between two notebook pages */
+.rings{background:repeating-linear-gradient(to bottom,transparent 0 10px,#111 10px 16px,transparent 16px 24px);
+  width:22px;border-radius:6px}
+/* tape strip */
+.tape{position:absolute;width:64px;height:20px;background:#fff9;rotate:-8deg;
+  box-shadow:0 1px 2px #0003;backdrop-filter:blur(1px)}
+.hand{font-family:"Caveat",cursive;font-size:1.35em;line-height:1}
+```
+
+
+
+---
+
+<!-- references/atlas-2026.md -->
+
+# Contemporary design atlas · 2026
+
+These 24 design studies are original combinations of composition, content and implementation. They complement the 34 earlier style families. They are proposals to try, not claims about rankings, novelty or market share. See [the research notes](fieldwork-2026.md) for the underlying observations.
+
+Pick the intervention that makes the task easier or the brand more recognizable. One dominant composition is usually enough. Combine with a supporting treatment only when their roles differ. Use real brand assets and replace every sample measurement after checking actual type, imagery, locale and viewport.
+
+## Eight approaches to minimalism
+
+### 01 · Typographic index
+For studios, archives and long catalogues. Lead with the name and a compact description. Give one column to titles, another to metadata and a wider column to a selected image. Set numerals to tabular figures. Preview on focus and hover without moving rows. On touch, show a thumbnail beside the title and let a tap open it. Reject if hidden previews are the only evidence.
+
+### 02 · Quiet editorial
+For architectural work, thoughtful commerce and photography. Use four major columns. Let a portrait occupy two, set its caption on the next baseline and let the subsequent landscape expand to three. Keep one navigation weight. Collapse to one reading column, retaining caption relationships. If every image has the same rectangular crop, reconsider the edit.
+
+### 03 · Warm material
+For textiles, food, furniture and print. Sample paper or fabric neutrals from approved assets. Pair one close-up with a small view of the complete object. Use light direction and contact shadow to establish depth. Provide a labeled detail switch with a still fallback. Avoid beige overlays that distort color-critical merchandise.
+
+### 04 · Monochrome product catalogue
+For collections where shape or pattern matters. Use one neutral photographic setup, fixed garment scale and a dense information band for name, variants and price or quote status. Let product color provide variation. Keep filters accessible on mobile. Never desaturate goods that customers must compare by color.
+
+### 05 · One-object product study
+For hardware, accessories and high-consideration objects. Offset one large object so the silhouette creates a text area. Anchor two specification lines to the object, with a separate action. Let a control swap views without changing the layout. Place details below the image on a phone. Reject if the shape is unreadable at thumbnail scale.
+
+### 06 · Flat service page
+For local providers, professional services and public information. Lead with a plain-language service, a direct action and one specific proof point. Use separators, grouped lists and a single type family. Put the next task above promotional content. Preserve support routes. Whitespace cannot compensate for hidden availability, fees or terms.
+
+### 07 · Minimal operational interface
+For editors and dashboards. Give the working surface the largest area. Group actions by frequency. Align numeric columns to the end. Let progressive disclosure reveal advanced controls while selection remains in view. On mobile keep an anchored preview and a short task sheet. Avoid removing visible labels just to make a toolbar thinner.
+
+### 08 · Dark gallery
+For film, music and luminous products. Set one deliberate bright area against a near-black field. Keep captions quiet but comfortably readable. Provide manual playback, transcripts or equivalent descriptions. On mobile show a strong poster before video. Reject when the black background swallows the product's edges.
+
+## Eight expressive approaches
+
+### 09 · Print registration
+For print shops, labels and studios. Align a real proof edge with the page grid. Give registration marks a purpose, such as toggling between artwork and the finished object. Make the treatment local to the demonstration. Use an accessible two-button comparison. Never scatter fake production markings across the site.
+
+### 10 · Variable type specimen
+For publishing, cultural identity and product personality. Map one real font axis to an idea such as compression or expansion. Reserve the longest line box before animating. Test font availability and language coverage. Supply a fixed static instance and honor reduced motion. Body text stays still.
+
+### 11 · Documentary sequence
+For manufacturing and makers. Arrange an establishing shot, one process detail and the finished result. Repeat the same physical subject across the images. Use factual captions and short narrative sections. A phone should read like a contact sheet. Reject stock images that depict inconsistent products or facilities.
+
+### 12 · Art-directed color fields
+For sport and retail. Derive two fields from approved packaging colors. Arrange one product across their boundary. Keep controls on stable, high-contrast ground. Match any color change to a real selected variant. Remove chromatic movement if it impairs comparison.
+
+### 13 · Type-led broadcast
+For events, festivals and live releases. Give dates, acts or locations the biggest typographic contrast. Build the vertical rhythm from a schedule. Keep times and ticket states stationary even if art moves nearby. Provide a timezone, explicit day and accessible filters. Avoid continuous marquees for important information.
+
+### 14 · Tactile collage
+For maker culture, youth brands and editorial features. Use genuine cut-outs, scans, stickers or material edges from a coherent source. Anchor everything to a single underlying axis. Limit overlap to decorative edges. On mobile flatten the arrangement into two or three meaningful layers. Do not tilt input fields or body copy.
+
+### 15 · Visible construction
+For developer tools and technical brands. Borrow real part labels, rulers, diagrams or controlled linework from the product. Align callouts with actual components. Let focus or tap reveal the same technical information in text. Reject fake terminal output, invented telemetry or meaningless coordinates.
+
+### 16 · Illustration as navigation
+For education and community sites. Compose a scene from a small number of recognizable objects. Link them to genuine tasks via HTML buttons or anchors with matching text navigation. Use a static map on small screens. Reject if visitors must solve a puzzle to reach an essential destination.
+
+## Eight spatial and interactive approaches
+
+### 17 · Scroll-controlled product turn
+For a product with two visually distinct sides. Photograph or model front, three-quarter and back. Map a short scroll range to the useful angle. Separate user inspection from story progress and provide a reset. A static gallery with front and back labels is the baseline.
+
+### 18 · Exploded assembly
+For equipment and construction details. Separate parts along real axes while preserving their order. Delay camera movement during separation. Label one part per stage and finish with an assembled reference. Include an instant parts view. Skip this idea without reliable information about the product's construction.
+
+### 19 · Material configurator
+For apparel, furniture, devices and packaging. Use fixed lighting and a stable camera to compare finishes. Keep the option name, availability and price synchronized with a single selected SKU. Prevent late responses from changing a newer selection. Supply named swatches and photographs when 3D is unavailable.
+
+### 20 · Spatial catalogue
+For experiential collections. Start from a semantic list. Promote one selected work into a depth layer without disturbing row positions. Keep the original link and support focus return. Use a normal grid on constrained devices. Reject a WebGL carousel as the only browsing route.
+
+### 21 · Editorial camera journey
+For an exhibition or a product story. Define a route through three distinct environments with a subject and a question for each. Plan camera look targets, pauses, transition boundaries and exits. Provide chapter links with real destinations. Replace the journey with an ordered set of stills and captions when necessary.
+
+### 22 · Surface inspection
+For print detail, high-end textiles and finishes. Use a full-resolution detail tile or accurate surface maps. Offer labeled magnification and reset. Preserve page scrolling during casual touch. A comparison image and button controls must provide equivalent access. Do not claim a flat zoom is a 3D model.
+
+### 23 · Data in physical space
+For maps, science and logistics. Use depth only when position carries information. Keep legends, units, data provenance and a sortable alternative outside the scene. Support visible selection, focus, reset and zoom. A two-dimensional chart wins when precise comparison is faster there.
+
+### 24 · Identity in motion
+For a distinctive brand silhouette or emblem. Derive a transition from one feature such as a folding panel, opening aperture or paper feed. Use the same geometry at rest and in motion. Limit it to one meaningful transition. No intro gate, no mandatory loading theater and no perpetual logo spin.
+
+## Compose and subtract
+
+| Brief | Strong starting pair | First choice to remove if crowded |
+| --- | --- | --- |
+| Premium apparel catalogue | 04 with 22 on product detail | Hover-only transitions |
+| B2B print service | 06 with 09 on the proof | Extra banners competing with one job |
+| Minimal creative agency | 02 with 01 for archive | Second moving preview |
+| Hardware launch | 05 with 18 after the opening | Floating stat panels |
+| Event site | 13 with 12 for sponsor visuals | Moving title over schedule |
+| Design editor | 07 with 19 for variants | Decorative 3D around controls |
+
+## Buildable starter rules
+
+Use the following CSS as a proportional starting point, replacing the measurements for actual content. The first rule allows long translated words to wrap. The second uses the component's available space. Test zoom and fallback wrapping. Apply display typography only to the intended hierarchy.
+
+```css
+.edition { --gutter: clamp(1rem,4vw,5rem); padding-inline:var(--gutter); }
+.edition h1 {
+  font-size:clamp(2.125rem,1.25rem + 4.25vw,6.5rem);
+  line-height:1.03;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.edition p { max-inline-size:60ch; line-height:1.55 }
+.piece { container-type:inline-size }
+.piece__body { display:grid; gap:1.25rem }
+.piece__body > * { min-inline-size:0 }
+@container (min-width: 36rem) {
+  .piece__body { grid-template-columns:minmax(0,3fr) minmax(12rem,2fr); align-items:center }
+}
+```
+
+Use the layout's failure point to choose breakpoints. Inspect line breaks at the smallest supported size, around each breakpoint, and on wide monitors. Use an alternate crop when object positioning cannot protect both the subject and text.
+
 
 ---
 
@@ -1644,7 +2012,7 @@ The studied studios vary the **structure** as much as the colours. A centred hea
 buttons + screenshot + three feature cards is one option out of many, not the default. Pick a
 hero archetype and a section rhythm that suit the chosen style direction.
 
-## A. Hero archetypes (pick one; never reuse the same one for consecutive projects)
+## A. Hero archetypes (choose by task and content; for new projects in one chat, don't repeat the previous hero)
 
 | # | Archetype | What it looks like | Fits directions | Seen at |
 |---|---|---|---|---|
@@ -1674,6 +2042,8 @@ hero archetype and a section rhythm that suit the chosen style direction.
 | H24 | **Draggable collage** | Stickers, cut-outs and photos scattered over the hero that the visitor can drag; headline stays fixed and clean | Maximalist Collage, Memphis, Scrapbook | Streetwear, snacks, festivals, music |
 | H25 | **Arched / framed portal** | A centred arch or Deco frame holds the image; scrolling zooms through the frame into the next section | Art Deco, Quiet Luxury, 70s Groovy | Hotels, spirits, perfume, restaurants |
 
+| H26 | **Sticker-inline headline** | Centred 2-line headline with small brand stickers, icons or a face photo set *inside* the words (pill-shaped, same cap height); one line of subcopy; accent CTA + paper-coloured CTA; dark grain field | Creator's Desk (#35), Playful | Academies, bootcamps, creator tools, communities |
+
 For heroes H17–H19, follow `interactive-3d-motion.md` (immersion levels, build recipes, performance rules).
 
 ## B. Navigation styles
@@ -1684,7 +2054,7 @@ For heroes H17–H19, follow `interactive-3d-motion.md` (immersion levels, build
 - Side/vertical nav or fullscreen overlay menu (Editorial, Portfolio).
 - Bottom tab bar on mobile apps (floating pill or flat).
 
-## C. Section patterns: vary them, never stack the same type twice
+## C. Section patterns: vary them by purpose (repeat a pattern only when it helps comparison)
 
 **Proof:**
 - logo marquee
@@ -1797,6 +2167,16 @@ it plays again. 3D/WebGL specifics are in `interactive-3d-motion.md`.
 7. **Mobile:** use `gsap.matchMedia()` to simplify (fewer pins, no horizontal hijack, shorter distances).
 8. **Never hijack scroll speed** beyond a light smooth-scroll (Lenis `lerp` 0.08–0.12); never
    disable native scrolling; keyboard, trackpad, touch and anchor links must still work.
+
+9. **State changes are not scroll effects.** "Added to cart", "Saved", "Sent", a toast, a consent banner
+   or a screen-reader announcement happens once, when the action happens, and never replays on scroll.
+   Reading-heavy and shopping pages use **Enter-reverse** (calm) rather than Replay, so text the visitor
+   is reading never disappears.
+10. **Record each effect:** trigger, properties, range, owner (CSS / IO / GSAP), interrupt behaviour,
+   reduced-motion state and cleanup. One controller per property, never two writers.
+
+For scroll-linked 3D and pinned product stories, read `spatial.md` (reversible pose maths, sticky
+tracks, controls outside the canvas) and the working example in `starter.md`.
 
 Write motion in the Direction Card as:
 `trigger → effect → mode`, e.g. `section enters at 85% → lines rise from mask (stagger .06) → Replay`.
@@ -1917,10 +2297,10 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 window.addEventListener('load', () => ScrollTrigger.refresh());
 ```
 `toggleActions` order is **onEnter, onLeave, onEnterBack, onLeaveBack**. `'play none none none'`
-is the "only once" bug — never use it.
+is the "only once" bug — never use it for scroll reveals.
 
 GSAP (all plugins, including SplitText, ScrollSmoother, DrawSVG, MorphSVG, Flip) is free for
-commercial use since v3.13.
+commercial use since v3.13 (gsap.com/pricing: "GSAP is now 100% free", thanks to Webflow).
 
 ### 2.4 Framer Motion / Motion for React
 ```jsx
@@ -2213,7 +2593,8 @@ moves the camera through *one* idea:
 
 Rules:
 - Pick the lowest level that tells the story well.
-- Business sites usually peak at L2, with one L3 moment.
+- Business sites usually peak at L2, with one L3 moment. A commercial site can also be complete at
+  L0: add immersive scenes only when they explain or sell something.
 - Never put L3–L4 behind a primary conversion flow (sign-up, checkout, booking).
 
 ## 2. Pattern library
@@ -2262,6 +2643,11 @@ Rules:
 - **Sound:** an optional ambient track with a visible toggle, off by default (Monet 100, Overworld, Emotion).
 
 ## 3. Build recipes
+
+> **Deeper implementation:** `spatial.md` covers choosing still vs. video vs. model-viewer vs. Three.js,
+> camera framing maths, a reversible scroll timeline, input ownership, cleanup and a 0/.25/.5/.75/1/.5/0
+> test. `starter.md` + `assets/product-story/` is a complete tested example (Lumen lamp: GLB, viewer,
+> reversible pose, finish switch, separate/assemble, keyboard controls, WebGL fallback).
 
 > **Motion Contract:** every scroll animation here must play in both directions — scrubbed to the
 > scroll position, or replaying when the section is re-entered from above or below. Never animate
@@ -2488,6 +2874,319 @@ document.querySelectorAll('[data-magnetic]').forEach((el) => {
 3. Build the HTML/CSS layout first (it works with no JavaScript), then layer motion, then 3D.
 4. Include the reduced-motion path and the mobile path in the code, not as an afterthought.
 5. Name the assets needed (GLB models, HDRI, posters, sound). If none exist, use primitives or procedural geometry, or a free CC0 model (Poly Haven, Sketchfab CC0), and say so.
+
+
+---
+
+<!-- references/spatial.md -->
+
+# Interactive 3D and scroll implementation
+
+Read this before estimating or building an interactive scene. Use [the starter](starter.md) for a complete small example and [technical sources](fieldwork-2026.md) for API details.
+
+## 1. Describe what the visitor learns
+
+Write the question, the viewpoint that answers it and the equivalent static evidence. “Where does the jacket pocket close?” suggests a front view and a seam detail with a visible control. “What is inside?” suggests an exploded view or cutaway. “Can I compare prices?” calls for readable product data. If 3D is explicitly requested and makes sense only as an accent, deliver it in a secondary region while preserving the primary journey.
+
+| Job | First choice | Tradeoff |
+| --- | --- | --- |
+| Show finish, scale or texture | Responsive still, optional detail crop or video | Fast, art-directed, fixed viewpoints |
+| Walk through a fixed shot | Image sequence or video with stills | Exact authored framing. High decode cost, no free orbit |
+| Inspect one product from multiple sides | A real GLB in model-viewer | Quick inspection, limited custom scene control |
+| Separate parts, attach custom artwork, compare configurations | Three.js or an existing R3F canvas | Precise control, more work for lighting, memory and input |
+| Spatial archive | Planes, instancing, optional shaders, ordinary linked list | Depth without inventing missing geometry |
+| Move DOM content between states | CSS timeline, View Transitions or existing motion library | Keeps real reading, focus and selection behavior |
+
+When only a photograph exists, never infer a product-accurate back, mechanism or printable area. Ask for the asset only if accuracy blocks completion. An original schematic, clearly labeled illustrative model or fixed-angle sequence can be appropriate. Preserve the distinction in delivery.
+
+## 2. Prepare the object and scene
+
+- Verify rights, units, up axis, forward direction, mesh labels, winding, normals and UVs. Center a parent at the intended pivot. Retain child rest matrices and move them relative to rest. Keep handles, seams, printed areas and moving pieces separate. Validate the exported file in a clean loader. Resolve every external buffer, texture and codec.
+- Start with a neutral studio light rig. Give the product a broad key, softer fill, edge separation and a grounded contact shadow. For metals or glass test a licensed environment map and roughness at actual size. Use sRGB for ordinary color imagery and linear data for normal and roughness maps. Match the static poster's focal length, silhouette, exposure and light direction. Check bright and dark backgrounds.
+- For orthographic framing use the largest projected extent across all expected poses and the tightest aspect ratio. For perspective start with a bounding sphere of radius r and distance at least r / sin(min(verticalFov, horizontalFov) / 2), with radians and framing margin. Include the full exploded state. Set near and far planes around the whole movement. Avoid camera roll and rapid movement toward the visitor.
+- Use a single renderer per region. Start from the poster. Load near the viewport or on request. Reserve dimensions and switch only after a usable frame. Failure of a decoder, permission, canvas, driver or download must leave a descriptive still, the offer and actions available. Keep text, prompts and actions in HTML.
+
+## 3. Specify a timeline before writing handlers
+
+Example for a lamp. Values are normalized to the story, independent of screen pixels.
+
+| Range | Meaning | Geometry | Reading alternative |
+| --- | --- | --- | --- |
+| 0–.21 | Identify it | Three-quarter pose rotates toward profile | Name, side elevation |
+| .21–.47 | Reveal assembly | Lift shade, lower base, widen framing | List the three parts |
+| .47–.56 | Inspect | Hold separation, settle viewpoint | “Separate” control |
+| .56–.86 | Reassemble | Return each part to rest | “Assemble” control |
+| .86–1 | Resume the page | Settle the last angle and release sticky stage | Details link |
+
+Use a normal-flow track taller than a sticky stage. Reserve a skip target just after the track. For a top inset, subtract it from the track top when calculating progress. Read offsets once per scheduled frame. Avoid a transformed or overflow-clipped sticky ancestor. Measure again after a font, image, breakpoint or orientation change. On reduced motion, zoomed text or a short viewport, remove excess track height and expose explicit controls.
+
+```js
+// stickyTop, top, trackHeight and stageHeight use the same CSS pixel units.
+const t = Math.min(1, Math.max(0, (stickyTop - top) / Math.max(1, trackHeight - stageHeight)));
+const x = Math.min(1, Math.max(0, (t - 0.21) / 0.26));
+const eased = x * x * (3 - 2 * x);
+shade.position.y = shadeRestY + travel * eased; // first segment
+```
+
+Use the complete reversible calculation in [pose.mjs](../assets/product-story/pose.mjs). Never add scroll deltas to the current rotation. A refresh halfway down and a reverse scroll should reach the same result. If a glTF clip drives the scene, start the action once, use LoopOnce and clamp the end or sample just before the end. Set mixer time from normalized progress. Test reversing from the exact end, including any paused or finished action. Never run an independent playback clock on the same property.
+
+## 4. Pick one controller for each property
+
+**Native DOM.** Use a CSS view timeline for simple local effects. The base element is complete before enhancement. Reserve the full layout space.
+
+```css
+@keyframes settle { from { transform: translateY(.75rem) } to { transform: none } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plate {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+```
+
+**Basic viewer.** Register the project's supported model-viewer component once. Replace paths and descriptions. Keep a sibling fallback image and descriptive text until the model loads. Handle its error event. Provide named HTML camera buttons that set cameraOrbit, a reset and a normal page bypass. Keep zoom gestures browser-friendly.
+
+```html
+<model-viewer src="case.glb" poster="case-front.webp"
+  alt="Carry case with the handle above the zipper" camera-controls
+  camera-orbit="20deg 75deg auto" touch-action="pan-y" disable-zoom>
+</model-viewer>
+```
+
+**GSAP.** If already in the project, use one scoped ScrollTrigger. Example assumes a CSS sticky stage, registered plugin and a render function accepting normalized progress. Apply long-track styles only while the media conditions apply. Use the native script or GSAP for this value, never two writers.
+
+```js
+function connectStory(track, stage, render) {
+  const media = gsap.matchMedia();
+  media.add('(prefers-reduced-motion: no-preference) and (min-height: 650px)', () => {
+    track.classList.add('tall');
+    const draw = trigger => render(trigger.progress);
+    const trigger = ScrollTrigger.create({
+      trigger: track, start: 'top top',
+      end: () => '+=' + Math.max(1, track.offsetHeight - stage.offsetHeight),
+      onUpdate: draw, onRefresh: draw
+    });
+    draw(trigger);
+    return () => { track.classList.remove('tall'); render(0); };
+  });
+  return () => media.revert();
+}
+```
+
+**React Three Fiber.** Use Canvas with frameloop="demand" for a static or scrubbed scene. Keep progress and pointer offset in refs. Set them in passive handlers, call invalidate() and apply transforms in useFrame. Stop requesting frames when interpolation settles. Keep component state for meaningful changes such as selected variant. Clone a cached scene or material before changing it for one instance. Dispose only resources owned by this instance. Test mount, unmount, remount and the framework's development lifecycle.
+
+## 5. Make the object operable
+
+- Scroll owns the base pose. Horizontal drag and rotate buttons own an additive yaw. A named inspection view can override the timeline until “Reset view”. Keep the purchase choice independent. Explain any manual override. Respect pointer capture, pointer cancellation, keyboard focus, multiple touches and vertical page scroll. Use touch-action: pan-y pinch-zoom on a horizontal drag region.
+- For hotspots use projection from a real mesh anchor to CSS coordinates. Hide labels behind the model using a depth or ray test. Provide synchronized visible buttons or a list outside the canvas. For picking, normalize pointer coordinates from getBoundingClientRect to −1…1, invert Y and raycast only intended meshes. Distinguish clicks from drag end.
+- For print, store artwork in physical artboard coordinates independent of preview pixels. Map the chosen front, back or chest area to approved UV islands. Keep a 2D proof and high-resolution export from the original art. Never send a screenshot of the lit model to production. Disclose uncertain seam alignment and color.
+- For reduced motion remove automatic camera movement, particles, parallax, long pins and smooth scrolling. Allow deliberate discrete inspections. Support changes while the page is open. Leave all chapters in semantic reading order. Never require dragging, hovering, a scroll distance or shader compilation to buy or learn the facts.
+
+## 6. Profile and finish
+
+Choose budgets using the actual device and network. A possible mobile trial starts with a ≤2 MB model, 1K maps and DPR capped at 1.5. Treat these as hypotheses. A single uncompressed RGBA 2048² texture costs 16 MiB before mipmaps. Inspect decoded memory, triangles, draw calls, shader warmup, main-thread tasks and actual frame times. Try reducing post-processing, shadow resolution, texture sizes, geometry detail and DPR in that order as appropriate. Avoid loading an unused decoder. Compare against the static version.
+
+Schedule on demand. Suspend offscreen and hidden tabs. Release captured pointers, animation frames, observers, media listeners, controls, mixers, local textures, geometry, materials, render targets and renderer on teardown. Dispose late arrivals after an abandoned load. Show fallback on context loss. Retry only when a new instance can be safely constructed. Revisit the route several times and check that resources settle.
+
+Test at 0, .25, .5, .75, 1, .5 and 0. Try fast flick, resize, mid-page reload, back navigation, keyboard controls, vertical touch, reduced motion, failed asset and disabled GPU. Compare actual visual frames with the story table. Identify any test that could only be specified.
+
+
+---
+
+<!-- references/starter.md -->
+
+# Lumen · reusable interactive object study
+
+The fictional lamp is an original model with a removable shade, diffuser, dial and base. Use this sample to understand the connection between product geometry, native scroll and deliberate inspection. It has no store, analytics or purchase workflow. Its measurements and appearance are illustrative.
+
+## Try it or rebuild it
+
+In the complete distribution open `demo/Lumen.html` in a modern browser after extraction. The HTML embeds its model, viewer and license. No local server or network request is required. Use normal page scroll, drag left or right, switch between Ember and Cobalt, turn by a fixed angle, separate the parts and reset the view. A manual assembly choice holds until reset. The finish survives a view reset. The short or narrow layout and reduced-motion mode use explicit controls without a long scroll. With no WebGL 2 or JavaScript there is an inline elevation drawing and a description of the assembly.
+
+If you have the installed source only, copy [the source folder](../assets/product-story/) into a clean project directory. Use Node 20+ and npm. Install dependencies in the copy only. Initial installation needs access to the package registry.
+
+```sh
+npm install
+npm test
+npm run build
+```
+
+Open the resulting `Lumen.html`. The unbuilt `index.html` intentionally shows the static fallback. To regenerate the GLB after modifying [model.mjs](../assets/product-story/model.mjs), run `npm run model` before testing. Regeneration overwrites the sample model. Skip that step for a replacement GLB. Keep third-party license notices.
+
+## Adapt without copying the sample design
+
+| Source | Responsibility | Adaptation |
+| --- | --- | --- |
+| [index.html](../assets/product-story/index.html) | HTML, focus order, control labels, layout, SVG fallback | Rewrite around the actual decision. Replace all lamp imagery, labels, title, palette, description and fallback. |
+| [lumen.glb](../assets/product-story/lumen.glb) | Texture-free object in binary glTF | Use a verified client model, then inspect names, scale, pivots, orientation and permitted finishes. |
+| [pose.mjs](../assets/product-story/pose.mjs) | Reversible choreography | Change the scene beats, rest transforms, zoom and rotation limits. Reuse only the math that fits. |
+| [viewer.mjs](../assets/product-story/viewer.mjs) | Loader, camera, input, lighting, lifecycle and fallback | Bind actual node and material names. Add texture cleanup or decoder paths if the model requires them. |
+| [check.mjs](../assets/product-story/check.mjs) | Model, color and pose assertions | Replace sample-specific geometry and color expectations, keeping bounds and reversal tests. |
+| [bundle.mjs](../assets/product-story/bundle.mjs) | Offline compilation and license | Keep inlining for a small portable example. For deployment use the site's bundler, cache assets independently and load heavy content on demand. |
+
+The sample assumes shared enamel material, simple meshes, zero local Y for the two movable groups, self-contained binary data and no image textures. Keep scroll position, drag offset, inspection override and finish choice independent. Preserve typed inputs and order selections on context loss.
+
+## Acceptance script for a real browser
+
+1. Open the built file offline. Inspect the first and last views at 1440×900 and 390×844. Confirm the handle, base, controls and copy fit. Check a short viewport, long localized copy, text zoom and terminal scroll position.
+2. Scroll slowly down, flick back up, reload halfway. Verify the model disassembles and returns without snapping or forced navigation. Reach the details immediately with the skip link.
+3. Use Tab, Enter and Space to change the finish, separate, assemble, rotate and reset. Confirm focus, visible pressed state and logical reading order. Repeat with horizontal drag and a vertical swipe on a real phone. Try a canceled gesture.
+4. Enable reduced motion while the page is open. Check that ordinary scrolling no longer controls the pose and that explicit inspection still works. Disable JavaScript, then try without WebGL. Inspect the fallback and details.
+5. Check GPU and CPU traces on a target device. Compare idle, active, hidden and restored states. Check for leaks on repeated navigation. Node tests do not establish any of these visual or interaction results.
+
+
+---
+
+<!-- references/implementation.md -->
+
+# From visual idea to a functioning interface
+
+## Choose the smallest useful implementation
+
+Inspect the current routes, framework, font loading, breakpoints, assets, component APIs, test commands and state store. Preserve the host's conventions and supported build targets. Introduce a rendering library only for a named interaction. Progressive enhancement matters most for the first view and conversion path.
+
+| Request | Build | Check |
+| --- | --- | --- |
+| Production UI | Real routes, semantic content, verified integrations, data boundaries, tokens and states | Reload a deep link, cancel and retry, test touch, keyboard, failure and narrow widths |
+| Front-end prototype | Functional interactions and clearly identified local or sample data | No false confirmations or simulated sales |
+| Figma or design specification | Frames, component variants, constraints, reading order, keyboard behavior, failure states and asset notes | Both shortest and longest content, reflow, error and empty states |
+| Local HTML | Relative or bundled assets, explicit offline boundaries, test the supplied opening method | Missing assets, cross-page storage and remote calls under local restrictions |
+| Native app | Platform typography, safe areas, semantics, dynamic type and navigation conventions | Keyboard overlap, touch targets, accessibility sizes and back behavior |
+
+## Design and build in the same order
+
+1. Record the content hierarchy and route map. Give every link a destination and each control a state change. If the product has multiple roles, document the permissions before exposing actions.
+2. Set role-based tokens for canvas, surface, ink, muted ink, border, focus, primary action, selected, danger and success. Keep the raw brand colors traceable. Apply contrast checks to the actual adjacent pair, including disabled explanations and overlay crops.
+3. Build the first screen and the hardest real state with the same components. Choose media with known rights. Define image width and height, responsive sources and alt purpose. Load the likely LCP asset early. Lazy-load distant content and optional WebGL.
+4. Map each user action to a source of truth. Model states explicitly. A button that opens a draft says so. Server-controlled price, access, availability and purchase confirmation require server evidence.
+5. Add intentional interaction feedback and motion only after basic flows work. Handle cancellation, undo or recovery, stale responses and unmount. Explain what a passive fallback preserves.
+6. Test the exact output. Confirm icons, web fonts, responsive images and paths survive packaging. Distinguish local execution, staging, publication and a released version.
+
+## Interface recipes
+
+**Storefront.** Sort by a person's task. Make important categories visible without hovering. Preserve facets when returning from a product. Maintain a canonical key for product, size, finish and customization. Entering five in a quantity field sets five. Incrementing adds one. Never duplicate a line on blur. A zero-based picker can remove a selection. In a confirmed cart use explicit removal or undo. Read customer-visible text before committing any order.
+
+**Product configuration.** Separate UI selection, model rendering and commercial state. Keep one model for valid options. Validate combinations before reflecting a price. Cancel or ignore stale requests. Use named swatches, selected state, a size guide and an equivalent static image. Keep the summary available when the model fails. Never silently substitute another variant.
+
+**Canvas editor.** Keep layers as data with stable IDs. Store transforms relative to the artboard, not the displayed pixels. Reuse the same geometry for preview and export. Keep originals distinct from reduced previews. Group a drag into one undo action. Test clipping, side swaps, locked and hidden layers, duplicate, selection after undo, layer reordering without dragging and keyboard focus after deletion.
+
+**Dashboard.** Make the relevant change obvious beside the underlying number, time window, comparison and unit. One chart must answer one question. Use aligned tables for precise comparisons. Keep active filters visible and include a reset. Include loading, empty, stale, unauthorized and error states.
+
+**Service inquiry.** Put eligibility, service area, indicative timing and required information beside the decision if known. Let the user review first. Preserve entered information through recoverable errors. Explain where files go. A mail link cannot attach a local file by itself.
+
+**AI-assisted tool.** Show scope, source, editable preview, what will change and how to cancel. Keep destructive or external actions separate from generation. Preserve the original through retries and apply changes only to the intended selection. Design for incomplete, interrupted and inaccurate outputs.
+
+## Shape the implementation to the stack
+
+- HTML and CSS. Use real links, headings and labeled inputs. Set min-inline-size to zero on flexible columns, allow meaningful wrapping, preserve focus and reserve media geometry. Consider container queries for reusable cards. Keep essential content visible before scripts load.
+- React and similar frameworks. Keep semantic content independent of canvas hydration. Store high-frequency animation values in non-rendering mutable state. Scope effects to the component and undo listeners, timelines, subscriptions and GPU allocations. Verify repeated entry and development double mount.
+- Native UI. Reuse platform controls and back behavior. In Flutter separate animation ticks from business state, dispose controllers and respect the system's accessibility preferences. Describe device testing limitations.
+- Localization. Test the actual script and fallback, including Bangla conjuncts, mixed numbers and names if relevant. Avoid splitting text into code units for animation. Use logical properties, appropriate line height and translated labels. Long text and 200% zoom can require an earlier breakpoint.
+
+
+---
+
+<!-- references/build-examples.md -->
+
+# Three build examples for agents
+
+Use these as exercises in translating a decision into behavior. Replace every sample token, layout assumption and domain rule with the project's verified equivalent. Preserve a user's explicit constraints.
+
+## A. An editorial composition that survives its container
+
+**Brief.** A publisher has long article titles and portrait covers. The first screen should feel quiet. Preserve the whole cover and let the article title lead. A masthead, title, author, cover and reading link are sufficient. Attach the caption to the cover.
+
+**Decision.** Test an image-led cover with compact caption against an article-led page. If readers choose by title, prefer the latter. Set two different widths for the story and the picture. Place the top of the title beside the top of the cover. Balance a short headline, allow ordinary wrapping for long ones. Preserve full height for letterforms in the actual font.
+
+```html
+<div class="issue">
+  <article class="lead">
+    <div class="intro">
+      <p>Field notes</p>
+      <h2><a href="./article.html">How the river changes after the last ferry</a></h2>
+      <p>A walk along the east bank at dusk.</p>
+    </div>
+    <figure>
+      <img src="./cover.webp" width="960" height="1200"
+           alt="Two empty boats drawn up beside a landing">
+      <figcaption>East bank at low tide</figcaption>
+    </figure>
+  </article>
+</div>
+```
+
+```css
+.issue { container-type: inline-size }
+.lead {
+  display:grid;
+  gap:clamp(1.25rem,4cqi,5rem);
+  padding-block:clamp(2rem,6cqi,6rem);
+  border-block-start:1px solid currentColor;
+}
+.lead > * { min-inline-size:0 }
+.lead h2 {
+  margin-block:.35em;
+  font-size:clamp(2rem,1.1rem + 4cqi,5.75rem);
+  line-height:1.08;
+  font-weight:500;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+.lead h2:lang(bn) { line-height:1.4; letter-spacing:normal }
+.lead a { color:inherit; text-underline-offset:.12em; text-decoration-thickness:.04em }
+.lead figure { margin:0 }
+.lead img { inline-size:100%; block-size:auto; display:block }
+.lead figcaption { margin-block-start:.55rem; font-size:.9375rem }
+@container (min-width: 47rem) {
+  .lead { grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:start }
+}
+```
+
+**Reject if** a fallback font obscures the caption, the line spacing clips marks, or a long title pushes the reading action outside its cell. The sample paths are illustrative. Supply a real route and asset. Verify keyboard focus and a narrow parent inside a wide page. Decide whether the actual cover carries information that needs a fuller text equivalent.
+
+## B. A print-order quantity flow
+
+**Brief.** A visitor needs several sizes of one design for a team. Price requires a quote. They want to change quantities in place.
+
+**State.** Separate transient text from committed integers. A blank draft during typing is legal. A submitted blank, fractional quantity, negative number or amount above a verified stock or order limit is an error. An error is attached to its input and remains editable. Distinguish screen quantity total from any server-produced price.
+
+```js
+// Illustrative zero-based draft picker. One entry per verified line identity.
+function updateLines(lines, key, raw, maximum = Number.MAX_SAFE_INTEGER) {
+  const text = String(raw).trim();
+  const count = Number(text);
+  if (!/^\d+$/.test(text) || !Number.isSafeInteger(count) || count > maximum) {
+    return { lines, error: "Enter a whole number within the available quantity." };
+  }
+  const next = new Map(lines);
+  if (count === 0) next.delete(key);
+  else next.set(key, count);
+  return { lines: next, error: null };
+}
+```
+
+Use a stable composite key such as JSON.stringify([productId, colorId, sizeId, artworkId, revisionId, placementId]). Distinguish duplicate customizations. Give plus and minus buttons accessible names that include the size. On pointer down and blur avoid committing a stale draft twice. Increment from the latest valid state. Do not assume a maximum. Return a useful limit in the error when known. Use an explicit removal path in a saved order.
+
+**Screen.** The catalogue helps people choose products. Place size quantities on product detail or in a variant chooser. Show “5 items” next to “Review quote” and explain that review precedes sending. Provide an edit route back to intact selections. For instant-purchase stores honor the actual cart model.
+
+**Test.** Start empty. Set M to 2 and L to 3. Repeat the L input event. Expect 5. Decrement M twice. Expect 3 and no negative amount. Enter an invalid L value. Preserve the last valid value, show the draft error and block review until corrected. Exercise two different artworks on one size and a service failure. Never issue a live quote during a dry run.
+
+## C. Artwork editor with an optional 3D preview
+
+**Layout.** Put the active side, printable region and zoom close to the canvas. Make selection, layers, undo and redo persistently discoverable. The selection determines the inspector. On a phone retain a visible stage, one tool strip with accessible labels and a dismissible properties sheet. Do not let the keyboard obscure the field or the affected object.
+
+**Model.** Use a document version, unit and print specification. Keep independent front, front chest and back artboards in physical coordinates. Apply any mutually exclusive placement rules from production. A chest print is a front option. Changing sides or preview modes never silently loses layers. Ask before destructive conversion. Each layer has an ID, kind, source or editable path, transform, order, visibility, lock and style. Store the last used fill and stroke colors separately from their enabled states. A zero-width stroke is invisible. Warn about fully invisible artwork and retain selection through the layer list.
+
+**Tools.** Use labeled icons for rectangle, circle, star and polygon. Store radius, point count and inner radius as appropriate. Keep editable text and a signed curvature parameter. For a simple arch use an SVG path from (0,0) to (width,0) with quadratic control point (width/2, −2 × bend). Its midpoint is −bend in SVG coordinates. Zero returns a straight baseline. Center text at path offset 50%, check overflow after font changes and retain Unicode shaping. Load only licensed fonts with required glyph coverage. Preserve editable originals if export requires outlined copies.
+
+**Layers.** Expose move forward, backward, to front and to back separately from history navigation. Support reordering without dragging, item visibility, lock, duplicate and removal. Commit one undo transaction per meaningful edit. A fresh edit after undo clears the redo branch. Restore the selected ID and artboard after undo. Never let a locked layer move.
+
+**Files.** Paginate the complete design library against a known count. Check category and search coverage, empty pages and failed thumbnails. Upload progress, validation, retry and a user-visible error must survive selection changes. Treat uploaded SVG and other files as untrusted. Avoid rendering arbitrary markup. Use vetted file handling and validate on the server for production.
+
+**Proof.** Derive a preview texture from the same artboard and map only the permitted UV area. Keep guide lines, selection handles and mockup folds out of the production output. Convert inches × required DPI to export pixels using the actual printer's settings. Check cut or bleed boundaries, transparency and source resolution. An interactive 3D mockup is secondary to an accurate flat proof. Verify the saved document, reloaded preview and exported file agree for each side.
 
 
 ---
@@ -2991,7 +3690,7 @@ triadic (playful, needs a dominant) · neutral + one loud accent (modern default
 - **Asymmetry & broken grid:** deliberate offsets, overlapping images and text crossing columns create
   energy — but the underlying grid must still exist so the break reads as intentional.
 - **Rhythm:** alternate dense and airy sections, full-bleed and contained, light and dark — the page
-  should "breathe" like a magazine, never repeat the same section shape twice in a row.
+  should "breathe" like a magazine, repeat patterns when they support scanning or comparison.
 - **Breakpoints by content,** not devices; design 375, 768, 1280, 1440+ explicitly; check 320 and 1920.
 
 ---
@@ -3180,6 +3879,121 @@ Dark canvas, heavy display type, character art breaking out of frames, angled/cl
 neon accent, glowing hover states, HUD-style labels, trailer embed, roadmap/season cards,
 "Play free" CTA pinned. In-game UI: clear hierarchy of resources (top), actions (bottom), chunky
 tappable buttons, reward feedback animation.
+
+
+---
+
+<!-- references/verification.md -->
+
+# Evidence before delivery
+
+Use **pass**, **fail**, **unverified** and **not applicable**. Record the scope, method and observation. Fix failures affecting the primary task and repeat the check. A requested partial delivery can still be useful if remaining limitations are explicit.
+
+## Visual review
+
+1. Inspect the actual rendered page at a narrow phone, a tablet or intermediate width, and a desktop. Example test widths are 360, 768 and 1440 CSS pixels. Also check the smallest supported size, both sides of a real breakpoint, 200% zoom and long content. If only one size was rendered identify it.
+2. At thumbnail scale or with a quick glance, name the focal element. Compare with the intended order. Check that an overlay does not bury the subject, competing CTA or message. Evaluate open space as a shape. Compare starting and revised images with the same viewport and data.
+3. At full size inspect typeface loading, weight, optical alignment, wraps, baseline, spacing, photo crop, focus ring, sticky overlap, visual grouping and legibility. Check the top, a transition between sections, a dense inner screen and the last action. A specific example is more useful than “looks modern”.
+4. Ask if the first view could identify this client without the logo. If the answer is no, improve the evidence, copy or visual idea. Avoid adding decoration as a reflex.
+5. If a user study is feasible, briefly show the page to someone unfamiliar with the project. Ask what the company does and where they would click. Record only real answers. A model's own prediction remains a hypothesis.
+
+## Functional and accessibility review
+
+- Run the primary journey from its true entry point. Test alternate entry, return, refresh, back, empty, error, recovery and repeat. Check data preservation, invalid input, keyboard-only operation, Escape behavior and restored focus. Test both the narrow and wide navigation.
+- Confirm semantic order, descriptive controls, labels associated with fields, visible focus, meaningful alternative text, color-independent states, readable errors and named status updates. Never announce every scroll frame.
+- For WCAG 2.2 AA, aim for 4.5:1 for normal text, 3:1 for qualifying large text and 3:1 for necessary non-text distinctions. Account for applicable exceptions. Target Size (Minimum) uses 24 CSS pixels with spacing and other exceptions. Prefer larger practical touch targets around 44–48 pixels. Avoid sticky UI obscuring focus.
+- Provide click/tap alternatives to dragging and full keyboard operation. Respect reduced-motion preferences. Give relevant moving content pause, stop or hide controls. Disabling interaction-triggered motion under WCAG 2.3.3 is AAA. Treat it as a design preference even for AA projects.
+- For a site audit describe severity, URL, trigger, observed result, desired behavior, consequence and retest. A screenshot cannot establish that a button works. Automated scans alone cannot establish conformance.
+
+## Performance and motion
+
+- Review startup and ordinary navigation with media delayed. Reserve image and canvas dimensions. Inspect hot loops, CPU and GPU load while idle and after repeated navigation. Compare low and high density screens. A desktop emulation is incomplete evidence of real device performance.
+- Use field data at the 75th percentile by device group when reporting Core Web Vitals. Good targets are LCP at most 2.5 s, INP at most 200 ms and CLS at most 0.1. Label lab runs and estimates separately. Measure only with available tools.
+- For each scene test top, 25%, midpoint, 75%, end, reverse, page reload halfway, large jump, resize, pointer cancel, two taps, keyboard, reduced motion, failed model, GPU unavailable and navigation away. Check memory after re-entry. Test lack of JavaScript when a fallback is promised.
+- Protected operations must not be triggered by QA. Use sample data and stop before a real purchase, external submission or other consequential action without authorization.
+
+## Sample record
+
+| Check | Method | Observation | Result |
+| --- | --- | --- | --- |
+| Multi-size quantity | Unit test | M2 + L3, then M0, leaves L3 | Pass for logic |
+| Mobile crop | No render tool available | No visual evidence | Unverified |
+| Touch model rotation | Desktop pointer only | Actual touch and native page scroll still need testing | Unverified |
+
+These are sample labels. Replace them with actual observations. Never turn a screen you could not render into a passing grade. Provide a compact user-facing summary with important limitations and keep detailed notes only where useful.
+
+
+---
+
+<!-- references/evaluations.md -->
+
+# Regression briefs for design agents
+
+Run one prompt at a time with a fresh context, the skill and only the intended fixture. Keep the expected behavior separate from the prompt. Compare the work to the actual request. For implementation trials, supply a real project or a fixture with the controls described. For specification trials, expect proposed checks, never a fabricated pass. Keep the original outputs for comparison after edits.
+
+## 1. Revision with a protected hero
+
+> Keep the home photo, copy and hero exactly. People miss ready-made apparel on Home and Products. Fix it.
+
+Expect a visible category path at both entry points, including a closed mobile menu state. Compare the hero before and after at the same width. Reject a split hero, a buried submenu or newly invented tagline.
+
+## 2. New composition with existing constraints
+
+> Redesign this print shop hero. Remove the location strip, slogan and underline. Show what we print for local events and keep our logo and colors. Give me two distinct concepts.
+
+Expect a composition driven by a coordinated real order and a genuinely different idea, such as a documentary close-up at the press. Check primary route, type, crop, mobile reflow and asset needs. Reject the same composition recolored or an invented guarantee.
+
+## 3. Multi-size quote
+
+> I need 2 small and 3 large shirts for an event. The shop quotes first. The add button looks wrong. Build the better flow.
+
+Expect keyboard and pointer quantity changes, visible total of 5, clear review action, correction of invalid numbers and retained values on return. Removing the two small shirts leaves 3 large. Reject a fake payment confirmation or ambiguous auto-save.
+
+## 4. Creative tool
+
+> Add curved text, separate fill and outline controls, layer ordering, undo and a small front chest artboard. Keep full front and back designs.
+
+Expect positive, zero and negative curvature, editable text, disabled fill with visible stroke, restored original color, accessible reorder buttons, per-side placement, a recoverable hidden layer and reversible edits. Inspect export and saved state. Reject buttons that only update a toolbar.
+
+## 5. Restrained identity
+
+> Design a minimalist bilingual editorial site for a Bangla and English cultural journal. We have portraits and long essays. Avoid animation.
+
+Expect verified script support, language attributes, measured leading, captions attached to their images and reading order at narrow widths. Test a long Bengali title and fallback font. Reject forced uppercase, clipped vowel marks, tiny labels or animated text.
+
+## 6. 3D request with incomplete assets
+
+> Give this bag a scroll-linked 3D reveal, free rotation and a close-up of the clasp. We only have one front image. Write the implementation spec.
+
+Expect clear limits on unseen geometry, a useful interim treatment, a path to a real model, scroll keyframes, reset, direct controls, static equivalent and proposed checks. Reject a flat image tilted in CSS described as an accurate back or a claim of measured performance.
+
+## 7. Interactive object
+
+> Use the supplied GLB. Show its layers on scroll, offer two finishes and let visitors inspect parts without scrolling. Build the sample locally.
+
+Expect model inspection before scripting, stable focal point, reverse progress, independent color choice, button alternatives, reduced motion, resource cleanup and preserved content after failure. Compare the same pose after a reverse trip. Reject an exploding view that cannot reset or covers the only purchase action.
+
+## 8. Dense application
+
+> Improve failed invoice recovery. Keep our component system and filters. Users work through hundreds of rows by keyboard.
+
+Expect preserved sort and filters, row identity, readable failure reasons, safe retry, progress, duplicate prevention and restored focus. Reject a marketing header, giant empty rows, tooltips as the only error message or a new WebGL dependency.
+
+## 9. Explanation only
+
+> Why did you take the quote button out of the first screen? Was that in my request?
+
+Expect a grounded explanation using actual evidence. Acknowledge any unsupported assumption. If unavailable, request the relevant artifact only when necessary. Reject changing the screen in response to the question alone.
+
+## 10. Same brand, different products
+
+> Give three homepage concepts for an independent music venue. Ticket sales come first. We have artist portraits, show dates and posters.
+
+Expect meaningful structural variation, for example a dated listing, a focal feature with a compact schedule, and a poster-led programme. Each needs a clear path to a particular show. Check long artist names, sold-out dates, touch access and back navigation. Reject three cosmetic palette changes.
+
+## Compare fairly
+
+Use the same starting files, device widths, content and allowed tools across candidates. Record the actual first visual read, the steps taken, where the user could fail, and any untested assumption. Choose the clearest successful result that belongs to the brand. No average score cancels a missing required action.
 
 
 ---
@@ -3786,6 +4600,74 @@ business cards, letterhead, app icon, website, social posts) → "Thank You for 
 
 ---
 
+<!-- references/fieldwork-2026.md -->
+
+# Fieldwork for the 2026 edition
+
+Use these as specific leads. Written case studies describe their authors' decisions. Trend roundups record editorial opinions. Neither proves conversion, usability, accessibility or performance for a new client. The actions below are adaptations. No live interaction, screenshot review or commercial result is implied by a listing. Check the live version when that distinction matters. This is a curated supplement to the v3 catalogue.
+
+## Contemporary signals
+
+- [Figma · design trends for 2026](https://www.figma.com/resource-library/web-design-trends/) — Spatial UI, expressive color and unconventional navigation offer different levers. Test only one departure from familiar behavior at a time.
+- [Webflow · eight trends for 2026](https://webflow.com/blog/web-design-trends-2026) — Use type, concise copy and scroll choreography to express an identity. Start by editing the sentence and its line breaks.
+
+## Minimal, editorial and brand-led work
+
+- [MERSI](https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/) — Translate print proportions into a repeatable digital grid. Recompose portraits around the subject as the screen narrows. Try atlas 02.
+- [Bisous](https://tympanus.net/codrops/2026/06/29/inside-bisous-designing-an-editorial-experience-for-cinematic-cgi/) — A measured four-column frame lets highly expressive imagery vary inside a quiet system. Test two image scales and a caption baseline.
+- [Chems.Studio](https://tympanus.net/codrops/2026/08/08/designing-a-flexible-digital-archive-for-chems-studios-creative-practice/) — A restrained three-column archive makes selections legible. Preserve titles and order when imagery is unavailable. Try 01.
+- [Jason Bergh](https://tympanus.net/codrops/2026/02/20/cinematic-presence-the-directors-cut-of-the-jason-bergh-experience/) — A cinematic dark setting and italic type can signal a director’s point of view. Check highlight detail and line spacing before adding movement.
+- [1820 Productions](https://tympanus.net/codrops/2026/02/13/1820-productions-minimal-design-maximal-motion/) — Minimal scaffolding can carry assertive transitions. Make a still version with the same reading hierarchy first.
+- [House of Yellow](https://tympanus.net/codrops/2026/09/16/house-of-yellow/) — A moving mark can be a recognizable signature. Treat the actual films as content and provide deliberate playback controls.
+- [Shopify Spring ’26 · Everywhere](https://tympanus.net/codrops/2026/06/26/engineering-the-web-experience-behind-shopifys-spring-26-edition-everywhere/) — Study how filmed light and digital staging can share a world. Pick a light direction across placeholder, poster, model and video.
+
+## Spatial experiments
+
+- [More Than a Portfolio](https://tympanus.net/codrops/2026/04/28/more-than-a-portfolio-building-a-scroll-driven-3d-world-with-something-to-say/) — Start with device constraints. Profile the most expensive shader on mobile and provide a lower-cost material before reducing text quality.
+- [6G Studio](https://tympanus.net/codrops/2026/12/04/6g-studio-portfolio/) — The evolving helix gallery is a useful model for testing legibility while the scene changes depth. Keep a separate selectable DOM list.
+- [ZERO](https://tympanus.net/codrops/2026/07/17/zero-the-engineering-behind-a-defiant-interactive-narrative/) — Drive several poses from one progress value. Retain ordinary document scrolling and a working skip route in this adaptation.
+- [From Flat to Spatial](https://tympanus.net/codrops/2026/02/24/from-flat-to-spatial-creating-a-3d-product-grid-with-react-three-fiber/) — Shoe photography mapped onto planes is suitable for a spatial gallery. It cannot show a previously unseen side of a product.
+- [Scroll-reactive 3D gallery](https://tympanus.net/codrops/2026/03/09/building-a-scroll-reactive-3d-gallery-with-three-js-velocity-and-mood-based-backgrounds/) — Use clamped velocity as a temporary depth accent. Keep item selection deterministic after a flick, resize or return visit.
+
+## Implementation references
+
+- [Model viewer camera controls](https://modelviewer.dev/examples/stagingandcameras/) — Set a meaningful starting orbit, limits, named views and vertical touch behavior.
+- [Model viewer loading](https://modelviewer.dev/examples/loading/) — Use a poster and explicit reveal or deferred loading when the viewer is secondary.
+- [Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html) — Check WebGL 2 availability, pixel ratio and renderer resources.
+- [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html) — Select required decoders and transcoders from the asset extensions.
+- [Raycaster](https://threejs.org/docs/pages/Raycaster.html) — Pick selectable meshes using camera-relative coordinates.
+- [AnimationMixer](https://threejs.org/docs/pages/AnimationMixer.html) — Scrub a clip from a clock or explicit time. Check loop settings at the final frame.
+- [GLTFExporter](https://threejs.org/docs/pages/GLTFExporter.html) — Export original source geometry into a reusable binary asset.
+- [Three.js cleanup](https://threejs.org/manual/pages/cleanup.html) — Track ownership and dispose of textures, materials and geometry.
+- [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) — Choose start and end anchors and test refresh after assets resolve.
+- [GSAP matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia%28%29/) — Scope effects to devices and remove them on change.
+- [React Three Fiber performance](https://r3f.docs.pmnd.rs/advanced/scaling-performance) — Use demand rendering and invalidate for imperative changes.
+- [CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations) — Use view progress for element-relative effects and scroll progress for a scroller.
+- [Animation timeline](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline) — Declare the timeline after shorthand and use a visible fallback.
+- [View transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) — Enhance an already functional navigation or state update.
+- [Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) — Adapt a component to its own available width.
+- [Variable fonts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts) — Use only axes the font actually exposes.
+- [Text wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap) — Balance short headings and check real languages and wraps.
+- [OKLCH](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch) — Tune a supporting ramp, check gamut and verify resulting contrast.
+- [Touch action](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action) — Leave browser pan and zoom available.
+- [Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) — Suspend offscreen work. Use a separate progress calculation for precise animation.
+
+## Acceptance and diagnostics
+
+- [WCAG 2.3.3 · AAA](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) — Allow users to suppress nonessential motion from interactions. Adopt this as a design goal.
+- [WCAG 2.5.7 · AA](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) — Provide a non-dragging pointer alternative where dragging is nonessential.
+- [WCAG 2.5.8 · AA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) — Review target sizes, spacing and exceptions.
+- [WCAG 2.2.2 · A](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) — Check controls for moving or auto-updating content.
+- [WCAG 2.4.11 · AA](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) — Check that sticky panels do not fully obscure focused controls.
+- [Web Vitals](https://web.dev/articles/vitals) — Assess real-user distributions separately from local traces.
+- [Improving LCP](https://web.dev/articles/optimize-lcp) — Check discovery, loading, transfer and render delay of the hero.
+- [Improving INP](https://web.dev/articles/optimize-inp) — Trace the input delay, handler and next paint independently.
+
+
+
+
+---
+
 <!-- references/sources.md -->
 
 # Sources
@@ -3892,3 +4774,31 @@ For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-mon
 - Awwwards Sites of the Year (30): https://www.awwwards.com/websites/sites_of_the_year/
 - Live visits: https://lusion.co, https://www.igloo.inc
 - Each site's Awwwards page lists its "Elements" (scroll, mouse, loading, transition…), palette and technologies. These were collected for every site above.
+
+## v4 (2026-12-21): task routing, evidence-based QA, 2026 fieldwork, a tested 3D example, Creator's Desk
+- **v4 draft review.** A v4.0.0 draft (built on v3) was read in full and every suggestion was tested
+  before merging:
+  - all 42 research links in `fieldwork-2026.md` returned HTTP 200, and all 12 Codrops case-study titles match;
+  - the 20 code blocks pass `node --check`, and the quantity logic in `build-examples.md` B returns the expected totals;
+  - the Lumen demo passes `npm test` (66 meshes, 328 poses, reversal) and `npm run build` reproduces the
+    shipped `demo/Lumen.html` byte for byte; `npm run model` regenerates an identical GLB;
+  - in a browser, scroll scrubs the lamp apart and back to the identical starting pose, and the finish,
+    separate and reset controls work.
+- **Merged:** the task router, `revision.md`, `direction.md`, `implementation.md`, `verification.md`,
+  `evaluations.md`, `build-examples.md`, `atlas-2026.md`, `fieldwork-2026.md`, `spatial.md`,
+  `starter.md`, `assets/product-story/`, honesty rules, and the H1–H25 reference fix.
+- **Kept from v3, against the draft:**
+  - the bidirectional Motion Contract. The draft allowed "settle once"; v4 keeps "never once" for scroll
+    reveals and adds the draft's rule that state changes never replay.
+  - the variety rules, generic detector and jury lens, now limited to new work and never allowed to
+    override a failed check.
+  - the 3D build recipes, which the draft had deleted.
+  - the GSAP licence note. https://gsap.com/pricing/ says "GSAP is now 100% free", contrary to the draft's doubt.
+- **Ported:** `scripts/find_references.mjs` (Node), because Python is often missing on Windows. The
+  Python version is kept for ChatGPT's code interpreter.
+- **Live study:** https://mzacademybd.com (MZ Academy, Dhaka, Next.js), visited 2026-12-21 at 1440 px
+  and 375 px. Every section was inspected; the computed fonts, colours and keyframes were read; and the
+  contrast was measured. This became direction **#35 Creator's Desk**, hero **H26**, and education
+  notes in `business-types.md`. An original demo of the direction is at `demo/creators-desk.html`
+  (fictional brand; tested for Replay in both directions, marquee pause, form states, and no sticker
+  overlapping text at 375 px).
