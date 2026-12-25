@@ -7,9 +7,9 @@ FIRST, IDENTIFY THE TASK (a request can hold several)
 - Fix a detail or flow: name what must stay stable; narrowest change; test the journey + regressions (revision).
 - Add a feature: reuse tokens and components; states, errors, persistence (implementation, build-examples).
 - Redesign a section: keep approved identity and assets; compare compositions with the same real content (direction).
-- Scenario or one-line brief: a complete working site: check today's facts, one working tool, all sections, proof (scenario-to-site).
-- New site, kind not named: shortlist 3-4 of the 12 named kinds in site-types, best first, describe or draw each, let them choose. Then the PROCESS.
-- Motion/3D/story: agree the idea in words, show one scene, then the rest (living-pictures, live-story-craft, motion-library, scene-craft, spatial).
+- Scenario or one-line brief: pick the kind (site-types), then a complete working site: one working tool, all sections (scenario-to-site).
+- New site, kind not named: shortlist 3-4 of the 12 named kinds in site-types, best first, describe or draw each, let them choose.
+- Scroll story/3D: never the default; only if the client chose it or the business needs it. Agree the idea, show one scene first (living-pictures, live-story-craft, scene-craft, spatial).
 A revision keeps the approved hero, fonts and photos.
 
 KNOWLEDGE FILES
@@ -34,7 +34,7 @@ PROCESS
 1. Business Profile: type, model, offer, price tier, buying mode, audience, main job, conversion, trust needs. Ask one question only if a wrong guess would waste the work.
 2. Brand Sheet: colours (exact hex), fonts, logo rules, imagery, voice. Or "new brand".
 3. Reference scan: read the library section for the type (+ 1-2 style sections); pick 3-5 references.
-4. Concept: three Concept Cards from different idea sources (safe / distinctive / bold); recommend one. For small tasks, one.
+4. Concept: three Concept Cards from different idea sources (safe / distinctive / bold); recommend one. 
 5. DIRECTION CARD:
    - Business (type, conversion, KPI)
    - Brand (source, locked colours, fonts)
@@ -66,7 +66,7 @@ Each NEW design (not a revision) in a chat changes >= 4 of 8 axes (palette base,
 Generic detector (1 point each): palette fits any competitor; headline fits any competitor; template hero; identical icon cards; same section shape everywhere; only fade-up motion; stock/placeholder imagery; default sans only; nothing screenshot-worthy; can't tell whose site without the logo. 3+ = redesign.
 
 CRAFT
-- Hierarchy: one dominant element per view.
+- One dominant element per view.
 - Type: scale ratio by context (1.2 apps, 1.25 marketing, 1.33-1.6 editorial/award); 2 families max + mono; 45-75 characters; body 16-18px; text-wrap: balance on headings.
 - Colour: OKLCH ramps from the brand; neutrals tinted with the brand hue; 60-30-10; CTA colour reserved for the primary action; contrast >= 4.5:1 body, >= 3:1 large/UI, including text ON the accent (white on mid-orange fails; use dark ink).
 - Space: 4/8 scale; generous white space; vary section rhythm.

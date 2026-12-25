@@ -1,5 +1,7 @@
 # Living pictures: photographic realism, moved by light code
 
+*For sites where a scroll story was chosen or clearly fits (`site-types.md`). Most websites need none of this.*
+
 The third way to build a scroll world, next to live 3D (`scene-craft.md`) and a pre-rendered film
 (`motion-library.md` §3.11). **The picture carries the realism. The code only carries the movement.** One good
 cut-out picture is placed on a soft grid, bent the way that thing really moves, and lit by the scene around it.

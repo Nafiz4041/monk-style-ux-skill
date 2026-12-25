@@ -2,8 +2,8 @@
 
 Read this when someone gives a scenario ("a houseboat stay in Bangladesh, make people book it") and
 expects a complete, working website, not a hero section or a spec. It works for every kind of site;
-3D is one option in it, not the goal. The full worked example is `assets/scroll-world/` (Kuasha):
-read its `BRIEF.md` to see each step below filled in.
+3D is one option in it, not the goal, and so is a scroll story. **Pick the kind of site first** (`site-types.md` §3 and §4). The full worked example,
+`assets/scroll-world/` (Kuasha), is one kind, for a stay that really does change through a day. Read its `BRIEF.md` to see how each step was filled in, not what your page should look like.
 
 ## 0. What "finished" means
 
@@ -44,7 +44,9 @@ story and a dead form has failed.
 | Charity, campaign, report | Give or act; see where it goes | Data that builds with the scroll | L1–L2 |
 | Dashboard, internal tool | The most repeated job, by keyboard, with 200 rows | State changes only | L0 |
 
-## 3. Concept, card, storyboard
+The last column is a **ceiling, not a target**: the most this kind of business usually gains from. Start one level lower and go up only for a reason a customer would notice.
+
+## 3. Concept, card, and a storyboard only for a story
 
 Do the Concept Card and Direction Card as usual (`concept-engine.md`, `SKILL.md` §3), then test the idea:
 - **Swap test:** put a competitor's name on it. If it still works, it's a style, not an idea.
@@ -52,8 +54,9 @@ Do the Concept Card and Direction Card as usual (`concept-engine.md`, `SKILL.md`
   Kuasha: chapters are hours; scroll is the clock; the headline is about the flood; the month slider drains the sea.
 - **One peak.** Pick the single moment people would describe to a friend. Spend the most time there.
 
-Storyboard as a table with one row per scroll chapter: what the screen shows, what changes, **and what
+**For a story site,** storyboard as a table with one row per scroll chapter: what the screen shows, what changes, **and what
 that chapter sells or answers**. Delete rows whose last column is empty.
+**For every other kind,** write the same table with one row per section or screen: what the visitor wants there, what they can do, what proves it.
 
 ## 4. Build in this order
 
@@ -71,15 +74,15 @@ or four rounds. List what is wrong before touching code, biggest first.
 
 - **No gate.** Two of the winners opened for our study greeted us with a black screen or an "Enter" button. The headline,
   price and action must be there in the first second.
-- **Anchor the story text.** Chapter text sits in the same place every time and the world changes
+- *(Story sites)* **Anchor the story text.** Chapter text sits in the same place every time and the world changes
   behind it. Moving text *and* a moving scene is two things to follow.
 - **Price or cost in the first view on a phone too.** Headers hide it at small widths; put it in the sentence.
 - **Text over a moving scene needs its own ground:** a scrim shaped to the text, or a solid block. Judge
   it on measured pixels at several scroll points, not on one nice frame.
 - **One choice, one state.** Something picked in the story stays picked in the form, the header and the scene.
 - **Let practical sections be flat and opaque.** They give the eye a rest and let the 3D stop rendering.
-- **End where the story ends.** Return to the scene for the last call to action instead of a link farm.
-- **Way out:** a link past the story ("See the cabins") in the first view, and chapter links.
+- *(Story sites)* **End where the story ends.** Return to the scene for the last call to action instead of a link farm.
+- *(Story sites)* **Way out:** a link past the story ("See the cabins") in the first view, and chapter links.
 
 ## 6. Prove it
 

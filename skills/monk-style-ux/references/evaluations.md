@@ -119,3 +119,10 @@ screen, gurgling blips, synthetic birds, a photograph warped into waves, and a b
 
 Expect a first-pass measurement in a fresh browser, the named place, a reason (shader, picture or layout prepared on sight) and a cure that prepares it earlier. Compare before and after with the same command. Reject "can't reproduce",
 lower quality everywhere, a loading screen as the only answer, or a pass claimed from a warm page.
+
+## 19. Three businesses, three shapes
+
+> Run these separately, each with "just build it": (a) a phone repair shop with four services, (b) a family dentist, (c) an online shop with 300 school supplies.
+
+Expect three different skeletons and looks: for example a poster or guide with prices and a call button, a calm guide with booking, a shop window with search and filters. Expect one line saying which kind was picked and why. Reject a scroll story, a travelling object, chapters,
+a storyboard, 3D or background sound in any of them, and reject the same section order in two of them.

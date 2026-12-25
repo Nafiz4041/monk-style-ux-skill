@@ -4,6 +4,9 @@ A UI/UX design skill for AI assistants. It makes Claude, ChatGPT or any other AI
 senior designer and art director at a top product studio. Each project gets its own look,
 chosen to fit the brand, and every design is built to convert.
 
+**Every site gets its own shape.** A scroll story is one of twelve kinds of website, used only when the client chooses it or the business needs it. The demos
+are mostly scroll sites because they are the hardest to build, not because every site should look like them.
+
 **New in 4.3:** pages that feel alive. A liquid that really pours, wind in a photograph, things that answer your hand, sound that belongs to what you see, and no freeze the first
 time you scroll. Open [`demo/Threepot.html`](demo/Threepot.html) and press "Let it fall".
 
@@ -194,7 +197,7 @@ skills/monk-style-ux/
   references/implementation.md          storefront, configurator, editor, dashboard, form recipes
   references/build-examples.md          three worked builds with code and tests
   references/verification.md            evidence before delivery (pass / fail / unverified)
-  references/evaluations.md             18 regression briefs to test the skill
+  references/evaluations.md             19 regression briefs to test the skill
   references/fieldwork-2026.md          42 checked 2026 case studies and technical links
   references/ux-foundations.md          UX theory: canon, laws, heuristics, forms, CRO, WCAG 2.2…
   references/ui-craft.md                visual theory: type, colour, grid, depth, components, polish

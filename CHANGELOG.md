@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.3.1 · 25 December 2026
+
+The owner asked: "will every website now be a storyboard?" It should not, and a few lines could have pushed it that way.
+
+### Changed
+- New first principle in `SKILL.md`: a scroll story is a choice, never the default.
+- `client-eye.md`: rules 3, 14 and 21 are marked *Story sites only*.
+- `scenario-to-site.md`: pick the kind of site first; the 3D level is a ceiling, not a target; a storyboard only for a story.
+- `site-types.md`: no kind is the default, and at most one scroll story in a shortlist.
+- `live-story-craft.md` and `living-pictures.md` say at the top when not to use them.
+
+### Added
+- Evaluation brief 19: three ordinary businesses that must come out as three different sites, none of them a story.
+
 ## 4.3.0 · 25 December 2026
 
 What two shops and many rounds of client notes taught, written down after the owner approved both.

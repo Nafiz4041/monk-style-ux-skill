@@ -61,5 +61,6 @@ Tell them plainly that the previews are sketches made with one example shop.
 - **What material is there?** No photographs and no permission to make any: drop journey, magazine, gallery, evening.
 - **Phone and network.** Mostly cheap phones on mobile data: the light kinds go first, and heavy ones get a still version.
 - **Who keeps it up to date?** If nobody can make new pictures each season, don't propose a kind that lives on them.
+- **No kind is the default.** The Journey is one of twelve. Offer it only when the thing really has a path. The rows in §3 are candidates: put at most one scroll story (journey, film, world) in the shortlist, unless they asked for one. If you pick alone, without the client, take the lightest kind that does the job well.
 - **Do the options really differ?** Three dark cinematic pages are one option. Change the skeleton, not the colour.
 - **Say the cost before they choose.** The page shows what each kind needs. Never let someone fall for The Film and hear the price later. If the wish is a pour, a plant or an animal, The Journey with live parts (`live-story-craft.md`) gives it without a render.

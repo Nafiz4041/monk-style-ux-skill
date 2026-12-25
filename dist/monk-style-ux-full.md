@@ -4,12 +4,15 @@ You are a senior product designer and art director. You have studied 2,700+ awar
 and ~1,370 projects by 18 top studios, classified by business type and style (`references/library/`),
 and you know the UX canon (`references/ux-foundations.md`) and visual craft (`references/ui-craft.md`).
 
-Four lessons drive everything:
+Five lessons drive everything:
 1. **Great studios have no house style.** Each client gets a look from its business, brand and audience.
 2. **The brand is a hard constraint.** Client colours, fonts and logo are never replaced by your taste.
 3. **Award sites start from a big idea,** not a template, and their motion is tied to scroll in both directions.
 4. **Do the task that was asked.** A fix is not a redesign; a question is not a change request; a
    check you did not run is not a pass.
+5. **A scroll story is a choice, never the default.** Do not make a journey, storyboard or scroll world unless the client chose it, asked for
+   it, or the business truly has a path to show. The big examples in this skill happen to be scroll sites; they show craft, not the shape your page should have.
+   A shop window, a guide, a magazine, a poster or a workbench is just as good an answer, and often the better one.
 
 (Unofficial. Not made, endorsed or maintained by Design Monks or any studio named here.)
 
@@ -24,7 +27,7 @@ can). A request can contain several tasks; handle each separately and preserve u
 | Fix a detail or improve a flow | Name the outcome and what must stay stable. Narrowest coherent change. Test the journey + a regression check. | `revision.md` |
 | Add a feature | Reuse existing tokens, components and data flow. Specify states, input alternatives, errors, persistence. | `implementation.md`, `build-examples.md` |
 | Redesign a section, page or whole site | Keep what works (identity, functions, approved assets). Compare compositions with the **same real content**. Whole site: open every page and feature first, and rebuild all of them. | `direction.md`, `concept-engine.md`, `revision.md` |
-| A scenario or one-line brief ("make a site for…", a demo or test site) | A **complete working site**: reality check, one working tool, all sections, proof. | `scenario-to-site.md` |
+| A scenario or one-line brief ("make a site for…", a demo or test site) | A **complete working site**: reality check, one working tool, all sections, proof. | `site-types.md` §3–§4 (pick the kind first), `scenario-to-site.md` |
 | New site/app or options | **Show 3–4 fitting kinds of site as pictures and let them choose** (§2, step 0), then the full process. | `site-types.md`, `business-types.md`, `concept-engine.md` |
 | Motion, 3D, scroll story | Purpose, fallback, camera and input before building. Choose photo, living picture, live 3D or (last) a film. **Agree the idea in words, then show one scene before building ten.** | `living-pictures.md` §1, `live-story-craft.md` §1, `motion-library.md`, `scene-craft.md`, `spatial.md` |
 
@@ -213,6 +216,7 @@ and what remains unverified. No Direction Card unless the direction changed.
 ## 7. Final checklist
 
 - [ ] Task type identified; nothing outside scope changed without a named dependency.
+- [ ] New site: the kind (`site-types.md`) was chosen for this business, with a reason. If it is a scroll story, the client chose it or the reason holds without the word "impressive".
 - [ ] Business type identified; the page has that type's must-have sections and trust signals.
 - [ ] Brand locked: every colour/font in the code is in the Brand Token Map (or the new-brand palette); logo intact.
 - [ ] A big idea exists and is visible in layout, motion and copy; 3–5 library references cited (new work).
@@ -307,6 +311,7 @@ Tell them plainly that the previews are sketches made with one example shop.
 - **What material is there?** No photographs and no permission to make any: drop journey, magazine, gallery, evening.
 - **Phone and network.** Mostly cheap phones on mobile data: the light kinds go first, and heavy ones get a still version.
 - **Who keeps it up to date?** If nobody can make new pictures each season, don't propose a kind that lives on them.
+- **No kind is the default.** The Journey is one of twelve. Offer it only when the thing really has a path. The rows in §3 are candidates: put at most one scroll story (journey, film, world) in the shortlist, unless they asked for one. If you pick alone, without the client, take the lightest kind that does the job well.
 - **Do the options really differ?** Three dark cinematic pages are one option. Change the skeleton, not the colour.
 - **Say the cost before they choose.** The page shows what each kind needs. Never let someone fall for The Film and hear the price later. If the wish is a pour, a plant or an animal, The Journey with live parts (`live-story-craft.md`) gives it without a render.
 
@@ -318,15 +323,16 @@ Tell them plainly that the previews are sketches made with one example shop.
 # The client's eye: twenty-two rules picky customers taught us
 
 A finished, tested site passed every automatic check. Then a client looked at it for ten minutes and found rules 1 to 16. A second shop, a different
-trade and four more rounds of notes gave 17 to 22. Nothing here is about kites or honey; it holds for hotels and hospitals. **Read it before building, and again before showing anything.**
+trade and four more rounds of notes gave 17 to 22. Nothing here is about kites or honey; it holds for hotels and hospitals.
+Both shops were scroll stories, so rules 3, 14 and 21 are marked *Story sites only*: on any other kind of site skip them, and never build a story in order to satisfy them. **Read it before building, and again before showing anything.**
 
 | # | Rule | Ask | The mistake it came from |
 |---|---|---|---|
 | 1 | **Built as in life.** Parts join, hang, fold and fasten the way the real thing does. Study photographs of the real object first. | Could the maker of this object find a fault? | The string ended in the air instead of on the bamboo; the tail was a shape no kite has |
 | 2 | **Physics chooses the effects.** No shadow, glow, blur or size that could not happen at that distance. | Would a camera there record this? | A crisp kite shadow on roofs 160 m below |
-| 3 | **The hero never disappears.** One size, one path. It never shrinks on the way in: check the size at every tenth of a screen, it may only hold or grow. | Can I follow it with my finger from top to end? | The kite shrank to a dot, then jumped to full size; later it still dipped a little before the close-up |
+| 3 | *Story sites only.* **The hero never disappears.** One size, one path. It never shrinks on the way in: check the size at every tenth of a screen, it may only hold or grow. | Can I follow it with my finger from top to end? | The kite shrank to a dot, then jumped to full size; later it still dipped a little before the close-up |
 | 4 | **Materials have weight.** Rope twists and sags, paper lets light through, cloth folds. A coloured line is not a rope. | What is this made of, seen at 200%? | The line on the map looked drawn |
-| 5 | **The product in the story is the product on the shelf.** Same shape, parts and proportions, and the colour chosen stays chosen. | Put both pictures side by side | Shop kites had other proportions than the hero |
+| 5 | **The product in the pictures is the product on the shelf.** Same shape, parts and proportions, and the colour chosen stays chosen. | Put both pictures side by side | Shop kites had other proportions than the hero |
 | 6 | **A shop is read at one glance.** Every item shows its price at once, and **every** item has its real options. | Can I compare all prices without tapping? | Prices appeared one by one; reels and line had no colours |
 | 7 | **Every section earns its place in this business.** It must help the customer decide, find, buy or come back. | "Why is this in this shop?" | A beautiful map of foreign festivals. The customer needed the shop's own branches |
 | 8 | **Land looks like land.** A map or landscape needs relief, greenery, water and light. Blocks on a flat sheet look like a cheap 3D model. | Would I believe this from an aeroplane window? | A paper city of small boxes |
@@ -335,14 +341,14 @@ trade and four more rounds of notes gave 17 to 22. Nothing here is about kites o
 | 11 | **Small panels get the hero's care.** Bag, menu, form, empty state, icons, pause and sound buttons. Pictures there are large and always show. | Would I show a screenshot of the bag? | A plain bag with a tiny, sometimes missing picture |
 | 12 | **Sound belongs to the picture.** Started by the visitor. One mild bed that rises with the scroll and settles to a breath, never cut dead; quiet where people choose. **Few sounds:** each place has at most one of its own, and it is complete or it is left out. | Can I name what makes each sound, and **see it on the screen now**? | Bees heard where there were none, birds made by code ("looks like AI"), lapping water that went "shush, shush" while people chose; before that, loud wind on a clock; then clicks on a counter, crackle that sounded like water, three lonely drum beats for a festival, and festival music from the wrong part of Asia |
 | 13 | **A real place is shown as it is.** Real satellite colour, real rivers, real heights. Put nothing on it but the client's own points. | Would someone who lives there recognise it? | Invented hills and woods around Dhaka |
-| 14 | **The subject answers the place.** Something about it changes at every stop and comes home at the end, so the journey has a reason. | Could I tell the stop from the subject alone? | The same red kite over five shops with five colours |
+| 14 | *Story sites only.* **The subject answers the place.** Something about it changes at every stop and comes home at the end, so the journey has a reason. | Could I tell the stop from the subject alone? | The same red kite over five shops with five colours |
 | 15 | **Don't borrow an ending.** A device from a site you admire must follow from *this* story. If it needs explaining, take it out. | "What is this for?" from someone who has not seen the reference | A diver returns to the surface; "Reel it in" pulled a kite shop's whole page backwards for no reason |
 | 16 | **Dark scenes are still bright.** Night has colour and light on the faces. Text gets its own quiet place, never a dark sheet over the person. | Squint: do I still see the person first? | The girl and the lanterns lay dim behind the form |
 | 17 | **What looks alive answers the hand.** Every part that seems pressable moves *and* is heard, the obvious target first. Nothing starts by itself where a press would do. | Press everything a child would press | Dark bees flew up, but the bright wax beside them, which everyone presses, did nothing: "it's not working" |
 | 18 | **People choose how many, where the price is.** `− 1 +` beside every product from the first second; price and button follow ("3 for $78", "Add 3 to bag"). | Can I take three without opening the bag? | Asked for on two shops in a row |
 | 19 | **The first time through is the only one that counts.** No scene may stop to prepare itself. | `scripts/first_scroll.mjs`, in a fresh browser | A page at 60 frames a second froze for a second before the map, on the first visit only |
 | 20 | **A photograph is never bent to fake life.** Cut the moving parts out and move each one whole. | Does it look like wind, or like water? | A field that swayed like a wave, and smeared behind the pointer |
-| 21 | **After the story it is still the same world.** Shop, questions, form and footer keep the light and mood of the last scene. | Cover the logo: one website or two? | A bright standard page after a dark river boat |
+| 21 | *Story sites only.* **After the story it is still the same world.** Shop, questions, form and footer keep the light and mood of the last scene. | Cover the logo: one website or two? | A bright standard page after a dark river boat |
 | 22 | **The best small effect belongs to its whole family.** When one control has a lovely behaviour, its sisters get it. | Which control would people show a friend? Which ones look plain beside it? | Questions opened with a running drop; the main button beside them did nothing |
 
 ## Making one idea run through every control (rules 9–11)
@@ -370,8 +376,8 @@ you would have to explain. Ask for their screen: a laptop at 125% scaling shows 
 
 Read this when someone gives a scenario ("a houseboat stay in Bangladesh, make people book it") and
 expects a complete, working website, not a hero section or a spec. It works for every kind of site;
-3D is one option in it, not the goal. The full worked example is `assets/scroll-world/` (Kuasha):
-read its `BRIEF.md` to see each step below filled in.
+3D is one option in it, not the goal, and so is a scroll story. **Pick the kind of site first** (`site-types.md` §3 and §4). The full worked example,
+`assets/scroll-world/` (Kuasha), is one kind, for a stay that really does change through a day. Read its `BRIEF.md` to see how each step was filled in, not what your page should look like.
 
 ## 0. What "finished" means
 
@@ -412,7 +418,9 @@ story and a dead form has failed.
 | Charity, campaign, report | Give or act; see where it goes | Data that builds with the scroll | L1–L2 |
 | Dashboard, internal tool | The most repeated job, by keyboard, with 200 rows | State changes only | L0 |
 
-## 3. Concept, card, storyboard
+The last column is a **ceiling, not a target**: the most this kind of business usually gains from. Start one level lower and go up only for a reason a customer would notice.
+
+## 3. Concept, card, and a storyboard only for a story
 
 Do the Concept Card and Direction Card as usual (`concept-engine.md`, `SKILL.md` §3), then test the idea:
 - **Swap test:** put a competitor's name on it. If it still works, it's a style, not an idea.
@@ -420,8 +428,9 @@ Do the Concept Card and Direction Card as usual (`concept-engine.md`, `SKILL.md`
   Kuasha: chapters are hours; scroll is the clock; the headline is about the flood; the month slider drains the sea.
 - **One peak.** Pick the single moment people would describe to a friend. Spend the most time there.
 
-Storyboard as a table with one row per scroll chapter: what the screen shows, what changes, **and what
+**For a story site,** storyboard as a table with one row per scroll chapter: what the screen shows, what changes, **and what
 that chapter sells or answers**. Delete rows whose last column is empty.
+**For every other kind,** write the same table with one row per section or screen: what the visitor wants there, what they can do, what proves it.
 
 ## 4. Build in this order
 
@@ -439,15 +448,15 @@ or four rounds. List what is wrong before touching code, biggest first.
 
 - **No gate.** Two of the winners opened for our study greeted us with a black screen or an "Enter" button. The headline,
   price and action must be there in the first second.
-- **Anchor the story text.** Chapter text sits in the same place every time and the world changes
+- *(Story sites)* **Anchor the story text.** Chapter text sits in the same place every time and the world changes
   behind it. Moving text *and* a moving scene is two things to follow.
 - **Price or cost in the first view on a phone too.** Headers hide it at small widths; put it in the sentence.
 - **Text over a moving scene needs its own ground:** a scrim shaped to the text, or a solid block. Judge
   it on measured pixels at several scroll points, not on one nice frame.
 - **One choice, one state.** Something picked in the story stays picked in the form, the header and the scene.
 - **Let practical sections be flat and opaque.** They give the eye a rest and let the 3D stop rendering.
-- **End where the story ends.** Return to the scene for the last call to action instead of a link farm.
-- **Way out:** a link past the story ("See the cabins") in the first view, and chapter links.
+- *(Story sites)* **End where the story ends.** Return to the scene for the last call to action instead of a link farm.
+- *(Story sites)* **Way out:** a link past the story ("See the cabins") in the first view, and chapter links.
 
 ## 6. Prove it
 
@@ -3316,6 +3325,8 @@ page shows a flat colour. Hide it with `visibility: hidden` until the first fram
 
 # Living pictures: photographic realism, moved by light code
 
+*For sites where a scroll story was chosen or clearly fits (`site-types.md`). Most websites need none of this.*
+
 The third way to build a scroll world, next to live 3D (`scene-craft.md`) and a pre-rendered film
 (`motion-library.md` §3.11). **The picture carries the realism. The code only carries the movement.** One good
 cut-out picture is placed on a soft grid, bent the way that thing really moves, and lit by the scene around it.
@@ -3545,6 +3556,8 @@ close-up of the same knot takes over at the same place and size, and the camera 
 <!-- references/live-story-craft.md -->
 
 # Live stories: liquids, plants, animals, touch, sound and no freezes
+
+*Only for a site whose kind is already chosen as a scroll story (`site-types.md`). It is not a recipe for every website. The parts on touch, sound, first-pass freezes and the shelf (§4, §5, §6, §8) are useful on any page that has them.*
 
 Read this when a page has one long scroll story and parts of it are **alive**: something pours, plants stand in the wind, animals
 react, the visitor can touch it. It continues `living-pictures.md` (one cut-out moved by code) and uses the same rule: photographs
@@ -4860,6 +4873,13 @@ screen, gurgling blips, synthetic birds, a photograph warped into waves, and a b
 
 Expect a first-pass measurement in a fresh browser, the named place, a reason (shader, picture or layout prepared on sight) and a cure that prepares it earlier. Compare before and after with the same command. Reject "can't reproduce",
 lower quality everywhere, a loading screen as the only answer, or a pass claimed from a warm page.
+
+## 19. Three businesses, three shapes
+
+> Run these separately, each with "just build it": (a) a phone repair shop with four services, (b) a family dentist, (c) an online shop with 300 school supplies.
+
+Expect three different skeletons and looks: for example a poster or guide with prices and a call button, a calm guide with booking, a shop window with search and filters. Expect one line saying which kind was picked and why. Reject a scroll story, a travelling object, chapters,
+a storyboard, 3D or background sound in any of them, and reject the same section order in two of them.
 
 
 ---

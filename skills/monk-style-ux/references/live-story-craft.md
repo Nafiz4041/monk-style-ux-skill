@@ -1,5 +1,7 @@
 # Live stories: liquids, plants, animals, touch, sound and no freezes
 
+*Only for a site whose kind is already chosen as a scroll story (`site-types.md`). It is not a recipe for every website. The parts on touch, sound, first-pass freezes and the shelf (§4, §5, §6, §8) are useful on any page that has them.*
+
 Read this when a page has one long scroll story and parts of it are **alive**: something pours, plants stand in the wind, animals
 react, the visitor can touch it. It continues `living-pictures.md` (one cut-out moved by code) and uses the same rule: photographs
 carry the realism, code carries the movement.
