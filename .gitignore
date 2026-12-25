@@ -1,2 +1,4 @@
 node_modules/
 package-lock.json
+skills/**/assets/*/Kuasha.html
+skills/**/assets/*/Lumen.html

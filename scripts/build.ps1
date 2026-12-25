@@ -3,7 +3,7 @@
 #   monk-style-ux-full.md      - the skill + all theory/reference files in one Markdown file (any AI tool)
 #   monk-style-ux-library.md   - the reference library (business-type and style files) in one file
 #   awwwards-winners.csv, studio-samples.csv - the raw classified data
-#   Lumen.html, creators-desk.html - the two tested demos (open in a browser, work offline)
+#   Choose.html, Kuasha.html, Lumen.html, Ghuriwala.html, Threepot.html, creators-desk.html - the tested demos (open in a browser, work offline)
 # Usage (from the repo root):  powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 
 $ErrorActionPreference = 'Stop'
@@ -22,7 +22,7 @@ $zip = Join-Path $dist 'monk-style-ux.zip'
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $archive = [IO.Compression.ZipFile]::Open($zip, 'Create')
 try {
-  Get-ChildItem $skill -Recurse -File | Where-Object { $_.FullName -notmatch '\\(node_modules|\.git)\\|package-lock\.json$|Lumen\.html$' } | ForEach-Object {
+  Get-ChildItem $skill -Recurse -File | Where-Object { $_.FullName -notmatch '\\(node_modules|\.git)\\|package-lock\.json$|Lumen\.html$|Kuasha\.html$|Choose\.html$' } | ForEach-Object {
     $rel = 'monk-style-ux/' + $_.FullName.Substring($skill.Length + 1).Replace('\', '/')
     [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $rel) | Out-Null
   }
@@ -34,8 +34,8 @@ function Read-Text($p) { [IO.File]::ReadAllText($p, $utf8) }
 # 2. Single-file core: SKILL.md (without front matter) + every reference file (not the library).
 $body = (Read-Text (Join-Path $skill 'SKILL.md')) -replace '(?s)^---.*?---\s*', ''
 $parts = @($body)
-$order = 'business-types','brand-fidelity','revision','concept-engine','direction','style-directions',
-         'atlas-2026','layout-archetypes','motion-library','interactive-3d-motion','spatial','starter',
+$order = 'site-types','client-eye','scenario-to-site','business-types','brand-fidelity','revision','concept-engine','direction','style-directions',
+         'atlas-2026','layout-archetypes','motion-library','interactive-3d-motion','scene-craft','living-pictures','live-story-craft','spatial','starter',
          'implementation','build-examples','ux-foundations','ui-craft','page-blueprints','verification',
          'evaluations','agency-studies','design-monks-style','portfolio-catalog','ux-audit','case-study',
          'fieldwork-2026','sources'
@@ -61,6 +61,7 @@ Get-ChildItem (Join-Path $lib 'styles') -Filter *.md | Sort-Object Name | ForEac
 Copy-Item (Join-Path $lib 'data\*.csv') $dist
 
 # 5. Demos.
+Copy-Item (Join-Path $skill 'assets\story-parts\index.html') (Join-Path $root 'demo\Threepot.html')
 Copy-Item (Join-Path $root 'demo\*.html') $dist
 
 Get-ChildItem $dist | Select-Object Name, Length

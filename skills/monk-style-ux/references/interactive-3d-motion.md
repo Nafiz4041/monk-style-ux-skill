@@ -102,6 +102,10 @@ Rules:
 
 ## 3. Build recipes
 
+> **Making it beautiful:** `scene-craft.md` covers light, colour, building objects from simple parts,
+> framing next to text, and stills rendered from your own scene. `assets/scroll-world/` is a complete
+> seven-scene site to learn from.
+>
 > **Deeper implementation:** `spatial.md` covers choosing still vs. video vs. model-viewer vs. Three.js,
 > camera framing maths, a reversible scroll timeline, input ownership, cleanup and a 0/.25/.5/.75/1/.5/0
 > test. `starter.md` + `assets/product-story/` is a complete tested example (Lumen lamp: GLB, viewer,
@@ -158,6 +162,9 @@ Use the View Transitions API (`document.startViewTransition`, or `@view-transiti
 for multi-page sites) for shared-element page transitions.
 
 ### 3.3 Three.js: model that turns with scroll (L3)
+The smallest version, for one supplied model. For several scenes use the state table in
+`scene-craft.md` §1. Before shipping, add what this sketch leaves out: a poster until the first frame,
+a load-error and context-loss fallback, reduced motion, and stopping the loop when it's off-screen.
 ```js
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -331,4 +338,4 @@ document.querySelectorAll('[data-magnetic]').forEach((el) => {
 2. Write a **storyboard**: a 4–8 frame list ("0% hero object front-on; 25% object rotates, spec 1 appears; …").
 3. Build the HTML/CSS layout first (it works with no JavaScript), then layer motion, then 3D.
 4. Include the reduced-motion path and the mobile path in the code, not as an afterthought.
-5. Name the assets needed (GLB models, HDRI, posters, sound). If none exist, use primitives or procedural geometry, or a free CC0 model (Poly Haven, Sketchfab CC0), and say so.
+5. Name the assets needed (GLB models, HDRI, posters, sound). If none exist, build procedurally (`scene-craft.md` §3), or a free CC0 model (Poly Haven, Sketchfab CC0), and say so.

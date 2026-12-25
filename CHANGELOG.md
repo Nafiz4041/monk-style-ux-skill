@@ -1,5 +1,71 @@
 # Changelog
 
+## 4.3.0 · 25 December 2026
+
+What two shops and many rounds of client notes taught, written down after the owner approved both.
+
+### Added
+- **`live-story-craft.md`:** order of work (idea in words, one scene, then the rest), a liquid that looks like one, wind in a photograph, living things that answer, sound tied to its source, a first pass without
+  freezes, a button that plays the story, a shelf with counters, and the pages after the story.
+- **`scripts/first_scroll.mjs`:** scrolls a fresh browser through a page twice and back, and names every place where it stops. On an earlier build of a real shop it found a 916 ms freeze that a second pass hides.
+- **Threepot** (`assets/story-parts/`, `demo/Threepot.html`): the parts, working, in one file without libraries.
+- **`client-eye.md` rules 17 to 22:** touch, quantity, first pass, no bent photographs, the same world after the story, one effect for the whole family.
+- `revision.md`: four more kinds of feedback, looking at every page before a redesign, and agreeing before building. `verification.md`: the 1536 × 730 laptop window, the sideways phone, and when to run a failed check again.
+- Evaluation briefs 17 and 18.
+
+### Changed
+- A pre-rendered film is now the last choice for food and drink, not the first. Photographs with live parts come before it.
+- Sound rule: a sound needs its source on the screen, and birds or insects made by code are out.
+
+## 4.2.0 · 24 December 2026
+
+From a close study of *Below* by Design Monks Lab, tested on two original pages before it was written down.
+
+### Added
+- **`living-pictures.md`:** realistic pictures moved by light code, as the third way next to live 3D and a rendered film. Covers the
+  concept, smoothness, crispness, bending and lighting a cut-out, joining scenes, interface details, costs and build order.
+- **Direction #36 Living-Photograph Journey.**
+- **`site-types.md` and a visual chooser** (`assets/site-types/`, `demo/Choose.html`): twelve named kinds of website. For a new site the skill picks the three or four
+  that fit, shows them as moving previews with the client's own name in them, recommends one and waits for the choice.
+- **`client-eye.md`:** sixteen rules for every site, from two real client reviews of a page that had passed all automatic checks.
+- **Ghuriwala example** (`assets/living-picture/ghuriwala/`, `demo/Ghuriwala.html`): a kite shop. The kite climbs on its string, the shop shelf turns out to be
+  inside a painted van, and the kite flies over a realistic Dhaka to the shop's five branches. Sound, five kite designs, 6 MB, no libraries.
+- **`living-pictures.md` §11–§15:** the shop that turns out to be somewhere, a map from NASA measurements, pictures from image tools, faults to check for,
+  joining scenes on one shared detail, and sound that follows the scroll.
+- **One-picture starter** (`assets/living-picture/index.html`), 32 KB.
+- Evaluation briefs 13 to 16 and a live-visit note.
+
+### Fixed
+- An early draft said a story must move the way the page scrolls. Wrong: a kite rises. The subject keeps its own truth and the camera follows.
+- `site_qa.mjs` reported a loaded font as missing when only its bold weight or only its Bangla letters were used.
+- `site_qa.mjs` closes when it is done. An open browser connection could keep it waiting for ever.
+- `site_qa.mjs` no longer calls a transparent headline that is painted on a canvas a contrast failure; it asks you to look.
+
+## 4.1.0 · 23 December 2026
+
+The skill was used on a one-line scenario ("a houseboat stay in Bangladesh, make people book it") to
+build a complete site. Wherever it gave no help or bad help, it was changed.
+
+### Added
+- **`scenario-to-site.md`:** from one sentence to a finished site. Reality check, which part must work and
+  how much 3D for 12 kinds of site, build order, proof.
+- **`scene-craft.md`:** how to make real-time 3D look designed without models or an artist.
+- **`scene-craft.md` §0:** when live 3D is the wrong choice (food, cosmetics, products) and a pre-rendered film
+  is right, and why smoothness must be measured in a visible window.
+- **`scripts/site_qa.mjs`:** opens a page in Chrome or Edge, scrolls down and back up, finds animations that
+  play only once, measures contrast on painted pixels, checks names, targets, anchors and fonts, then repeats with reduced motion and without
+  JavaScript. Node 22+, no packages.
+- **Kuasha example** (`assets/scroll-world/`, `demo/Kuasha.html`): seven 3D scenes on one scroll, a month
+  slider that drains the sea, a booking flow, tests, fallback stills rendered from the scene.
+- Evaluation briefs 11 and 12 (12 checks that the skill does *not* reach for 3D). Seven live site visits.
+
+### Fixed
+- `page-blueprints.md` still recommended things the skill bans: a label above the headline, floating
+  cards, "★ 4.9 · 10k+ users", a giant footer wordmark. It is now a list of visitor questions.
+- The Three.js sketch in `interactive-3d-motion.md` now says what it leaves out (fallbacks, reduced motion).
+- `site_qa.mjs` no longer reports text inside closed `<details>` or screen-reader-only text as low contrast.
+- New bans: "Enter" gates and loading screens before content, dead demo forms, a label above every heading.
+
 ## 4.0.0 · 21 December 2026
 
 Merges a reviewed v4 draft into v3. Every suggestion in the draft was tested first, as listed in

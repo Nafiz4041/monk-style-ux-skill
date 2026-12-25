@@ -1,0 +1,18 @@
+{
+  "name": "monk-ux-scroll-world",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check.mjs",
+    "posters": "node bundle.mjs && node posters.mjs",
+    "build": "node bundle.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-bangla": "5.3.1",
+    "@fontsource-variable/anek-latin": "5.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  }
+}

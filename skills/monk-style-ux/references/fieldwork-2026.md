@@ -25,6 +25,15 @@ Use these as specific leads. Written case studies describe their authors' decisi
 - [From Flat to Spatial](https://tympanus.net/codrops/2026/02/24/from-flat-to-spatial-creating-a-3d-product-grid-with-react-three-fiber/) — Shoe photography mapped onto planes is suitable for a spatial gallery. It cannot show a previously unseen side of a product.
 - [Scroll-reactive 3D gallery](https://tympanus.net/codrops/2026/03/09/building-a-scroll-reactive-3d-gallery-with-three-js-velocity-and-mood-based-backgrounds/) — Use clamped velocity as a temporary depth accent. Keep item selection deterministic after a flick, resize or return visit.
 
+## Live visits, 2026-12-23 (desktop Chrome)
+
+- [Below](https://lab.designmonks.co/projects/below/) (studied 2026-12-24, desktop and phone) — One diver swims from the surface to the footer. Realistic cut-out pictures are bent and lit by small shaders, one smoothed scroll number moves words and world together, and depth in metres runs in the bar. Full notes, including its costs, in `living-pictures.md`.
+- [Autopilot launch](https://launch.joinautopilot.com/) — One canvas for the whole page. Chapter text stays bottom left while the picture dissolves through a halftone pattern. A step counter and a persistent action keep people oriented.
+- [Igloo Inc](https://www.igloo.inc/) — One subject in the middle, deep fog, light inside the seams and very small text in the corners. The place gives the object its scale.
+- [Revive Cosmetics](https://revivecosmetics.co.uk/) — A figure with labelled body areas works as navigation, with the same choices as plain buttons below. 3D with a job, on a clinic site.
+- [Dwell](https://dwell.au/) — The headline words hold their positions while the landscape behind them changes.
+- [The Aviator](https://aviator.yakudoo.games/) and [Yogi Suria](https://ysuriadesign.co/) — After 8–9 seconds we still saw a black screen and a sound gate. Fine for a game or a portfolio; costly for a business.
+
 ## Implementation references
 
 - [Model viewer camera controls](https://modelviewer.dev/examples/stagingandcameras/) — Set a meaningful starting orbit, limits, named views and vertical touch behavior.

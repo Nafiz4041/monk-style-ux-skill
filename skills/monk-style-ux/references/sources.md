@@ -103,6 +103,21 @@ For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-mon
 - Live visits: https://lusion.co, https://www.igloo.inc
 - Each site's Awwwards page lists its "Elements" (scroll, mouse, loading, transition…), palette and technologies. These were collected for every site above.
 
+## v4.2 (2026-12-24): living pictures
+- **Studied:** https://lab.designmonks.co/projects/below/ by Design Monks Lab. Scrolled from top to bottom at 1440×900, spot-checked at 390×844,
+  and its public page scripts were read to understand the method. Nothing was copied: no code, text, pictures or sound.
+- **Measured** on one laptop that was busy with other work: 33 ms per frame, steady, at 1440×900; about 8.5 MB of files; 34,438 px tall.
+- **Tested** on two original pages in `assets/living-picture/`. The second, Ghuriwala, was compared with Below scene by scene in the same 420×630 window, and
+  held 16.7 ms per frame at 420×630 and 1440×900 on one laptop. It has not been tried on a real phone.
+- **Map colour and height in the example:** NASA GIBS, https://gibs.earthdata.nasa.gov (HLS S30 of 1, 3, 6, 16 and 21 December 2026, contains modified Copernicus Sentinel data; SRTM; ASTER GDEM, a product of METI and NASA), fetched 2026-12-24.
+- **Festivals named in the example:** en.wikipedia.org/wiki/Shakrain, incredibleindia.gov.in (International Kite Festival), en.wikipedia.org/wiki/Weifang_International_Kite_Festival,
+  japan.travel/en/spot/2043 (Hamamatsu), en.wikipedia.org/wiki/Bali_Kite_Festival.
+
+## v4.1 (2026-12-23): scenario to site, scene craft, a QA tool
+- **Live visits** in desktop Chrome: Autopilot, Igloo Inc, Revive Cosmetics, Dwell, Loopsii, The Aviator, Yogi Suria (notes in `fieldwork-2026.md`).
+- **Method:** the skill was used on a one-line scenario, and it was changed wherever it gave no help. `assets/scroll-world/BRIEF.md` holds the facts, sources and Direction Card.
+- **Scenario facts:** flood season and depths, https://ace-eco.org/vol18/iss1/art18/ · houseboat limits, https://www.dhakatribune.com/bangladesh/nation/416653/houseboat-tourist-vessels-banned-in-tanguar · boat numbers, https://www.tbsnews.net/node/1547366. Read through search summaries, not in full.
+
 ## v4 (2026-12-21): task routing, evidence-based QA, 2026 fieldwork, a tested 3D example, Creator's Desk
 - **v4 draft review.** A v4.0.0 draft (built on v3) was read in full and every suggestion was tested
   before merging:
@@ -130,3 +145,10 @@ For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-mon
   notes in `business-types.md`. An original demo of the direction is at `demo/creators-desk.html`
   (fictional brand; tested for Replay in both directions, marquee pause, form states, and no sticker
   overlapping text at 375 px).
+- **Client review of Ghuriwala (24 December 2026):** the source of `client-eye.md`, the realistic map in `living-pictures.md` §12 and the chooser in `site-types.md`.
+- **Map shapes in the example:** © OpenStreetMap contributors, Open Database Licence, https://www.openstreetmap.org/copyright.
+- **Kite names** used on the shelf (Chokhdar, Chand Tara, Maladar) are reported by The Daily Star, https://www.thedailystar.net/node/3216096; how they look is our own drawing.
+- **Second client review of Ghuriwala (24 December 2026):** the source of rules 13 to 16 in `client-eye.md` and of `living-pictures.md` §15.
+- **Bengali folk instruments and Shakrain** (for the sound of the example): Banglapedia, https://en.banglapedia.org/index.php/Musical_Instruments; Wikipedia, Music of Bangladesh; Shakrain reports by The Daily Star, UNB, Prothom Alo and Bangla Tribune, read 2026-12-24.
+- **A honey shop, three versions and four rounds of client notes (December 2026):** the source of `live-story-craft.md`, rules 17 to 22 in `client-eye.md` and `scripts/first_scroll.mjs`. The site itself is the client's and is not included;
+  `assets/story-parts/` is a new, invented shop that shows the methods.

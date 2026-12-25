@@ -2,9 +2,33 @@
 
 Use **pass**, **fail**, **unverified** and **not applicable**. Record the scope, method and observation. Fix failures affecting the primary task and repeat the check. A requested partial delivery can still be useful if remaining limitations are explicit.
 
+## Run the tool first
+
+```sh
+node scripts/site_qa.mjs <file.html or URL> --out qa --at "#pricing,#form"
+```
+Needs Node 22+ and Chrome, Edge or Chromium; no packages. It saves screenshots at three widths and reports:
+same layout scrolling down and up, scroll animations that play only once, contrast on painted pixels (photos and canvas included), sideways
+scrolling, names, targets, anchors, images, fonts, console errors, reduced motion and no JavaScript.
+It doesn't click, doesn't judge beauty and doesn't replace a screen reader or a real phone. If it can't
+run, mark those checks **unverified**. Text that is mid-fade is skipped, so add stops with `--at`
+where each block is at rest. On a slow or busy computer raise `--settle`.
+If a 3D scene starts after the first paint, pass `--ready` with an expression that is true once it's live,
+or you will test the still instead of the scene.
+
+**The first pass, separately.** `site_qa.mjs` measures a page that is already warm. For anything with a canvas, many large pictures or sound:
+
+```sh
+node scripts/first_scroll.mjs <file.html or URL> --ready "window.ready"      # 1536x730 at 125%, under a minute
+```
+It scrolls a fresh browser through the page twice and back, and lists every pause with the heading that was on the screen. A freeze on the first pass only
+means that something is prepared when it is first seen; the cure is in `live-story-craft.md` §6. Run it alone: a busy computer also makes pauses.
+
+**When a check fails once,** run that size again by itself before changing the page. Several browsers at once can leave the first stop still loading. If it fails again, it is real.
+
 ## Visual review
 
-1. Inspect the actual rendered page at a narrow phone, a tablet or intermediate width, and a desktop. Example test widths are 360, 768 and 1440 CSS pixels. Also check the smallest supported size, both sides of a real breakpoint, 200% zoom and long content. If only one size was rendered identify it.
+1. Inspect the actual rendered page at a narrow phone, a tablet or intermediate width, and a desktop. Example test widths are 360, 768 and 1440 CSS pixels, plus **1536 × 730** (an ordinary laptop at 125% scaling: wide and low) and a phone held sideways (844 × 390), where floating buttons like to cover the last real one. Also check the smallest supported size, both sides of a real breakpoint, 200% zoom and long content. If only one size was rendered identify it.
 2. At thumbnail scale or with a quick glance, name the focal element. Compare with the intended order. Check that an overlay does not bury the subject, competing CTA or message. Evaluate open space as a shape. Compare starting and revised images with the same viewport and data.
 3. At full size inspect typeface loading, weight, optical alignment, wraps, baseline, spacing, photo crop, focus ring, sticky overlap, visual grouping and legibility. Check the top, a transition between sections, a dense inner screen and the last action. A specific example is more useful than “looks modern”.
 4. Ask if the first view could identify this client without the logo. If the answer is no, improve the evidence, copy or visual idea. Avoid adding decoration as a reflex.
@@ -12,6 +36,7 @@ Use **pass**, **fail**, **unverified** and **not applicable**. Record the scope,
 
 ## Functional and accessibility review
 
+- Press everything that looks pressable, with real clicks and taps, at the client's window size. Try the largest order on the narrowest phone.
 - Run the primary journey from its true entry point. Test alternate entry, return, refresh, back, empty, error, recovery and repeat. Check data preservation, invalid input, keyboard-only operation, Escape behavior and restored focus. Test both the narrow and wide navigation.
 - Confirm semantic order, descriptive controls, labels associated with fields, visible focus, meaningful alternative text, color-independent states, readable errors and named status updates. Never announce every scroll frame.
 - For WCAG 2.2 AA, aim for 4.5:1 for normal text, 3:1 for qualifying large text and 3:1 for necessary non-text distinctions. Account for applicable exceptions. Target Size (Minimum) uses 24 CSS pixels with spacing and other exceptions. Prefer larger practical touch targets around 44–48 pixels. Avoid sticky UI obscuring focus.
@@ -34,3 +59,8 @@ Use **pass**, **fail**, **unverified** and **not applicable**. Record the scope,
 | Touch model rotation | Desktop pointer only | Actual touch and native page scroll still need testing | Unverified |
 
 These are sample labels. Replace them with actual observations. Never turn a screen you could not render into a passing grade. Provide a compact user-facing summary with important limitations and keep detailed notes only where useful.
+
+## The last look is the client's
+
+A page can pass every check above and still be sent back. After the script, open the page at the client's window size and go through the table in
+`client-eye.md`. Record it as "looked at by me", never as "approved".

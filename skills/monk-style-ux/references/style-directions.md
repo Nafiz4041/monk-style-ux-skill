@@ -744,3 +744,24 @@ system; do not copy its brand, photos, logo or copy.*
 .hand{font-family:"Caveat",cursive;font-size:1.35em;line-height:1}
 ```
 
+
+## 36. Living-Photograph Journey (one subject, one long change of light)
+*Added in v4.2 from a live study of Below (lab.designmonks.co, 2026-12-24), a site the skill owner likes. Method in
+`living-pictures.md`. Take the system, never its diver, sea, copy or code.*
+- **Feel:** calm, cinematic, physical. You travel with something real; the interface stays small and exact.
+- **Best for:** travel, sport and outdoor schools, events, museums, conservation, drinks and food with an origin, logistics,
+  any service that is a journey. Not for quick tasks, dashboards or shops with hundreds of items.
+- **Palette:** one ramp of light down the whole page (e.g. pale morning → deep → near black), one ink, one paper and **one action
+  colour taken from an object in the first picture**. Kite example: #BCD6E0 → #F6DEAC → #A8627A → #3A2F61 → #0B0D20, ink #1D1730,
+  paper #FFF7E8, action #FFB21A (ink on it is about 9.5:1). Brand colours replace the action colour and tint the ramp.
+- **Type:** one wide-set grotesk at medium weight with tight tracking (Funnel Display, Familjen Grotesk, Anek), one text face, mono on
+  buttons only. Two heading sizes plus very large numbers with a small unit.
+- **Layout:** full-bleed world; words left or right, subject opposite; 4–6 stops; then the world opens into ordinary, useful sections
+  (dates, products, places, questions, booking) that look like objects in it.
+- **Shape:** 8–20 px radius, one dark translucent bar, solid paper cards. Never glass on glass.
+- **Motion (L2–L3):** Scrub from one smoothed number, small idle movement, changes of scene at real boundaries. A visible pause.
+- **Signature (choose one):** the headline is part of the scene (half in fog, behind the subject); the subject lands on the form; the
+  visitor's choice changes the subject.
+- **Avoid:** stickers without scene light, more than one hero subject, a scene with no fact or job, forced sound, 30-screen pages, text on busy pictures.
+- **See:** `assets/living-picture/ghuriwala/` (full site: roof, climb, shop in a van, relief map, booking; runs in `demo/Ghuriwala.html`) and
+  `assets/living-picture/index.html` (32 KB starter with one drawn kite; looks illustrated until a real picture goes in).

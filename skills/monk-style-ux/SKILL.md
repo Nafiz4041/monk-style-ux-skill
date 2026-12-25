@@ -1,8 +1,8 @@
 ---
 name: monk-style-ux
-description: Agency-grade UI/UX design skill (unofficial; not affiliated with any studio). It first works out the task type (critique, small fix, new feature, redesign, new build or 3D/motion), detects the business type, locks to the client's brand colours and fonts, finds a big idea, and picks an art direction from 35 styles and 24 contemporary 2026 approaches (minimal, retro, editorial, tactile, 3D) and 26 hero layouts. It is backed by 2,700+ Awwwards-winning sites and ~1,370 studio samples classified by industry and style, with a local search tool. Includes UX/UI theory (classic books, WCAG 2.2), scroll animations that replay both ways, a tested scroll-linked 3D example and evidence-based QA. Use it whenever the user asks to design, critique, redesign, fix or build any UI: landing page, website, web app, dashboard, mobile app, e-commerce, portfolio, 3D/interactive site, design system, UX audit or case study. Also for "monk style", award-winning, premium or unique UI. Works for code, Figma and specs.
+description: Agency-grade UI/UX design skill (unofficial; not affiliated with any studio). Turns anything from a one-line scenario to a full brief into a complete, tested website or app: shows the client 3-4 fitting kinds of website as pictures to choose from, checks facts, locks to the brand, finds a big idea, picks from 36 style directions, then builds it, including 3D and living-picture scroll sites with reversible motion. Backed by 2,700+ Awwwards winners and ~1,370 studio samples with local search, UX/UI theory, WCAG 2.2, tested scroll examples and a browser QA script. Small fixes stay small. Use it whenever the user asks to design, critique, redesign, fix or build any UI: landing page, website, web app, dashboard, mobile app, e-commerce, portfolio, 3D/interactive/animated scroll site, demo or test site, design system, UX audit or case study. Also for "monk style", award-winning, premium or unique UI. Works for code, Figma and specs.
 metadata:
-  version: "4.0.0"
+  version: "4.3.0"
 ---
 
 # Monk-Style UX — research-backed, brand-true, never generic
@@ -30,9 +30,10 @@ can). A request can contain several tasks; handle each separately and preserve u
 | Explain, critique, compare, audit | Cause, evidence, impact, suggested fix. **Don't change the artifact** unless asked. | `ux-audit.md` |
 | Fix a detail or improve a flow | Name the outcome and what must stay stable. Narrowest coherent change. Test the journey + a regression check. | `revision.md` |
 | Add a feature | Reuse existing tokens, components and data flow. Specify states, input alternatives, errors, persistence. | `implementation.md`, `build-examples.md` |
-| Redesign a section or page | Keep what works (identity, functions, approved assets). Compare compositions with the **same real content**. | `direction.md`, `concept-engine.md` |
-| New site/app or options | Full process (§2). | `business-types.md`, `concept-engine.md` |
-| Motion, 3D, scroll story | Purpose, fallback, camera and input before building. | `motion-library.md`, `spatial.md`, `starter.md` |
+| Redesign a section, page or whole site | Keep what works (identity, functions, approved assets). Compare compositions with the **same real content**. Whole site: open every page and feature first, and rebuild all of them. | `direction.md`, `concept-engine.md`, `revision.md` |
+| A scenario or one-line brief ("make a site for…", a demo or test site) | A **complete working site**: reality check, one working tool, all sections, proof. | `scenario-to-site.md` |
+| New site/app or options | **Show 3–4 fitting kinds of site as pictures and let them choose** (§2, step 0), then the full process. | `site-types.md`, `business-types.md`, `concept-engine.md` |
+| Motion, 3D, scroll story | Purpose, fallback, camera and input before building. Choose photo, living picture, live 3D or (last) a film. **Agree the idea in words, then show one scene before building ten.** | `living-pictures.md` §1, `live-story-craft.md` §1, `motion-library.md`, `scene-craft.md`, `spatial.md` |
 
 "The collection is hidden, I dislike the hero, add quantities" = three tasks: navigation work, a new
 composition and quantity logic. **Being visible does not mean getting equal visual weight.**
@@ -44,21 +45,27 @@ Ask only when missing information would change the result and you can't find it 
 |---|---|
 | **New work, step 1:** business type, conversion, must-haves | `references/business-types.md` |
 | **New work:** real award-winning references for that type | `references/library/index.md` → `library/<type>.md` (+ `library/styles/<style>.md`), or `node scripts/find_references.mjs "<keywords>" --style minimal` |
+| **"What kind of website should I have?"** Twelve named kinds, how to shortlist, a visual chooser to show the client | `references/site-types.md`, `assets/site-types/` |
+| **Before building and before showing anything:** twenty-two rules from real client reviews (true construction, physics, continuity, prices, quantity, land, type, boxes, bag, sound, touch, first pass) | `references/client-eye.md` |
+| **From a scenario to a finished site,** which part must work and how much 3D per site type | `references/scenario-to-site.md` |
 | A logo, brand colours, fonts, a guideline or an existing site/company | `references/brand-fidelity.md` (**mandatory**) |
 | The big idea, variety rules, generic-design detector, jury lens | `references/concept-engine.md` |
-| 35 style directions (palettes, fonts, layout, motion, signature moves) | `references/style-directions.md` |
+| 36 style directions (palettes, fonts, layout, motion, signature moves) | `references/style-directions.md` |
 | 24 contemporary 2026 approaches (8 minimal, 8 expressive, 8 spatial) + pairings | `references/atlas-2026.md` |
 | Turning a direction into a buildable composition; comparing two layouts | `references/direction.md` |
 | 26 hero archetypes, section patterns, rhythm, grids | `references/layout-archetypes.md` |
 | Content order for common page types | `references/page-blueprints.md` |
 | **Any animation:** Motion Contract, 18 reversible effects, motion QA | `references/motion-library.md` |
 | 3D/WebGL inspiration, immersion levels L0–L4, build recipes | `references/interactive-3d-motion.md` |
-| 3D implementation decisions, reversible scroll pose, cleanup, tested example | `references/spatial.md`, `references/starter.md`, `assets/product-story/` |
+| **Photographic realism that moves smoothly without 3D models or long renders:** one cut-out picture bent and lit by code, smoothness, crispness, scene joins, **a shop inside the story (§11), a realistic map to fly over (§12), pictures from image tools (§13)** | `references/living-pictures.md`, `assets/living-picture/` (starter and the full Ghuriwala site, no libraries) |
+| **A story that is alive:** a liquid that pours, wind in a photograph, animals that react, sound tied to its source, a button that plays the story, counters on the shelf, **no freeze on the first scroll** | `references/live-story-craft.md`, `assets/story-parts/` (one file, no libraries), `node scripts/first_scroll.mjs <file or URL>` |
+| **Making 3D beautiful** without models or an artist: light, colour, simple parts, framing, stills | `references/scene-craft.md`, `assets/scroll-world/` (seven scenes, booking flow) |
+| 3D implementation decisions, reversible scroll pose, cleanup, one-object example | `references/spatial.md`, `references/starter.md`, `assets/product-story/` |
 | Feedback, revisions, "make it premium / clean / 2026" | `references/revision.md` |
 | Storefront, configurator, canvas editor, dashboard, forms, AI tools in code | `references/implementation.md`, `references/build-examples.md` |
 | UX theory: laws, heuristics, IA, forms, CRO, e-commerce, SaaS, mobile, WCAG 2.2 | `references/ux-foundations.md` |
 | Visual theory: hierarchy, type, OKLCH colour, grids, depth, components | `references/ui-craft.md` |
-| Evidence before delivery (pass / fail / unverified) | `references/verification.md` |
+| Evidence before delivery (pass / fail / unverified) | `references/verification.md`, `node scripts/site_qa.mjs <file or URL>` |
 | Regression briefs to test this skill | `references/evaluations.md` |
 | Studio notes and the Design Monks direction in depth | `references/agency-studies.md`, `references/design-monks-style.md`, `references/portfolio-catalog.md` |
 | Behance/Dribbble case-study presentation | `references/case-study.md` |
@@ -83,9 +90,12 @@ Ask only when missing information would change the result and you can't find it 
 
 ## 2. Process for new work and major redesigns (show the short outputs)
 
+0. **Kind of site** (`site-types.md`): new site, kind not named, client available → shortlist 3–4 of the twelve kinds, best first, and show them with
+   `assets/site-types/`. Wait for the choice. If they said "just build it", pick one yourself and say why in one line. The kind is the skeleton, never the look.
 1. **Business Profile** (`business-types.md` §1): type, model, offer, tier, buying mode, audience,
    main job, conversion, trust needs. Define one successful journey (start → end). Separate facts from
-   assumptions. If the type is ambiguous and the guess matters, ask once.
+   assumptions. If the type is ambiguous and the guess matters, ask once. For a real place, trade or
+   rule, check today's facts first (`scenario-to-site.md` §1): a true detail often *is* the big idea.
 2. **Brand Sheet** (`brand-fidelity.md` §1): from the guideline, logo, live site or the user's hex
    codes. No brand → say "new brand" and create one in step 5.
 3. **Reference scan:** read the category's "What the winners do"; pick 3–5 references from
@@ -104,7 +114,8 @@ Ask only when missing information would change the result and you can't find it 
 8. **Tokens, then the build:** all states, desktop and mobile, real copy in the brand voice, working
    behaviour (`implementation.md`). Motion follows `motion-library.md` (Scrub / Replay / Enter-reverse).
    If you can render, check the first viewport and one hard state at phone and desktop **early**.
-9. **QA** (`verification.md`): generic detector ≤ 2, Brand verification, Motion QA, accessibility,
+9. **QA** (`verification.md`): run `scripts/site_qa.mjs` if a browser is available and **look at the
+   screenshots**, listing what is wrong before fixing it. Then generic detector ≤ 2, Brand verification, Motion QA, accessibility,
    regressions vs. the previous version, the checklist (§7), jury lens. Mark each check pass / fail /
    unverified. Fix failures and retest.
 
@@ -146,7 +157,8 @@ If a brand exists, add the **Brand Token Map** (`brand-fidelity.md` §9) under t
   centred headline + two buttons + screenshot, three identical icon cards, emoji in headings (drawn
   brand stickers in #35 are fine), floating cards over a photo, a giant footer wordmark (except as a
   direction's signature, e.g. #35), two-tone "accent word" headlines, glassmorphism everywhere,
-  16–24 px radius on everything, fade-up-once as the only motion, invented slogans and decorative
+  16–24 px radius on everything, a small label above every heading, "Enter" gates and loading screens
+  before the content, a dead demo form, fade-up-once as the only motion, invented slogans and decorative
   underlines.
 - **Variety (new designs only):** each new design in a chat changes ≥ 4 of 8 axes (palette base, type
   genre, shape, hero, imagery, density, signature, rhythm) **and** the idea source; never reuse a
@@ -171,14 +183,21 @@ If a brand exists, add the **Brand Token Map** (`brand-fidelity.md` §9) under t
 - **UX:** conventions for controls (Jakob), big near targets (Fitts), few choices (Hick), proof next to
   the decision, all states (hover, focus-visible, active, disabled, loading, empty, error, success),
   forms per `ux-foundations.md` §7, no dark patterns. Quantities: typed number sets, +/− adds one,
-  zero removes in a picker, undo in a saved cart (`build-examples.md` B).
+  zero removes in a picker, undo in a saved cart (`build-examples.md` B). In a shop the counter stands beside every price from the start, and the price follows it.
 - **Motion:** Motion Contract (`motion-library.md` §0): bidirectional, readable without JS and with
   reduced motion, transform/opacity only, one controller per property, cleanup, simplified on mobile.
   Moving content (marquees, carousels) gets a pause control (WCAG 2.2.2).
 - **Interactive builds:** HTML/CSS first, then motion, then 3D; text, prices and actions in HTML, never
   only in the canvas; lazy canvas + poster; DPR ≤ 2; pause off-screen; CTA never waits for WebGL;
   buttons as alternatives to drag (WCAG 2.5.7).
+- **Text over a scene:** chapter text stays in one place while the world changes; give it a shaped scrim or
+  a solid block and measure contrast on painted pixels at several scroll points (`scene-craft.md` §4).
+- **Smooth and crisp:** one smoothed scroll number moves the words *and* the picture; soft air at half resolution, edges at full; the light is painted in
+  page coordinates so every word keeps its contrast (`living-pictures.md` §3, §4, §6).
+- **First pass:** compile, unpack and draw every scene once, unseen, before the visitor arrives (`live-story-craft.md` §6). A second pass hides these freezes.
 - **Performance:** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (field data, 75th percentile; label lab runs).
+- **The client's eye** (`client-eye.md`): things are built and joined as in life; every price is visible at once; every section answers "why is this in this business?";
+  words sit on the picture without coloured boxes; one motif from the culture or trade runs through every button, icon and panel.
 - **Copy voice** = brand voice; verbs first on CTAs; specific numbers; no "innovative solutions".
 
 ## 6. Output format
@@ -212,7 +231,11 @@ and what remains unverified. No Direction Card unless the direction changed.
 - [ ] Fonts load (Google Fonts / Fontshare links, or declared brand-font substitutes); Bangla handled.
 - [ ] Imagery follows one family and has alt text; nothing fabricated (reviews, clients, prices).
 - [ ] **Motion QA:** scroll down, up and down again — every scroll animation replays or rewinds; nothing stuck hidden; state changes don't replay; reduced motion and no-JS show all content; marquees can pause.
+- [ ] Scroll worlds: words don't slide against the scene, the subject never covers text, the journey runs in the scroll's direction, frame times are even in a visible window.
+- [ ] Canvas or picture-heavy page: `first_scroll.mjs` shows no freeze; every living or pressable part answers; each sound has its source on the screen; a stream shows its end.
 - [ ] For 3D/motion: immersion level matches the card; poster fallback; controls outside the canvas; reverse to the same pose; loaders ≤ ~3 s or skippable; sound off by default.
+- [ ] New site: the one journey works, with a wrong input and a way back; price or action is in the first phone view; fictional parts are labelled.
+- [ ] `client-eye.md` table asked, row by row, with the page open at the client's window size and the sound on.
 - [ ] QA report says pass / fail / unverified honestly; jury lens ≥ 7 on Design, Usability, Creativity and Content, and no failed check hidden behind a score.
 
 ## Boundaries

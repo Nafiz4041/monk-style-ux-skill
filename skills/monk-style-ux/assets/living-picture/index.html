@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhokatta: follow a cut kite down over Old Dhaka</title>
+<meta name="description" content="An example page: one paper kite falls from 300 metres to your hands as you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Anek+Latin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Living-picture example for the Monk-Style UX skill. One flat picture (a paper kite) + one scroll number + a little WebGL. No libraries.
+   --ramp is the light of the whole journey, painted in PAGE coordinates. Every word therefore always sits on the same colour,
+   and the page without JavaScript has the same light. The script reads this very gradient. */
+:root{--ink:#1d1730;--paper:#fff7e8;--act:#ffb21a;--act2:#ffc64f;--pad:clamp(20px,5vw,88px);
+ --ramp:linear-gradient(#bcd6e0 0,#dfe3d3 8%,#f6deac 17%,#fae9cc 27%,#f6e3cf 38%,#e7bfa9 44%,#a8627a 50%,#643e6b 55%,#3a2f61 63%,#1f2249 74%,#12152f 86%,#0b0d20 100%)}
+*{box-sizing:border-box;margin:0}
+html{background:#0b0d20;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 "Anek Latin",system-ui,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}p{text-wrap:pretty}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px;box-shadow:0 0 0 3px var(--ink);border-radius:6px}
+canvas{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none;visibility:hidden}
+.live canvas{visibility:visible}#air{z-index:0}#things{z-index:1}
+main{position:relative;z-index:2;background:var(--ramp)}.live main{background:none;will-change:transform}
+section{position:relative;padding:0 var(--pad)}
+.hero{height:130vh;height:130svh}
+.hero h1{position:absolute;left:var(--pad);top:13svh;font:800 min(23vw,44svh)/1.1 "Anek Bangla",sans-serif;letter-spacing:0}
+.live .hero h1{color:transparent}
+.hero div{position:absolute;left:var(--pad);top:64svh;width:min(25em,calc(100% - 2*var(--pad)))}.hero p{font-size:clamp(18px,1.6vw,24px);line-height:1.4;margin-bottom:24px}
+.stop{height:150vh;height:150svh;display:flex;align-items:center}.stop>div{width:min(500px,100%)}.stop.r{justify-content:flex-end}
+.stop h2{font-size:clamp(36px,4.4vw,72px)}.stop p{margin-top:16px;font-size:clamp(18px,1.5vw,22px);max-width:26em}
+.m{display:block;font-size:clamp(84px,12vw,190px);font-weight:500;line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-bottom:20px}.m small{font-size:.38em;letter-spacing:-.02em;margin-left:.08em}
+.night{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:4px;background:var(--act);color:var(--ink);font-weight:600;text-decoration:none;transition:background .2s,transform .2s}.btn:hover{background:var(--act2)}.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.5;cursor:default}
+/* the bar folds to "how high, where, book" on the way down and opens on the way up */
+.bar{position:fixed;z-index:5;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;height:56px;padding:0 6px 0 20px;border-radius:8px;background:rgba(29,23,48,.96);color:var(--paper);white-space:nowrap;box-shadow:0 12px 32px rgba(15,10,35,.25)}
+.bar a{color:inherit;text-decoration:none;font-weight:500}.bar b{font-weight:600;font-variant-numeric:tabular-nums}.bar .btn{min-height:44px;padding:0 18px;color:var(--ink)}
+.fold{display:grid;grid-template-columns:0fr;opacity:0;visibility:hidden;transition:grid-template-columns .5s cubic-bezier(.3,1,.35,1),opacity .25s,visibility 0s .3s}.fold>*{overflow:hidden;min-width:0;display:flex;gap:20px;line-height:44px}
+.bar:not(.slim) .links,.bar.slim .now{grid-template-columns:1fr;opacity:1;visibility:visible;transition:grid-template-columns .5s cubic-bezier(.3,1,.35,1),opacity .3s .12s}
+.now span{opacity:.8}.still{position:fixed;z-index:5;right:16px;bottom:16px;min-height:44px;padding:0 16px;border-radius:8px;background:rgba(29,23,48,.96);color:var(--paper);font-weight:500;display:none}.live .still{display:block}
+/* ticket */
+.book{min-height:100svh;padding-block:14svh 10svh;color:var(--paper);display:grid;align-content:center}.book h2{font-size:clamp(44px,6vw,96px)}.book>p{margin:14px 0 32px;max-width:30em}
+form{width:min(560px,100%);padding:28px;border-radius:6px;background:var(--paper);color:var(--ink);display:grid;gap:22px}fieldset{border:0;padding:0}legend,label>span{font-weight:600;margin-bottom:8px;display:block}
+.kites{display:flex;gap:10px;flex-wrap:wrap}.kites label{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 12px;border:1.5px solid #b9a98e;border-radius:4px;cursor:pointer}.kites input{position:absolute;opacity:0}.kites i{width:22px;height:22px;transform:rotate(45deg) scale(.8);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}.kites label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.kites label:has(:focus-visible){outline:3px solid var(--act);outline-offset:3px}
+input[type=text]{width:100%;height:48px;padding:0 12px;border:1.5px solid #8d7f6a;border-radius:4px;background:#fff}.err{color:#a3182b;font-weight:500}.err:empty,#ok:empty{display:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.qty{display:flex;align-items:center;gap:4px}.qty button{width:44px;height:44px;border-radius:4px;background:#eadfc9;font-size:22px}.qty output{min-width:5.5em;text-align:center;font-weight:600}.sum{font-family:"Anek Latin","Anek Bangla",sans-serif;font-size:32px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+footer{padding:40px var(--pad) 88px;color:#cfc8dd;position:relative;font-size:16px}
+@media(max-width:760px){.bar{gap:12px;padding-left:14px;left:16px;right:16px;transform:none;justify-content:space-between}.links{display:none}.bar .now{grid-template-columns:1fr;opacity:1;visibility:visible}.now span{display:none}.hero h1{top:14svh;font-size:25vw}.stop,.stop.r{align-items:flex-end;justify-content:flex-start;padding-bottom:42svh}.book{padding-top:46svh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.still{display:none!important}}
+</style>
+</head>
+<body>
+<canvas id="air" aria-hidden="true"></canvas><canvas id="things" aria-hidden="true"></canvas>
+<nav class="bar" aria-label="Main"><a href="#top">Bhokatta</a>
+ <div class="fold links"><div><a href="#haze">The haze</a><a href="#roofs">The roofs</a></div></div>
+ <div class="fold now" aria-hidden="true"><div><b id="high">300 m</b><span id="where">Cut loose</span></div></div>
+ <a class="btn" href="#book">Book a roof</a></nav>
+<main id="top">
+ <section class="hero"><h1 lang="bn">ভোকাট্টা</h1><div><p>“Bhokatta!” is what Old Dhaka shouts when a kite is cut loose. Come and make one, fly it, and lose it properly.</p><a class="btn" href="#cut">Follow it down</a></div></section>
+ <section class="stop r" id="cut" data-m="240" data-w="Cut loose"><div><span class="m">240<small>m</small></span><h2>Nothing is holding it now.</h2><p>Paper, two bamboo sticks and a little paste. Without its string it turns with every push of the wind.</p></div></section>
+ <section class="stop" id="haze" data-m="130" data-w="In the haze"><div><span class="m">130<small>m</small></span><h2>January air is thick as milk.</h2><p>For a moment you can’t see the city at all. You only hear it.</p></div></section>
+ <section class="stop r night" id="roofs" data-m="60" data-w="Over the roofs"><div><span class="m">60<small>m</small></span><h2>Every roof is flying one.</h2><p>The sun is gone and nobody has gone in. Strings cross, and another one is cut.</p></div></section>
+ <section class="stop night" id="run" data-m="15" data-w="Coming down"><div><span class="m">15<small>m</small></span><h2>Someone is already running.</h2><p>A cut kite belongs to whoever catches it. That is the whole rule.</p></div></section>
+ <section class="book night" id="book" data-m="0" data-w="In your hands"><h2>Catch this one.</h2><p>One afternoon on a roof on 14 January: make a kite, fly it, stay for dinner.</p>
+  <form novalidate><fieldset><legend>Your kite</legend><div class="kites">
+   <label style="--a:#e0245e;--b:#ffb21a"><input type="radio" name="k" value="0" checked><i></i>Moon</label><label style="--a:#0c8f6b;--b:#f6efe0"><input type="radio" name="k" value="1"><i></i>Half</label><label style="--a:#2d49c9;--b:#ff7a3c"><input type="radio" name="k" value="2"><i></i>Stripe</label></div></fieldset>
+   <label><span>Name</span><input type="text" id="who" autocomplete="name" aria-describedby="e"></label><p class="err" id="e" role="alert"></p>
+   <div class="row"><span class="sum" id="sum">৳650</span><div class="qty"><button type="button" aria-label="One person less" data-q="-1">−</button><output id="n">1 person</output><button type="button" aria-label="One person more" data-q="1">+</button></div><button class="btn" id="hold">Hold my place</button></div><p id="ok" role="status"></p></form></section>
+ <footer>An example for the Monk-Style UX skill. The workshop, its date and its price are made up, and nothing is sent.</footer>
+</main>
+<button class="still" id="still" aria-pressed="false">Pause motion</button>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, main = $('main');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (v, a, b) => clamp((v - a) / (b - a)), ease = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- the form works with or without the picture ---- */
+let n = 1; const paint = () => { $('#n').value = n + (n > 1 ? ' people' : ' person'); $('#sum').textContent = '৳' + (n * 650).toLocaleString('en-US'); $('[data-q="-1"]').disabled = n < 2; $('[data-q="1"]').disabled = n > 7; };
+$$('[data-q]').forEach(b => b.onclick = () => { n = clamp(n + +b.dataset.q, 1, 8); paint(); }); paint();
+$('form').onsubmit = e => { e.preventDefault(); const w = $('#who'), bad = !w.value.trim(); w.setAttribute('aria-invalid', bad); $('#e').textContent = bad ? 'Please add a name for the list.' : ''; if (bad) { w.focus(); return; } $('#ok').textContent = `Held for ${w.value.trim()}, ${$('#n').value}. This is an example, so nothing was sent.`; $('#hold').disabled = true; };
+
+/* ---- the picture: a paper kite, drawn once. swap for a cut-out photo and everything below stays the same ---- */
+const SETS = [['#e0245e', '#ffb21a'], ['#0c8f6b', '#f6efe0'], ['#2d49c9', '#ff7a3c']]; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function kite(k) {
+  seed = 7; const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'), [a, b] = SETS[k], edge = () => { x.beginPath(); x.moveTo(512, 40); x.quadraticCurveTo(760, 236, 976, 452); x.quadraticCurveTo(730, 700, 512, 900); x.quadraticCurveTo(294, 700, 48, 452); x.quadraticCurveTo(264, 236, 512, 40); x.closePath(); };
+  x.fillStyle = b; x.beginPath(); x.moveTo(512, 860); x.lineTo(604, 990); x.lineTo(420, 990); x.fill(); x.save(); edge(); x.clip(); x.fillStyle = a; x.fillRect(0, 0, 1024, 1024); x.fillStyle = b;
+  if (k == 0) { x.beginPath(); x.arc(512, 440, 172, 0, 7); x.fill(); x.fillStyle = a; x.beginPath(); x.arc(560, 400, 150, 0, 7); x.fill(); } else if (k == 1) x.fillRect(512, 0, 512, 1024); else { x.fillRect(0, 380, 1024, 90); x.fillRect(0, 540, 1024, 90); }
+  for (let i = 0; i < 2600; i++) { const px = rnd() * 1024, py = rnd() * 1024, r = rnd() * 6.3, l = 8 + rnd() * 34; x.strokeStyle = rnd() > .5 ? 'rgba(255,255,255,.09)' : 'rgba(50,10,30,.07)'; x.lineWidth = .6 + rnd() * 1.1; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(r) * l * .6, py + Math.sin(r) * l * .3, px + Math.cos(r) * l, py + Math.sin(r) * l); x.stroke(); }   // paper fibres
+  for (let i = 0; i < 26; i++) { let px = rnd() * 1024, py = rnd() * 1024, r = rnd() * 6.3; for (const [s, o] of [['rgba(255,255,255,.20)', 0], ['rgba(50,0,30,.16)', 2.4]]) { x.strokeStyle = s; x.lineWidth = 1.8; x.beginPath(); x.moveTo(px + o, py + o); x.lineTo(px + Math.cos(r) * 90 + o, py + Math.sin(r) * 90 + o); x.lineTo(px + Math.cos(r + .5) * 190 + o, py + Math.sin(r + .5) * 190 + o); x.stroke(); } }   // creases
+  edge(); x.strokeStyle = 'rgba(60,0,30,.26)'; x.lineWidth = 44; x.stroke(); x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 3; x.stroke(); x.restore();       // the folded, pasted hem is two layers: darker
+  const stick = f => { for (const [w, s, o] of [[17, 'rgba(50,5,30,.30)', 7], [12, '#8a5a2c', 0], [5, '#d9ac6c', -2]]) { x.strokeStyle = s; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); f(o); x.stroke(); } }; stick(o => { x.moveTo(512 + o, 52); x.lineTo(512 + o, 880); }); stick(o => { x.moveTo(62, 452 + o); x.bezierCurveTo(300, 200 + o, 724, 200 + o, 962, 452 + o); });
+  return c;
+}
+/* ---- roofs of the old town as one long strip: red = shade, green = lit windows, alpha = shape ---- */
+function roofs(sd, scale, detail) {
+  seed = sd; const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d'), f = (r, g, a, b, w, h) => { x.fillStyle = `rgb(${r},${g},0)`; x.fillRect(a, b, w, h); };
+  for (let px = -20; px < 2048;) { const w = (70 + rnd() * 150) * scale, t = 90 + rnd() * 250, s = 105 + rnd() * 75 | 0; f(s, 0, px, t, w + 2, 1024 - t); f(s * .72 | 0, 0, px + w * .82, t, w * .18, 1024 - t); f(s + 45, 0, px - 3, t - 7, w + 6, 8);
+    if (rnd() > .35) { const q = 26 * scale, a = px + rnd() * (w - q * 1.6); f(s * .6 | 0, 0, a + q * .2, t - 22 * scale, 3 * scale, 22 * scale); f(s * .6 | 0, 0, a + q * .9, t - 22 * scale, 3 * scale, 22 * scale); f(s * .8 | 0, 0, a, t - 50 * scale, q * 1.2, 30 * scale); }      // water tank
+    if (rnd() > .5) { const a = px + rnd() * w, h = (40 + rnd() * 70) * scale; f(70, 0, a, t - h, 2.2, h); f(70, 0, a - 12 * scale, t - h, 24 * scale, 2); f(70, 0, a - 8 * scale, t - h + 9 * scale, 16 * scale, 2); }
+    if (detail) for (let k = 0; k < 9; k++) f(70, 0, px + k * w / 9, t - 24, 2.4, 20), k || f(70, 0, px, t - 26, w, 3);
+    const ww = 13 * scale, wh = 20 * scale; for (let y = t + 26 * scale; y < 900; y += 44 * scale) for (let a = px + 12 * scale; a < px + w * .78 - ww; a += 27 * scale) { const on = rnd() > .74; f(on ? 200 : s * .55 | 0, on ? 120 + rnd() * 135 | 0 : 0, a, y, ww, wh); } px += w; }
+  return c;
+}
+
+/* ---- WebGL, two canvases: soft air at low resolution, things with edges at full resolution ---- */
+const opt = { alpha: true, premultipliedAlpha: true, antialias: true }, A = $('#air').getContext('webgl', { ...opt, alpha: false, antialias: false }), G = $('#things').getContext('webgl', opt); if (!A || !G) return;
+const NOISE = `precision highp float;float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}\n`;
+const prog = (g, v, f) => { const p = g.createProgram(); for (const [k, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const o = g.createShader(k); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(o)); g.attachShader(p, o); } g.linkProgram(p); const u = {}, c = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); for (let i = 0; i < c; i++) { const n = g.getActiveUniform(p, i).name; u[n] = g.getUniformLocation(p, n); } return { p, u }; };
+const texture = (g, src, rep) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, src); const pot = Number.isInteger(Math.log2(src.width)) && Number.isInteger(Math.log2(src.height)); if (pot) g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, pot ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, rep ? g.REPEAT : g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); return t; };
+const air = prog(A, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', NOISE + `uniform vec2 R,SUN;uniform float T,U,N,HZ;uniform sampler2D C;
+void main(){ vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.y; float w=p.y+U; vec3 c=texture2D(C,vec2(.5,w/N)).rgb;
+ vec2 s=p-SUN; float d=length(s); c+=vec3(1.,.80,.46)*(.34*exp(-d*3.2)+.75*exp(-d*d*260.));
+ float bank=exp(-pow((w-HZ)/.62,2.)), low=exp(-pow((w-.98)/.26,2.))*.75; vec2 q=vec2(p.x*1.25+T*.012,w*2.3-T*.006); float f=fb(q+fb(q*1.7+T*.02)*.9), g=fb(q*2.1+vec2(T*.03,3.));
+ float m=clamp((bank+low)*smoothstep(.22,.72,f+.22*(bank+low))*1.25,0.,1.); vec3 lit=mix(vec3(.93,.80,.73),vec3(1.,.965,.90),smoothstep(.3,.75,f*.7+g*.4)); c=mix(c,lit*mix(1.,.94,smoothstep(HZ,HZ+.8,w)),m*.88);
+ c+=vec3(.9,.45,.25)*.10*smoothstep(.5,.9,fb(vec2(p.x*.9-T*.004,w*5.)))*smoothstep(HZ+.6,HZ+1.2,w)*(1.-smoothstep(HZ+1.4,HZ+2.2,w));
+ c+=(h2(gl_FragCoord.xy)-.5)/255.; gl_FragColor=vec4(c,1.);}`);
+const MV = `attribute vec2 a;uniform vec2 R,P,Z;uniform mat3 M;uniform float B,T,K;varying vec2 t,q;varying float l;
+void main(){ t=a; if(K<.5){ vec2 p=(a-.5)*2.; float z=B*p.x*p.x*.42+.035*sin(p.x*4.+p.y*3.-T*8.)*abs(p.x)+.10*B*max(0.,p.y)*p.y; vec3 v=M*vec3(p,z), n=M*normalize(vec3(-.84*B*p.x,-.2*B*max(0.,p.y),1.)); float s=3.4/(3.4+v.z); q=P+v.xy*Z*.5*s; l=dot(n,normalize(vec3(.45,-.55,.7))); } else { q=P+a*Z; l=1.; } gl_Position=vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,0.,1.);}`;
+const mesh = prog(G, MV, NOISE + `uniform sampler2D S;uniform vec3 C;uniform float K,T,MK,O,BL,U,G;uniform vec2 R;uniform vec2 UV;varying vec2 t,q;varying float l;
+void main(){ if(K<.5){ vec4 c=texture2D(S,t,BL); float f=abs(l); vec3 k=c.rgb*(.42+.62*f)+c.rgb*c.rgb*(1.-f)*.55*G; k+=c.a*vec3(1.,.93,.8)*pow(f,14.)*.13; k=mix(k,C*c.a,MK); gl_FragColor=vec4(k,c.a)*O; }
+ else if(K<1.5){ vec4 c=texture2D(S,vec2(t.x*UV.x+UV.y,t.y)); vec3 k=C*(.55+.75*c.r)*c.a*(1.-.35*smoothstep(.1,.8,t.y)); k+=vec3(1.,.66,.26)*c.g*G; gl_FragColor=vec4(k,c.a)*O; }
+ else { float w=q.y/R.y+U; float f=ns(vec2(q.x/R.y*3.+T*.05,w*5.-T*.02))*.65+ns(vec2(q.x/R.y*7.-T*.04,w*11.))*.35; float a=texture2D(S,t+vec2(0.,(f-.5)*.012)).a; a*=1.-smoothstep(-.12,.16,(w-MK)+(f-.5)*.42); gl_FragColor=vec4(C,1.)*a*O; } }`);
+const line = prog(G, 'attribute vec3 a;uniform vec2 R;varying float o;void main(){o=a.z;gl_Position=vec4(a.x/R.x*2.-1.,1.-a.y/R.y*2.,0.,1.);}', 'precision mediump float;varying float o;uniform vec3 C;void main(){gl_FragColor=vec4(C,1.)*o;}');
+const buf = (g, d, k = g.ARRAY_BUFFER) => { const b = g.createBuffer(); g.bindBuffer(k, b); g.bufferData(k, d, g.STATIC_DRAW); return b; };
+buf(A, new Float32Array([-1, -1, 3, -1, -1, 3])); A.useProgram(air.p); A.enableVertexAttribArray(0); A.bindAttribLocation(air.p, 0, 'a'); A.linkProgram(air.p); for (const k in air.u) air.u[k] = A.getUniformLocation(air.p, k); A.useProgram(air.p); A.vertexAttribPointer(0, 2, A.FLOAT, false, 0, 0);
+const Q = 24, pts = [], idx = []; for (let y = 0; y <= Q; y++) for (let x = 0; x <= Q; x++) pts.push(x / Q, y / Q); for (let y = 0; y < Q; y++) for (let x = 0; x < Q; x++) { const i = y * (Q + 1) + x; idx.push(i, i + 1, i + Q + 1, i + 1, i + Q + 2, i + Q + 1); }
+const grid = buf(G, new Float32Array(pts)); buf(G, new Uint16Array(idx), G.ELEMENT_ARRAY_BUFFER); const strip = G.createBuffer(), ma = G.getAttribLocation(mesh.p, 'a'), la = G.getAttribLocation(line.p, 'a'); G.enable(G.BLEND); G.blendFunc(G.ONE, G.ONE_MINUS_SRC_ALPHA);
+const tex = SETS.map((_, i) => texture(G, kite(i))), town = [roofs(11, .55), roofs(29, .85), roofs(53, 1.5, true)].map(c => texture(G, c, true)); let word, wordBox = [0, 0, 1, 1], light, ramp, pick = 0;
+$$('[name=k]').forEach(r => r.onchange = () => { pick = +r.value; });
+
+/* ---- measure once: everything is placed from the real page, so words and picture always agree ---- */
+let W = 1, H = 1, N = 1, D = 1, tops = [], path = [], hz = 2, city = 4, end = { x: 0, y: 0 }, scale = 1;
+function size() {
+  main.style.transform = ''; W = root.clientWidth; H = $('#air').clientHeight; D = Math.min(devicePixelRatio || 1, 2) * scale; const y0 = main.getBoundingClientRect().top, phone = W < 760, y = e => (e.getBoundingClientRect().top - y0) / H; N = main.offsetHeight / H;
+  for (const [g, d] of [[A, Math.min(.6, D * .5)], [G, D]]) { g.canvas.width = W * d; g.canvas.height = H * d; g.viewport(0, 0, g.canvas.width, g.canvas.height); }
+  const stops = $$('.stop'), mid = stops.map(s => { const b = s.firstElementChild; return y(b) + b.offsetHeight / H / 2; }); tops = [...stops, $('#book')].map(s => ({ m: +s.dataset.m, w: s.dataset.w, at: s.id === 'book' ? y(s) + .5 : mid[stops.indexOf(s)] })); hz = mid[1]; city = mid[3];
+  const f = $('form'), r = f.getBoundingClientRect(); end = phone ? { x: .5, y: y($('#book')) + .27 } : { x: (r.right / W + 1) / 2, y: y(f) + r.height / H * .42 };
+  // the way down: opposite the words at each stop, crossing over in between
+  path = [[phone ? .72 : .77, -1], [phone ? .72 : .77, .40], ...mid.map((m, i) => phone ? [i % 2 ? .66 : .36, m - .46] : [stops[i].classList.contains('r') ? .27 : .74, m]), [end.x, end.y], [end.x, end.y + 9]];
+  const c = document.createElement('canvas'); c.width = 4; c.height = 1024; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 1024); getComputedStyle(root).getPropertyValue('--ramp').match(/#\w+ [\d.]+/g).forEach(s => { const [h, p] = s.split(' '); g.addColorStop(p / 100, h); }); x.fillStyle = g; x.fillRect(0, 0, 4, 1024); ramp = x.getImageData(0, 0, 1, 1024).data; light = texture(A, c);
+  const h = $('h1'), b = h.getBoundingClientRect(), t = document.createElement('canvas'), pd = 40; t.width = (b.width + pd * 2) * D; t.height = (b.height + pd * 2) * D; const z = t.getContext('2d'), s = getComputedStyle(h); z.scale(D, D); z.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; z.textBaseline = 'alphabetic'; const mt = z.measureText(h.textContent); z.fillText(h.textContent, pd, pd + b.height / 2 + (mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2); word = texture(G, t); wordBox = [b.left - pd, b.top - y0 - pd, b.width + pd * 2, b.height + pd * 2];
+}
+const wayX = y => { let i = 0; while (i < path.length - 2 && path[i + 1][1] < y) i++; return lerp(path[i][0], path[i + 1][0], ease(seg(y, path[i][1], path[i + 1][1]))); };
+const colour = (w, k = 1) => { const i = clamp(w / N * 1023 | 0, 0, 1023) * 4; return [ramp[i] / 255 * k, ramp[i + 1] / 255 * k, ramp[i + 2] / 255 * k]; };
+const turn = (a, b, c) => { const [x, y, z, X, Y, Z] = [a, b, c].flatMap(v => [Math.cos(v)]).concat([a, b, c].map(Math.sin)); return [y * z, y * Z, -Y, X * Y * z - x * Z, X * Y * Z + x * z, X * y, x * Y * z + X * Z, x * Y * Z - X * z, x * y]; };
+
+/* ---- one frame = f(u, time). nothing is added to the frame before ---- */
+let u = 0, time = 0, last = 0, paused = calm, seen = '';
+function draw() {
+  A.uniform2f(air.u.R, A.canvas.width, A.canvas.height); A.uniform2f(air.u.SUN, W / H * .62, .34 - u * .55); A.uniform1f(air.u.T, time); A.uniform1f(air.u.U, u); A.uniform1f(air.u.N, N); A.uniform1f(air.u.HZ, hz); A.drawArrays(A.TRIANGLES, 0, 3);
+  G.clearColor(0, 0, 0, 0); G.clear(G.COLOR_BUFFER_BIT); const m = mesh.u, use = () => { G.useProgram(mesh.p); G.bindBuffer(G.ARRAY_BUFFER, grid); G.enableVertexAttribArray(ma); G.vertexAttribPointer(ma, 2, G.FLOAT, false, 0, 0); G.uniform2f(m.R, W, H); G.uniform1f(m.T, time); G.uniform1f(m.U, u); };
+  const put = (k, t, x, y, w, h, o) => { G.bindTexture(G.TEXTURE_2D, t); G.uniform1f(m.K, k); G.uniform2f(m.P, x, y); G.uniform2f(m.Z, w, h); G.uniformMatrix3fv(m.M, false, o.turn || [1, 0, 0, 0, 1, 0, 0, 0, 1]); G.uniform1f(m.B, o.bend || 0); G.uniform3fv(m.C, o.tint); G.uniform1f(m.MK, o.murk || 0); G.uniform1f(m.O, o.alpha ?? 1); G.uniform1f(m.BL, o.blur || 0); G.uniform1f(m.G, o.glow || 0); G.uniform2f(m.UV, o.rep || 1, o.off || 0); G.drawElements(G.TRIANGLES, idx.length, G.UNSIGNED_SHORT, 0); };
+  const string = (P, w, c) => { G.useProgram(line.p); G.bindBuffer(G.ARRAY_BUFFER, strip); const v = []; P.forEach(([x, y, o], i) => { const [a, b] = P[Math.max(0, i - 1)], [e, f] = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(e - a, f - b) || 1, nx = -(f - b) / l * w / 2, ny = (e - a) / l * w / 2; v.push(x + nx, y + ny, o, x - nx, y - ny, o); }); G.bufferData(G.ARRAY_BUFFER, new Float32Array(v), G.DYNAMIC_DRAW); G.enableVertexAttribArray(la); G.vertexAttribPointer(la, 3, G.FLOAT, false, 0, 0); G.uniform2f(line.u.R, W, H); G.uniform3fv(line.u.C, c); G.drawArrays(G.TRIANGLE_STRIP, 0, P.length * 2); use(); };
+  use(); const S = Math.min(H * .46, W * (W < 760 ? .56 : .32)), night = seg(u, city - 1.9, city - .3);
+  if (u < 1.3) put(2, word, wordBox[0], wordBox[1] - u * H, wordBox[2], wordBox[3], { tint: [.114, .09, .188], murk: lerp(.62, .30, ease(seg(u, .05, .6))) });
+  // the town comes up from below in three depths, each paler the further away it is
+  town.forEach((t, i) => { const top = [.50, .66, .92][i] + (city - .42 - u) * [.34, .55, 1][i], h = [.62, .8, 1.1][i] * H; if (top * H - h * .1 > H) return; const y = top * H - h * .15, w = h * 2; put(1, t, 0, y, W, Math.max(h, H - y), { tint: colour(city - .5 + i * .5, [.92, .62, .34][i]), rep: W / w, off: i * .3, glow: night * [.45, .8, 1][i] * (1 - .93 * ease(seg(u, city - .1, city + .45))) }); if (y + h < H) { G.enable(G.SCISSOR_TEST); const d = G.canvas.height / H; G.scissor(0, 0, G.canvas.width, Math.max(0, (H - y - h) * d)); const c = colour(city - .5 + i * .5, [.92, .62, .34][i] * .6); G.clearColor(...c, 1); G.clear(G.COLOR_BUFFER_BIT); G.disable(G.SCISSOR_TEST); G.clearColor(0, 0, 0, 0); } });
+  // the other kites: same picture, own colours, further ones smaller, paler and softer
+  for (let i = 0; i < 9; i++) { const far = [.2, .75, .5, .95, .35, .6, .85, .15, .7][i], x = [.10, .30, .47, .55, .05, .58, .36, .42, .52][i], y = city - 1.35 + [.10, .30, -.12, .22, .62, .02, .44, .74, -.2][i] * 1.1, f = lerp(1, .6, far), sy = (y - city + .85 + (city - .85 - u) * f) * H + Math.sin(time * .7 + i * 2) * 10, sx = x * W + Math.sin(time * .5 + i) * 14, z = lerp(.40, .13, far) * S; if (sy < -z || sy > H * 1.4) continue;
+    const tint = colour(u + .5), P = []; for (let k = 0; k <= 22; k++) { const q = k / 22; P.push([sx + (i % 2 ? 1 : -1) * q * q * W * .10, sy + q * H * 1.1, .34 * (1 - far * .7) * (1 - q * .7)]); } string(P, 1.1, [.95, .86, .82]); put(0, tex[(pick + 1 + i % 2) % 3], sx, sy, z, z, { turn: turn(-.5 + Math.sin(time + i) * .14, Math.sin(time * .8 + i * 3) * .4, (i % 2 ? .3 : -.3) + Math.sin(time * 1.3 + i) * .1), bend: .8, tint, murk: lerp(.22, .68, far), blur: far > .8 ? 1.4 : i === 0 ? 2.4 : 0, glow: .6 }); }
+  // our kite. it stays near the middle of the window until it reaches the ticket, then the page carries it
+  const y = Math.min(u + (W < 760 ? lerp(.47, .30, ease(seg(u, .1, .7))) : .5), end.y), land = ease(seg(y, end.y - .7, end.y)), free = ease(seg(u, .02, .5)) * (1 - land), sway = u * 5.2 + time * .5, X = v => (wayX(v) + Math.sin(v * 7.5) * .035 * ease(seg(v, .6, 1)) * (1 - ease(seg(v, end.y - .7, end.y)))) * W, x = X(y), dx = (X(y + .03) - X(y - .03)) / (.06 * H), py = (y - u) * H + Math.sin(time * .9) * 5;
+  const T = []; for (let k = 0; k <= 46; k++) { const q = k / 46, v = y - q * .95; T.push([X(v) + Math.sin(q * 9 + time * 1.2) * 9 * q, py - q * .95 * H + S * .02, .75 * (1 - q) ** 1.4]); } string(T, 1.5, night > .5 ? [.95, .88, .85] : [.30, .20, .30]);
+  if (py < H + S) put(0, tex[pick], x, py, S, S, { turn: turn(lerp(-.32, .75 * Math.sin(sway * .8), free), lerp(.22 * Math.sin(time * .6), .95 * Math.sin(sway), free), clamp(-dx * .55, -.8, .8) * (1 - land) + lerp(.16, .5 * Math.sin(sway * .6), free)), bend: lerp(.75, 1.15, free), tint: colour(u + .5), murk: .62 * Math.exp(-(((y - hz) / .5) ** 2)) + .05, glow: lerp(1, .35, night) });
+}
+function words() {
+  main.style.transform = calm ? '' : `translate3d(0,${(scrollY - u * H).toFixed(2)}px,0)`;      // the words follow the same smoothed number as the picture, so they never slide against it
+  const at = u + .5; let i = tops.findIndex(t => t.at > at); const a = i > 0 ? tops[i - 1] : { m: 300, at: .5 }, b = i < 0 ? tops[tops.length - 1] : tops[i], m = i < 0 ? 0 : lerp(a.m, b.m, seg(at, a.at, b.at)), near = i < 0 ? b : i > 0 && at - a.at < b.at - at ? a : b, s = Math.round(m) + near.w; if (s !== seen) { seen = s; $('#high').textContent = Math.round(m) + ' m'; $('#where').textContent = near.w; }
+}
+/* ---- drop resolution only if that really helps ---- */
+let sum = 0, cnt = 0, state = 0, before = 0; const govern = dt => { if (state > 1 || document.hidden) return; sum += dt; if (++cnt < 60) return; const avg = sum / cnt; sum = cnt = 0; if (state === 0) { if (avg > .024) { before = avg; scale = .7; state = 1; size(); } } else { if (avg > before * .88) { scale = 1; size(); } state = 2; } };
+function tick(t) {
+  requestAnimationFrame(tick); const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; const goal = scrollY / H, was = u; if (!paused) time += dt; u = calm ? goal : u + (goal - u) * (1 - Math.exp(-dt * 9)); if (Math.abs(goal - u) < .0004) u = goal;
+  if (paused && u === was && !dirty) return; dirty = false; draw(); words(); govern((t - (tick.p || t)) / 1000 || .016); tick.p = t;
+}
+let dirty = true; const again = () => { size(); dirty = true; }; $$('[name=k]').forEach(r => r.addEventListener('change', () => { dirty = true; }));
+let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw || Math.abs(innerHeight - H) > 140) { lw = innerWidth; again(); } }); $('#things').addEventListener('webglcontextlost', () => { root.classList.remove('live'); main.style.transform = ''; });
+$('#still').onclick = e => { paused = !paused; e.target.setAttribute('aria-pressed', paused); e.target.textContent = paused ? 'Play motion' : 'Pause motion'; };
+/* links jump by our own number, so they land where the words are */
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const s = $(a.getAttribute('href')); if (!s) return; e.preventDefault(); const c = s.classList.contains('stop') ? s.firstElementChild : s, y0 = main.getBoundingClientRect().top, r = c.getBoundingClientRect(), y = r.top - y0; scrollTo({ top: s === main ? 0 : c === s ? y : y + r.height / 2 - innerHeight * (W < 760 ? .68 : .5), behavior: calm ? 'auto' : 'smooth' }); }));
+let y1 = scrollY, up = 0; const bar = $('.bar'), fold = () => { const d = scrollY - y1; y1 = scrollY; up = d < 0 ? up - d : d > 0 ? 0 : up; bar.classList.toggle('slim', !(scrollY < innerHeight * .3 || up > 120 || bar.matches(':hover') || bar.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))); }; addEventListener('scroll', fold, { passive: true }); ['pointerenter', 'pointerleave', 'focusin', 'focusout'].forEach(k => bar.addEventListener(k, () => setTimeout(fold, 60))); fold();
+document.fonts.load('800 100px "Anek Bangla"', 'ভোকাট্টা').catch(() => {}).then(() => { size(); u = scrollY / H; root.classList.add('live'); requestAnimationFrame(tick); document.fonts.ready.then(again); });
+Object.assign(window, { __at: v => { scrollTo({ top: v * H, behavior: 'instant' }); u = v; dirty = true; }, __u: () => [u, tops] });
+})();
+</script>
+</body>
+</html>

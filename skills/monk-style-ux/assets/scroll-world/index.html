@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuasha: a houseboat on the haors of Sunamganj</title>
+<meta name="description" content="A wooden houseboat with four cabins on the haors of Sunamganj, Bangladesh. Two days and one night, meals included. Fictional sample site.">
+<meta name="theme-color" content="#0e3b36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e3b36'/%3E%3Cpath d='M3 15c6 3 20 3 26-3-2 9-7 12-13 12S5 21 3 15z' fill='%23f2b632'/%3E%3C/svg%3E">
+<!--STYLE-->
+</head>
+<body>
+<a class="skip" href="#dates">Skip to cabins and dates</a>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#dawn" aria-label="Kuasha, back to the start"><span lang="bn">কুয়াশা</span><b>Kuasha</b></a>
+  <nav aria-label="Main"><a href="#cabins">Cabins</a><a href="#season">When to come</a><a href="#practical">What’s included</a></nav>
+  <p class="from">From ৳6,800 a person</p>
+  <a class="btn" id="go-form" href="#dates">Request dates</a>
+</header>
+
+<main>
+<div id="story">
+  <section data-chapter id="dawn"><div class="pin"><img class="still" src="posters/dawn.webp" alt="" width="1600" height="900" fetchpriority="high">
+    <div class="say"><h1>Every June, the fields here become a sea.</h1>
+      <p>Kuasha is a wooden houseboat with four cabins on the haors of Sunamganj. Two days and one night, from ৳6,800 a person with every meal.</p>
+      <p class="acts"><a class="btn" href="#dates">Request dates</a><a class="line" href="#cabins">See the cabins</a></p></div></div></section>
+
+  <section data-chapter id="morning"><div class="pin"><img class="still" src="posters/morning.webp" alt="" loading="lazy" width="1600" height="900">
+    <div class="say"><h2>Tea first. Then the mist lifts.</h2>
+      <p>She is 21 metres of timber, built low and painted the way river boats are painted here. Breakfast is on the roof.</p></div></div></section>
+
+  <section data-chapter id="cabins"><div class="pin"><img class="still" src="posters/cabins.webp" alt="The boat from above with its roof lifted off, showing four cabins in a row" loading="lazy" width="1600" height="900">
+    <div id="labels" role="group" aria-label="Cabins on the boat">
+      <button type="button" data-cabin="shapla" aria-pressed="false">Shapla</button><button type="button" data-cabin="hijol" aria-pressed="false">Hijol</button><button type="button" data-cabin="koroch" aria-pressed="false">Koroch</button><button type="button" data-cabin="kodom" aria-pressed="false">Kodom</button></div>
+    <div class="say"><h2>Four cabins, each named for a flower or tree of the haor.</h2>
+      <p>Every cabin sleeps two and has windows on both sides. Choose yours here and it stays chosen.</p>
+      <div class="chips" role="group" aria-label="Choose cabins">
+        <button type="button" data-cabin="shapla" aria-pressed="false" style="--c:#e88fa6">Shapla <span>৳16,400</span></button>
+        <button type="button" data-cabin="hijol" aria-pressed="false" style="--c:#d8432b">Hijol <span>৳14,800</span></button>
+        <button type="button" data-cabin="koroch" aria-pressed="false" style="--c:#8f7fd0">Koroch <span>৳13,600</span></button>
+        <button type="button" data-cabin="kodom" aria-pressed="false" style="--c:#f2b632">Kodom <span>৳13,600</span></button></div></div></div></section>
+
+  <section data-chapter id="rain"><div class="pin"><img class="still" src="posters/rain.webp" alt="" loading="lazy" width="1600" height="900">
+    <div class="say"><h2>It will rain. You’ll be glad it did.</h2>
+      <p>Tea comes up to the canopy and the whole haor starts to ring. Showers pass, and we stay in when a storm is forecast.</p></div></div></section>
+
+  <section data-chapter id="dusk"><div class="pin"><img class="still" src="posters/dusk.webp" alt="" loading="lazy" width="1600" height="900">
+    <div class="say"><h2>We stop where the birds start.</h2>
+      <p>Houseboats are kept out of the protected core, so we moor at its edge. The last stretch is by rowing boat, where the rules allow it.</p></div></div></section>
+
+  <section data-chapter id="night"><div class="pin"><img class="still" src="posters/night.webp" alt="" loading="lazy" width="1600" height="900">
+    <div class="say"><h2>After nine, the loudest thing is a frog.</h2>
+      <p>No generator after dinner. The lanterns run on what the roof panels saved that day.</p></div></div></section>
+
+  <section data-chapter id="season"><div class="pin"><img class="still" src="posters/season-low.webp" alt="The same boat in February, in a narrow channel between rice and mustard fields" loading="lazy" width="1600" height="900">
+    <div class="say"><h2>Then the sea leaves.</h2>
+      <p id="season-line" class="big">Open sea in July. Rice and mustard fields by February.</p>
+      <label for="month">Move through the year</label>
+      <input id="month" type="range" min="0" max="11" step="1" value="0" aria-valuetext="July">
+      <p class="ends" aria-hidden="true"><span>July</span><span>December</span><span>June</span></p></div></div></section>
+
+  <div class="gauge">
+    <output id="clock" aria-live="off">05:40</output>
+    <nav id="rail" aria-label="Time of day"><a href="#dawn">Dawn</a><a href="#morning">Morning</a><a href="#cabins">Cabins</a><a href="#rain">Rain</a><a href="#dusk">Dusk</a><a href="#night">Night</a><a href="#season">Seasons</a></nav>
+    <button type="button" id="pause">Pause water</button>
+  </div>
+</div>
+
+<div id="practical">
+  <section class="ledger"><h2>What ৳6,800 covers</h2>
+    <dl>
+      <div><dt>A bed</dt><dd>One night in a cabin for two, with fresh sheets, a fan and a socket.</dd></div>
+      <div><dt>Five meals</dt><dd>Lunch, dinner, breakfast, lunch and an evening snack. Rice, haor fish, duck, greens. Vegetarian if you tell us.</dd></div>
+      <div><dt>Tea</dt><dd>Whenever the kettle is on, which is most of the time.</dd></div>
+      <div><dt>The rowing boat</dt><dd>With a boatman, at dawn and before sunset.</dd></div>
+      <div><dt>A life jacket</dt><dd>In your size. You wear it whenever you leave the deck.</dd></div>
+      <div class="not"><dt>Not covered</dt><dd>Your trip to Sunamganj, and tips. There’s nothing else to pay on board.</dd></div>
+    </dl></section>
+
+  <section class="book" id="dates"><form id="form" novalidate>
+    <fieldset class="pick"><legend>Pick your cabins</legend>
+      <label style="--c:#e88fa6"><input type="checkbox" data-cabin="shapla"><img src="posters/shapla.webp" alt="Shapla cabin from above: double bed with a pink throw" loading="lazy" width="720" height="540"><span><b>Shapla</b><i>Nearest the bow, first light</i></span><em>৳16,400</em></label>
+      <label style="--c:#d8432b"><input type="checkbox" data-cabin="hijol"><img src="posters/hijol.webp" alt="Hijol cabin from above: double bed with a red throw" loading="lazy" width="720" height="540"><span><b>Hijol</b><i>Under the canopy, best shade</i></span><em>৳14,800</em></label>
+      <label style="--c:#8f7fd0"><input type="checkbox" data-cabin="koroch"><img src="posters/koroch.webp" alt="Koroch cabin from above: double bed with a violet throw" loading="lazy" width="720" height="540"><span><b>Koroch</b><i>Middle of the boat, moves least</i></span><em>৳13,600</em></label>
+      <label style="--c:#f2b632"><input type="checkbox" data-cabin="kodom"><img src="posters/kodom.webp" alt="Kodom cabin from above: double bed with a yellow throw" loading="lazy" width="720" height="540"><span><b>Kodom</b><i>Next to the bathrooms</i></span><em>৳13,600</em></label>
+    </fieldset>
+    <div class="ask"><h2>Request dates</h2>
+      <p class="err" id="cabin-error" role="alert"></p>
+      <div class="row"><span id="guests-label">Guests</span><div class="step" role="group" aria-labelledby="guests-label"><button type="button" id="less" aria-label="One guest fewer">−</button><output id="guests" aria-live="polite">2</output><button type="button" id="more" aria-label="One guest more">+</button></div></div>
+      <div class="row"><label for="when">Month</label><select id="when"><option>June</option><option selected>July</option><option>August</option><option>September</option><option>October</option><option>November</option></select></div>
+      <div class="field"><label for="name">Your name</label><input id="name" autocomplete="name" aria-describedby="name-error"><p class="err" id="name-error" role="alert"></p></div>
+      <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-error"><p class="err" id="phone-error" role="alert"></p></div>
+      <div class="sum"><p id="picked">No cabin chosen yet</p><output id="total" aria-live="polite">৳0</output><p>for the whole stay, for everyone</p></div>
+      <button class="btn wide" type="submit">Request these dates</button>
+      <p class="fine">You pay nothing now. We call to confirm the exact days first.</p>
+      <div id="done" tabindex="-1" hidden><b>That’s everything we’d need.</b><p id="done-text"></p><p>This is a sample site, so nothing was sent.</p></div>
+    </div></form></section>
+
+  <section class="rules"><h2>The haor was here first</h2>
+    <p class="vow">We stay out of the protected water.</p><p class="vow">The speakers stay at home.</p><p class="vow">What we carry in, we carry out.</p></section>
+
+  <section class="faq"><h2>Before you ask your family</h2><div>
+    <details><summary>I can’t swim. Is that all right?</summary><p>Yes. You wear a life jacket whenever you leave the deck, the roof has a full railing, and swimming is only ever beside the boat with a crew member in the water.</p></details>
+    <details><summary>What are the bathrooms like?</summary><p>There are two, side by side at the stern. Both lock, both flush, and the tank is emptied ashore, never into the haor.</p></details>
+    <details><summary>What if the weather turns?</summary><p>We sail in ordinary rain. If there’s a storm or flood warning we don’t, and you choose between a new date and your money back.</p></details>
+    <details><summary>How do we get there?</summary><p>Come to Sunamganj town by bus or car. We send the ghat and a map pin when we confirm your dates.</p></details>
+    <details><summary>Can we take the whole boat?</summary><p>Yes. Pick all four cabins in the form. That’s eight guests, and the boat is yours.</p></details></div></section>
+</div>
+
+<footer id="again"><img class="still" src="posters/again.webp" alt="" loading="lazy" width="1600" height="900">
+  <div class="say"><p class="t">05:40, again</p><h2>Stay for the second morning.</h2><p class="acts"><a class="btn" href="#dates">Request dates</a><a class="line" href="#dawn">Start the day over</a></p></div>
+  <p class="legal">Kuasha is a fictional houseboat. Its cabins, prices and services are samples, and the water levels shown are illustrative. Every picture on this page is rendered from one 3D scene.</p></footer>
+</main>
+<!--SCRIPT-->
+</body>
+</html>

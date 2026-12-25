@@ -1,29 +1,23 @@
 # Page & product blueprints
 
-Adapt, don't paste. Drop sections that don't serve the conversion goal.
+These give the **order of questions a visitor has**, not a look. Layout comes from the direction
+(`style-directions.md`) and the archetypes (`layout-archetypes.md`). Drop any step that doesn't help the
+conversion, and change the section shapes so that two pages from one blueprint look different.
 
-> These blueprints set the **content order** only. The look comes from the chosen style direction
-> (`style-directions.md`) and hero/section archetypes (`layout-archetypes.md`). Words like "pill",
-> "accented words" or "floating cards" below apply only when the chosen direction uses them.
-> Swap section patterns freely so two pages built from the same blueprint look different.
+> Notes under "Their own…" describe what a studio did. They are reference, not instructions. Never fill
+> a blueprint slot with invented proof: no real rating, logo or review means no rating, logo or review.
 
 ## A. Marketing / landing page (SaaS, fintech, startup)
 
-1. **Nav** — logo · links · pill CTA.
-2. **Hero** — eyebrow tag · bold headline with 1–2 accented words · one-line subhead · primary CTA
-   + secondary (watch demo / see pricing) · trust micro-row (★ 4.9 · 10k+ users · logos) ·
-   lifestyle photo or product UI with **floating cards**.
-3. **Logo bar** — "Trusted by…".
-4. **Problem → promise** statement — big centered sentence ("Spend with purpose, save with confidence…").
-5. **Feature bento** — 3–6 tiles, each with mini-UI.
-6. **How it works** — 3 numbered steps.
-7. **Stats band** — 3–4 big numbers.
-8. **Deep-dive features** — alternating image/text rows (zig-zag).
-9. **Testimonials.**
-10. **Pricing** (if relevant).
-11. **FAQ** — "Answers with structure".
-12. **Final CTA band** — dark or accent, big headline, one button.
-13. **Footer** with giant wordmark.
+| Visitor asks | Answer with | Avoid |
+|---|---|---|
+| What is this, and is it for me? | A headline only this product could use, one sentence, one action, the product doing its job | Small label above the headline, two equal buttons, screenshot in a browser frame |
+| Does it really work? | The core task on sample data, or one before/after | Six icon cards |
+| How would I use it? | The real steps, in their real order | "01 / 02 / 03" when there is no sequence |
+| Who says so? | Named customers, a real number with its source, a case | "★ 4.9 · 10k+ users" you can't prove |
+| What does it cost? | Price, limits, what is not included | "Contact us" as the only answer |
+| What could go wrong? | Security, cancelling, moving data, support hours | A generic FAQ |
+| What now? | The same action as in the first view, and what happens after the click | A new slogan |
 
 ### A1. Their own Figma tutorial structures (YouTube)
 
@@ -42,7 +36,7 @@ layout grid with auto-layout → bake the unique value proposition into the hero
 
 ## B. E-commerce (furniture, skincare, jewelry)
 
-Hero with editorial headline (italic serif accent) + hero product · category tiles · bestsellers
+Hero led by a real product or order · category routes in view · bestsellers
 grid (image, name, price, quick-add on hover, rating) · brand story collage · material/ingredient
 highlight · reviews/UGC · bundle/offer banner · newsletter · footer.
 Product page: gallery left (thumbnails + zoom) · right: title, rating, price, variants as swatches/pills,
@@ -51,10 +45,10 @@ Cart: drawer, free-shipping progress bar, upsell. Checkout: 1 page, guest checko
 
 ## C. Healthcare / telehealth
 
-Hero: empathetic headline + diverse people photo + floating "Book appointment" / specialist card.
+Hero: the visitor's situation in plain words, then two routes: book, or call now.
 Services by life stage · find-a-specialist with filters · doctor cards (photo, name, specialty,
 location, "Book" pill) · how virtual visits work · insurance/pricing clarity · privacy & compliance
-badges · testimonials · FAQ. Tone: calm, reassuring, soft lavender/teal palette, rounded everything.
+badges · testimonials · FAQ. Tone: calm and exact. Colours come from the brand, not from "healthcare teal".
 
 ## D. SaaS web app / dashboard
 

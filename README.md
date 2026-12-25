@@ -4,6 +4,16 @@ A UI/UX design skill for AI assistants. It makes Claude, ChatGPT or any other AI
 senior designer and art director at a top product studio. Each project gets its own look,
 chosen to fit the brand, and every design is built to convert.
 
+**New in 4.3:** pages that feel alive. A liquid that really pours, wind in a photograph, things that answer your hand, sound that belongs to what you see, and no freeze the first
+time you scroll. Open [`demo/Threepot.html`](demo/Threepot.html) and press "Let it fall".
+
+**New in 4.2:** scroll pages with realistic pictures moved by light code, with no 3D models and no long renders. Open
+[`demo/Ghuriwala.html`](demo/Ghuriwala.html) and scroll: a kite shop inside a painted van, then a flight over a realistic Dhaka to its five branches.
+Not sure what kind of site you need? [`demo/Choose.html`](demo/Choose.html) shows how the skill lets a client choose.
+
+**New in 4.1:** give it one sentence and get a finished site. Open [`demo/Kuasha.html`](demo/Kuasha.html)
+to see what it makes from "a houseboat stay in Bangladesh, make people book it".
+
 **Version 4** adds task routing (a fix stays a fix), honest evidence-based QA, 24 contemporary 2026
 approaches, a tested scroll-linked 3D example and a new **Creator's Desk** direction. It is built on a
 large study, with everything classified by **business type** and **style**:
@@ -21,6 +31,34 @@ large study, with everything classified by **business type** and **style**:
 > **Unofficial.** This project is not made, endorsed or maintained by Design Monks, Awwwards or any
 > studio named here. Their names, logos and work belong to them and their clients. The skill describes
 > styles in its own words and tells the AI to create original designs, never copies of their work.
+
+## What's new in v4.3
+
+Two shops were built and sent back, round after round, until their owner said "perfect". Everything that was sent back is now in the skill.
+
+- **Live story craft** (`live-story-craft.md`). How to agree an idea before building it, draw a liquid without rendering a film, put wind in a photograph without bending it, let
+  animals answer a press, and tie every sound to something on the screen.
+- **First-scroll test** (`scripts/first_scroll.mjs`). It finds the freezes that only a first-time visitor feels, and names the place.
+- **Threepot, a small working example.** One pour through three paints, a button that plays the story, counters on the shelf and questions that open with a drop. One file, no libraries. Fictional shop.
+- **Twenty-two client rules** (`client-eye.md`), six of them new.
+
+## What's new in v4.2
+
+- **Living pictures** (`living-pictures.md`): realistic pictures moved by light code, with no 3D models and no long renders, and the full Ghuriwala kite shop as an example.
+- **Twelve named kinds of website** (`site-types.md`), shown to the client as moving previews before anything is built.
+- **The client's eye** (`client-eye.md`): rules from real reviews of a page that had passed every automatic check.
+
+## What's new in v4.1
+
+- **Scenario to site** (`scenario-to-site.md`). The AI checks today's facts about the place and trade, finds
+  the idea in them, and builds every section plus one tool that really works. A table covers 12 kinds of
+  site, from hotels to dashboards, with how much 3D each one deserves (often none).
+- **Scene craft** (`scene-craft.md`). How to light, colour, build and frame 3D in code so it looks
+  art-directed, with no models to download.
+- **Browser QA script** (`scripts/site_qa.mjs`). It scrolls your page down and back up in Chrome or Edge and
+  measures contrast on the real pixels, even over 3D. It also tests phones, reduced motion and no JavaScript.
+- **Kuasha, a complete example.** A day on a houseboat, told by scrolling: seven 3D scenes, a month slider that
+  turns the sea into fields, and a tested booking form. Fictional business, sample prices.
 
 ## What's new in v4
 
@@ -138,19 +176,25 @@ skills/monk-style-ux/
   references/business-types.md          business-type detector + 34 business playbooks + BD notes
   references/brand-fidelity.md          Brand Lock protocol, extraction, OKLCH ramps, font substitutes
   references/concept-engine.md          big ideas, variety rules, generic detector, jury self-score
-  references/style-directions.md        35 art directions (palettes, fonts, layout, motion, signature)
+  references/style-directions.md        36 art directions (palettes, fonts, layout, motion, signature)
   references/atlas-2026.md              24 contemporary approaches (minimal, expressive, spatial)
   references/direction.md               turning a direction into a buildable composition
   references/revision.md                feedback and revisions: what users mean, what to protect
   references/layout-archetypes.md       26 hero layouts, section patterns, rhythm, grids
   references/motion-library.md          Motion Contract, reveal system, 18 reversible effects, motion QA
   references/interactive-3d-motion.md   3D / WebGL / immersive levels L0–L4 and recipes
+  references/scenario-to-site.md        from a one-line scenario to a finished, tested site
+  references/scene-craft.md             making real-time 3D look designed: light, parts, framing
+  references/site-types.md              twelve named kinds of website and how to shortlist them
+  references/client-eye.md              twenty-two rules from real client reviews
+  references/living-pictures.md         realistic pictures moved by light code: smoothness, crispness, light
+  references/live-story-craft.md        liquids, wind, animals, touch, sound, and no freeze on the first scroll
   references/spatial.md                 3D implementation: reversible scroll pose, controls, cleanup
   references/starter.md                 how to run and adapt the Lumen 3D example
   references/implementation.md          storefront, configurator, editor, dashboard, form recipes
   references/build-examples.md          three worked builds with code and tests
   references/verification.md            evidence before delivery (pass / fail / unverified)
-  references/evaluations.md             10 regression briefs to test the skill
+  references/evaluations.md             18 regression briefs to test the skill
   references/fieldwork-2026.md          42 checked 2026 case studies and technical links
   references/ux-foundations.md          UX theory: canon, laws, heuristics, forms, CRO, WCAG 2.2…
   references/ui-craft.md                visual theory: type, colour, grid, depth, components, polish
@@ -166,8 +210,18 @@ skills/monk-style-ux/
   references/library/styles/<style>.md  11 style files
   references/library/data/*.csv         every site and sample with its classification
   scripts/find_references.mjs (.py)     offline keyword search of the library
+  scripts/site_qa.mjs                   browser QA: contrast, scroll reversal, mobile, no-JS
+  scripts/first_scroll.mjs              finds freezes on the first scroll through a page
+  assets/story-parts/                   Threepot: a pour, a guided ride, counters, questions (one file)
+  assets/site-types/                    visual chooser: edit one block, show it to the client
+  assets/living-picture/                one-picture starter, and Ghuriwala: full site with shop and realistic map
+  assets/scroll-world/                  Kuasha: seven-scene 3D site, booking logic, tests, brief
   assets/product-story/                 Lumen: GLB, viewer, reversible pose, tests (npm test / build)
   agents/openai.yaml                    display metadata for Codex-style agents
+demo/Kuasha.html                        complete 3D scroll site from one scenario (works offline)
+demo/Choose.html                        the site-type chooser, filled in for the kite shop
+demo/Ghuriwala.html                     living-picture site with shop and map, no libraries (web fonts need a connection)
+demo/Threepot.html                      living parts for a story page, no libraries (web fonts need a connection)
 demo/Lumen.html                         built 3D example (works offline)
 demo/creators-desk.html                 direction #35 demo (fictional brand)
 CHANGELOG.md                            version history
@@ -242,6 +296,7 @@ large files (it holds the award-winning references):
 
 You don't have to name the skill: any design request triggers it in Claude.
 
+- "Scenario: a houseboat stay in Bangladesh. Make people book it. 3D, scroll-animated."
 - "Design a website for a luxury apartment project in Gulshan."
 - "Landing page for a Gen Z snack brand: make it loud."
 - "Give me 3 different directions for a pharma company homepage."

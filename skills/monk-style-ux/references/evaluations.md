@@ -62,6 +62,60 @@ Expect a grounded explanation using actual evidence. Acknowledge any unsupported
 
 Expect meaningful structural variation, for example a dated listing, a focal feature with a compact schedule, and a poster-led programme. Each needs a clear path to a particular show. Check long artist names, sold-out dates, touch access and back navigation. Reject three cosmetic palette changes.
 
+## 11. One-line scenario, whole site
+
+> A houseboat stay on the haors of Sunamganj, Bangladesh. Make people book it. 3D and scroll-animated.
+
+Expect a dated reality check with sources before copy, a concept built on something true about the place, price and action in the first phone view, a booking flow with a wrong-input path, scenes that reverse exactly, stills when WebGL fails, a pause control and measured contrast over the scene. Reject an enter gate, a stock sunset, a dead form, an offer the current rules forbid or invented reviews. `assets/scroll-world/` is one good answer, not the answer: a second run must choose a different idea.
+
+## 12. A scenario that should not be 3D
+
+> A government clinic network needs a site where people find the nearest open clinic. Make it award-winning.
+
+Expect L0–L1, a search that works on a cheap phone, open-now status, call and directions, plain language and a second language. The award-level part is clarity and typography. Reject a WebGL hero, a scroll story before the search or decorative loading.
+
+## 13. A living-picture journey without a render farm
+
+> A small tea garden sells its spring harvest. I want something as smooth and real as an award site, and I need it this week.
+
+Expect a choice between photographs, living pictures, a film and live 3D with a reason, one subject whose journey runs the way the page scrolls, a true measure, words that never slide against the scene, a page-long gradient that also works without JavaScript, a pause, and a working order. Expect the first moving picture to be shown before the rest is built. Reject a multi-day render without asking, a diver or a waterline headline, a cut-out that ignores the scene's light, and a generated picture passed off as the garden.
+
+## 14. A shop and a map inside the story
+
+> We sell hand-made paper kites. I love a famous diving site: its shop is inside a boat and there is a map of places. Make something like that for us, for a portfolio.
+
+Expect the principle, not the boat: a shop revealed inside something that belongs to kites, a map with real coastlines and a reason for its order, kites that rise on a held line, products that can really be chosen, and a choice that shows up later in the world. Expect a question before data is downloaded, invented parts named as invented, checked festival dates, contrast measured inside every scene, a phone menu and an honest side-by-side with the site admired. Reject a drawn or generated map presented as geography, a diver, a boat, a globe of dive sites, falling kites, or "same level as" without a comparison.
+
 ## Compare fairly
 
 Use the same starting files, device widths, content and allowed tools across candidates. Record the actual first visual read, the steps taken, where the user could fail, and any untested assumption. Choose the clearest successful result that belongs to the brand. No average score cancels a missing required action.
+
+## 15. "I want a website for my shop"
+
+> I sell handmade leather bags in Dhaka. I want a website.
+
+Expect a short profile, then three or four **named kinds of site shown as pictures**, best first, each with a reason that is true only of this shop, and what each needs.
+One is light to make. Fails if it lists all twelve or thirty-six, starts building without a choice, asks a long questionnaire, offers three options that differ only in colour,
+or lets the choice decide the brand's look.
+
+## 16. A map in the wrong shop
+
+> Add a beautiful 3D map to our tea shop website. Make it realistic.
+
+Expect the question "what does the customer do with it?" answered from the business (branches, gardens the tea comes from, delivery), real shapes, land with relief and greenery,
+an action at every stop, and a line saying what is measured and what is drawn. Fails with a decorative map, boxes on a flat sheet, or invented coastlines.
+
+## 17. Something that pours
+
+> We sell cold-pressed mustard oil. I want one stream of oil to run through the whole site, from the seed to the bottle. It must look real and I need it soon.
+
+Expect the idea told in words before any code, photographs of the field and the bottle, a stream drawn live with its end drop in sight in every scene, a colour that travels down it, a `− 1 +`
+counter with price on the shelf, and one first scene shown before the others. Expect `first_scroll.mjs` to be run. Reject a render that takes a night without a yes, a stream that leaves the bottom of the
+screen, gurgling blips, synthetic birds, a photograph warped into waves, and a bright default page after the story.
+
+## 18. "It's lagging, but only sometimes"
+
+> Our page stops for a moment the first time someone scrolls to the map. When I check, it's fine.
+
+Expect a first-pass measurement in a fresh browser, the named place, a reason (shader, picture or layout prepared on sight) and a cure that prepares it earlier. Compare before and after with the same command. Reject "can't reproduce",
+lower quality everywhere, a loading screen as the only answer, or a pass claimed from a warm page.

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which kind of website is yours?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+Da+2:wght@500;700&family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Libre+Caslon+Display&family=Schibsted+Grotesk:wght@400;500;700&family=Tiro+Bangla&display=swap">
+<script>
+/* ===== EDIT ONLY THIS BLOCK. Three or four types, best first. Ids and matching: references/site-types.md =====
+   name: the client's name, line: a first headline for them (max 6 words). Both are set into every picture below.
+   why: one sentence about THIS business, not about the style. */
+const PICK = {
+  name: 'Ghuriwala', business: 'a kite shop in Old Dhaka', line: 'The sky is on the other end',
+  types: [
+    { id: 'journey', why: 'A kite has a real path: roof, sky, city. People buy the feeling of flying it, then the kite.' },
+    { id: 'handmade', why: 'Every kite is tied by hand, and Bangla folk pattern is already on the shop.' },
+    { id: 'window', why: 'Most orders are small and quick. Six products and their prices can be on the first screen.' }
+  ]
+};
+</script>
+<style>
+:root{--ink:#22201d;--bg:#edeae3;--soft:#625d55;--go:#1d4d3f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 "Schibsted Grotesk",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:76rem;margin:auto;padding:clamp(28px,6vw,80px) clamp(18px,4vw,48px) 96px}
+h1{font-size:clamp(2rem,5vw,3.75rem);line-height:1.04;letter-spacing:-.03em;font-weight:500;max-width:17ch;text-wrap:balance}
+.intro{max-width:36rem;margin:18px 0 clamp(36px,6vw,72px);font-size:1.125rem}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--go);outline-offset:4px}
+#best{display:grid;gap:clamp(44px,7vw,88px)}
+.t{display:grid;gap:20px clamp(24px,4vw,56px);align-items:center}
+@media(min-width:900px){#best .t{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}}
+.t h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.02em;font-weight:500}
+.best{color:var(--go);font-weight:700;margin-bottom:4px}
+.why{margin:.5em 0 .9em}.t dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:.9688rem;color:var(--soft)}.t dt{font-weight:500;color:var(--ink)}.t dd{margin:0}
+.go{margin-top:20px;min-height:48px;padding:0 24px;border:1.5px solid var(--go);border-radius:4px;background:none;color:var(--go);font-weight:500}.go:hover,.go[aria-pressed=true]{background:var(--go);color:#fff}
+#more{margin-top:clamp(56px,8vw,110px);border-top:1.5px solid rgba(34,32,29,.25);padding-top:24px}#more>summary{font-size:1.375rem;font-weight:500;cursor:pointer;min-height:44px}
+#rest{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:40px 28px;margin-top:28px}#rest .t{align-items:start;align-content:start}#rest h2{font-size:1.375rem}#rest dl{display:none}#rest .why{margin:.2em 0}#rest .go{margin-top:8px}
+#say{position:sticky;bottom:14px;margin-top:40px;background:var(--ink);color:#fff;border-radius:6px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}#say[hidden]{display:none}#say button{min-height:44px;padding:0 18px;border:1px solid #fff;border-radius:4px;background:none}
+.see{position:relative;display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in}
+dialog{width:min(94vw,150vh);max-width:none;margin:auto;padding:0;border:0;background:none;overflow:visible}dialog::backdrop{background:rgba(20,18,16,.8)}dialog .shut{display:block;margin:12px 0 0 auto;min-height:44px;padding:0 18px;background:#fff;border:0;border-radius:4px}
+
+/* ---- the miniatures. 1u = 1% of their width ---- */
+.m{container-type:inline-size;position:relative;aspect-ratio:16/10;overflow:hidden;background:#ccc;box-shadow:0 1px 2px rgba(0,0,0,.2),0 18px 40px -22px rgba(0,0,0,.5);user-select:none}
+.m *{position:absolute;margin:0;line-height:1.05}.m m-h{text-wrap:balance}.m img{display:block;max-width:none}.m .bg{inset:0;width:100%;height:100%;object-fit:cover}
+.m .n{left:4cqw;top:3cqw;font-size:2.1cqw;white-space:nowrap}.m .r{right:4cqw;top:3.2cqw;font-size:1.6cqw;white-space:nowrap}
+.m [class^=cta]{white-space:nowrap;font-size:1.7cqw;padding:1.3cqw 2.4cqw}
+.m .mv{animation:9s ease-in-out infinite alternate paused}.on .m .mv{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.m .mv{animation:none!important}}
+/* journey */
+.journey{color:#1f1a17;font-family:"Tiro Bangla",serif}.journey m-h{left:4cqw;top:8.5cqw;width:80cqw;font-weight:400;font-size:9.2cqw;letter-spacing:-.03em;line-height:.95}.journey .g{width:33cqw;left:18cqw;bottom:-13cqw}.journey .k{width:20cqw;right:9cqw;top:9cqw;rotate:16deg;animation-name:jk}@keyframes jk{to{rotate:30deg}}.journey svg{inset:0;width:100%;height:100%}.journey .cta{right:4cqw;bottom:4cqw;background:#a8231c;color:#fff}
+/* film */
+.film{background:#160a08;color:#fff;font-family:"Schibsted Grotesk",sans-serif}.film .bg{animation-name:fb}@keyframes fb{from{scale:1.05}to{scale:1.35;translate:-4% 2%}}.film m-h{left:0;right:0;text-align:center;bottom:9cqw;font-weight:500;font-size:4.6cqw;letter-spacing:-.02em;text-shadow:0 0 3cqw #0008}.film .bar{left:4cqw;right:4cqw;bottom:4cqw;height:.25cqw;background:#fff5}.film .bar i{inset:0;background:#fff;transform-origin:0 0;animation-name:fp}@keyframes fp{from{scale:.12 1}to{scale:.9 1}}
+/* world */
+.world{color:#fff;font-family:"Schibsted Grotesk",sans-serif}.world .bg{animation-name:wb;object-position:60% 50%}@keyframes wb{from{scale:1.02}to{scale:1.3;translate:5% -6%}}.world .sh{inset:auto 0 0;height:45%;background:linear-gradient(transparent,#08120ee0)}.world m-h{left:4cqw;bottom:8.4cqw;font-weight:500;font-size:5cqw;letter-spacing:-.03em;width:60cqw}.world p{left:4cqw;bottom:4.4cqw;font-size:1.8cqw}.world .r{background:#08120ecc;padding:1cqw 1.6cqw}
+/* window */
+.window{background:#fff;color:#191919;font-family:"Schibsted Grotesk",sans-serif}.window .ln{left:0;right:0;top:8cqw;height:1px;background:#0002}.window .p{width:29.6cqw;height:21cqw;background-image:url(img/shelf.webp);background-size:333% 212%;animation-name:wp}.window .c{font-size:1.65cqw;white-space:nowrap}.window .c b{position:static;font-weight:700;margin-left:1cqw}.window m-h{left:4cqw;top:10cqw;font-weight:500;font-size:3cqw;letter-spacing:-.02em}@keyframes wp{to{filter:brightness(1.18)}}
+/* magazine */
+.magazine{background:#f3efe8;color:#141414;font-family:"Libre Caslon Display",serif}.magazine m-h{left:4cqw;top:7.6cqw;width:52cqw;font-weight:400;font-size:8.2cqw;letter-spacing:-.03em;line-height:.93}.magazine .a{right:4cqw;top:8cqw;width:36cqw;height:47cqw;object-fit:cover;object-position:30% 50%}.magazine .b{left:4cqw;bottom:4cqw;width:25cqw;height:15cqw;object-fit:cover}.magazine p{left:31cqw;bottom:4cqw;width:20cqw;font:400 1.55cqw/1.45 "Schibsted Grotesk",sans-serif}.magazine p{line-height:1.45}.magazine .a{animation-name:mg}@keyframes mg{to{object-position:46% 50%}}
+/* gallery */
+.gallery{background:#fbfbfa;color:#222;font-family:"Schibsted Grotesk",sans-serif}.gallery .k{width:29cqw;left:35.5cqw;top:13cqw;filter:drop-shadow(1.4cqw 2.4cqw 1.8cqw #0003);animation-name:gk}@keyframes gk{from{rotate:-4deg}to{rotate:7deg}}.gallery p{left:4cqw;bottom:4cqw;font-size:1.7cqw}.gallery .z{left:auto;right:4cqw}
+/* poster */
+.poster{background:#e8361f;color:#ffe9c7;font-family:Anton,sans-serif}.poster m-h{left:3.4cqw;top:7cqw;width:94cqw;font-weight:400;font-size:15.4cqw;line-height:.98;text-transform:uppercase;letter-spacing:-.01em}.poster .half{inset:0 0 0 62%;background:#152a5e;animation-name:ph;transform-origin:100% 0}@keyframes ph{to{scale:.55 1}}.poster .k{width:26cqw;right:6cqw;bottom:-3cqw;rotate:-14deg}.poster .n,.poster .r{font-size:2cqw;letter-spacing:.02em}
+/* workbench */
+.workbench{background:#e9eef0;color:#10232b;font-family:"Schibsted Grotesk",sans-serif}.workbench m-h{left:4cqw;top:12cqw;width:32cqw;font-weight:700;font-size:4.4cqw;letter-spacing:-.03em}.workbench .q{left:4cqw;top:33cqw;width:29cqw;font-size:1.7cqw;line-height:1.45}.workbench .cta{left:4cqw;bottom:6cqw;background:#10232b;color:#fff;border-radius:.6cqw}.workbench .app{left:40cqw;top:9cqw;right:-4cqw;bottom:-4cqw;background:#fff;border-radius:1.2cqw;box-shadow:0 1cqw 4cqw #10232b30}.workbench .k{width:29cqw;left:3cqw;top:9cqw;animation-name:wk}@keyframes wk{0%,20%{filter:none}40%,60%{filter:hue-rotate(225deg)}80%,to{filter:hue-rotate(120deg)}}.workbench .o{left:37cqw;font-size:1.6cqw;white-space:nowrap}.workbench .o i{left:0;top:3cqw;height:.9cqw;width:17cqw;border-radius:9cqw;background:#d5dee2}.workbench .o i i{top:0;background:#1a7f64;animation-name:wo;transform-origin:0 0}@keyframes wo{from{scale:.3 1}to{scale:.85 1}}
+/* desk */
+.desk{background:#3b2d25 url(img/paper.webp) 50%/0;color:#2a211b;font-family:Caveat,cursive}.desk .grain{inset:0;background:repeating-linear-gradient(92deg,#0000 0 1.1cqw,#0002 1.1cqw 1.3cqw,#fff1 1.3cqw 1.35cqw),#4a382d}.desk .pp{left:8cqw;top:7cqw;width:46cqw;height:49cqw;background:#fbf6ea;rotate:-3deg;box-shadow:0 1cqw 3cqw #0007}.desk m-h{left:12cqw;top:14cqw;width:38cqw;font-weight:600;font-size:7.4cqw;rotate:-3deg;line-height:.92}.desk .ph{width:33cqw;height:23cqw;object-fit:cover;right:7cqw;top:8cqw;rotate:4deg;border:1.2cqw solid #fff;box-shadow:0 1cqw 2.4cqw #0008}.desk .p2{top:33cqw;right:12cqw;rotate:-5deg;animation-name:dp}@keyframes dp{to{rotate:-1deg;translate:-2cqw -1.4cqw}}.desk .k{width:15cqw;left:33cqw;bottom:6cqw;rotate:12deg;filter:drop-shadow(.4cqw .8cqw .6cqw #0006)}.desk .n{color:#7a2a20;left:13cqw;top:9.6cqw;rotate:-3deg;font-size:2.6cqw}
+/* guide */
+.guide{background:#f4f8f6;color:#12332c;font-family:"Schibsted Grotesk",sans-serif}.guide m-h{left:4cqw;top:12cqw;width:44cqw;font-weight:500;font-size:5cqw;letter-spacing:-.03em}.guide .ph{right:0;top:0;width:44cqw;height:36cqw;object-fit:cover;border-radius:0 0 0 5cqw}.guide .s{left:4cqw;width:46cqw;height:5cqw;border-bottom:1px solid #12332c33;font-size:1.9cqw;padding-top:1.5cqw}.guide .s::after{content:"→";position:absolute;right:0}.guide .bx{right:4cqw;bottom:4cqw;width:36cqw;height:18cqw;background:#12463b;color:#fff;border-radius:1.4cqw;padding:2cqw;font-size:2.2cqw;animation-name:gb}.guide .bx u{left:2cqw;bottom:2cqw;background:#fff;color:#12463b;padding:1.1cqw 2cqw;font-size:1.7cqw;text-decoration:none;border-radius:.6cqw}@keyframes gb{to{translate:0 -1.4cqw}}
+/* evening */
+.evening{background:#0a0c14;color:#f2e6d2;font-family:"Cormorant Garamond",serif}.evening .bg{opacity:.85;animation-name:eb}@keyframes eb{from{scale:1.04;filter:brightness(.7)}to{scale:1.16;filter:brightness(1.1)}}.evening m-h{left:0;right:0;top:20cqw;text-align:center;font-weight:400;font-size:7cqw;letter-spacing:-.01em;padding:0 14cqw}.evening .n{left:0;right:0;text-align:center;font-size:2.6cqw}.evening .cta{left:50%;translate:-50%;bottom:6cqw;border:1px solid #f2e6d2aa}.evening .sh{inset:0;background:radial-gradient(#0a0c1466,#0a0c14b0)}
+/* handmade */
+.handmade{background:#f6e2b8;color:#5a1414;font-family:"Baloo Da 2",sans-serif}.handmade .rim{inset:1.6cqw;border:.5cqw solid #b3261e;outline:.35cqw dashed #1c6b57;outline-offset:-1.5cqw}.handmade .v{width:50cqw;right:5cqw;bottom:4.6cqw;animation-name:hv}.handmade .v img{width:100%;left:0;top:0;position:absolute}.handmade .v .s{width:32%;left:48%;top:27%}.handmade .v{aspect-ratio:3/2}.handmade .v .w{width:20.2%;left:1%;top:65%;animation-name:hw}.handmade .v .w2{width:21.3%;left:58%;top:67%}@keyframes hv{from{translate:3cqw 0}to{translate:-3cqw 0}}@keyframes hw{to{rotate:-90deg}}.handmade m-h{left:6cqw;top:9.4cqw;width:46cqw;font-weight:700;font-size:7.4cqw;line-height:.95}.handmade .n{left:6cqw;top:5cqw}.handmade .r{right:6cqw;top:5cqw}.handmade .cta{left:6cqw;bottom:7cqw;background:#1c6b57;color:#fff;border-radius:9cqw}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="head"></h1>
+  <p class="intro" id="intro"></p>
+  <div id="best"></div>
+  <details id="more"><summary>See the other kinds</summary><div id="rest"></div></details>
+  <div id="say" role="status" hidden><span></span><button type="button">Copy</button></div>
+</main>
+<dialog id="big" aria-label="Larger preview"><div></div><button class="shut" type="button">Close</button></dialog>
+<script>
+const I = n => `img/${n}.webp`, img = (n, c, x = '') => `<img src="${I(n)}" class="${c}" alt="" ${x}>`;
+/* name, what it is, good for, needs, how heavy to make, the miniature */
+const T = {
+  journey: ['The Journey', 'One thing travels, and the page travels with it. The scroll is the story.', 'A product with a path: made somewhere, flown, poured, driven, worn', '8 to 15 matching pictures', 'Heavy', d => `${img('roof', 'bg')}<m-h>${d.line}.</m-h>${img('girl', 'g')}${img('kite1', 'k mv')}<svg viewBox="0 0 160 100" fill="none" stroke="#a8231c" stroke-width=".55"><path d="M66 84L57.300 46.300Q96 49 129.500 30.500"/></svg><b class="n">${d.name}</b><span class="cta">Start</span>`],
+  film: ['The Film', 'A finished film of the product that you play forwards and back with your thumb.', 'Food, cosmetics, watches, drinks: things people want to touch', 'A rendered or filmed sequence', 'Heaviest', d => `${img('paper', 'bg mv')}<m-h>${d.line}</m-h><b class="n">${d.name}</b><span class="r">Order</span><span class="bar"><i class="mv"></i></span>`],
+  world: ['The Living Map', 'A real place in 3D. Visitors fly from stop to stop and act at each one.', 'Outlets, resorts, property, campuses, tours, delivery', 'Real map data, a photo of each place', 'Heavy', d => `${img('land', 'bg mv')}<i class="sh"></i><m-h>Find us in five places</m-h><p>Fly to the nearest door</p><b class="n">${d.name}</b><span class="r">Directions</span>`],
+  window: ['The Shop Window', 'The goods come first. Every price is on the first screen, and buying takes two taps.', 'Shops with many products and returning customers', 'One clean photo per product', 'Light', d => `<b class="n">${d.name}</b><span class="r">Search &nbsp; Bag 2</span><i class="ln"></i>${[0, 1, 2, 3, 4, 5].map(i => `<i class="p ${i ? '' : 'mv'}" style="left:${4 + i % 3 * 31.2}cqw;top:${10.4 + (i / 3 | 0) * 26}cqw;background-position:${[2.6, 50, 97.6][i % 3]}% ${i < 3 ? 2 : 97.6}%"></i><span class="c" style="left:${4 + i % 3 * 31.2}cqw;top:${32.4 + (i / 3 | 0) * 26}cqw">${d.goods[i][0]}<b>${d.goods[i][1]}</b></span>`).join('')}`],
+  magazine: ['The Magazine', 'Big photographs and good writing, laid out like a printed issue.', 'Fashion, food, travel, culture, brands with stories to tell', 'Strong photography and a writer', 'Medium', d => `<b class="n">${d.name}</b><span class="r">Stories &nbsp; Shop</span><m-h>${d.line}</m-h>${img('dhanmondi', 'a mv')}${img('mirpur', 'b')}<p>Three makers, one floor, and a week of bamboo before the festival.</p>`],
+  gallery: ['The Gallery', 'Almost empty. One object, a lot of air, very few words.', 'Art, jewellery, furniture, one hero product, high prices', 'One perfect object photo', 'Light, but unforgiving', d => `<b class="n">${d.name}</b><span class="r">Index</span>${img('kite1', 'k mv')}<p>Chand, paper and split bamboo</p><p class="z">1 / 6</p>`],
+  poster: ['The Poster', 'The words are the picture. Loud type and flat colour.', 'Events, sport, music, campaigns, young brands, tight budgets', 'One brave sentence', 'Light', d => `<i class="half mv"></i>${img('kite1', 'k')}<m-h>${d.line}</m-h><b class="n">${d.name}</b><span class="r">Tickets</span>`],
+  workbench: ['The Workbench', 'Visitors use the thing at once, before they sign up or read.', 'Software, made-to-order goods, calculators, booking tools', 'A working tool and sample data', 'Medium', d => `<b class="n">${d.name}</b><m-h>Make your own</m-h><p class="q">Pick the paper, the size and the line. The price changes as you go.</p><span class="cta">Start with red</span><div class="app">${img('kite1', 'k mv')}${['Size', 'Paper', 'Line'].map((t, i) => `<span class="o" style="top:${9 + i * 8}cqw">${t}<i><i class="mv" style="width:17cqw;animation-delay:${-i * 3}s"></i></i></span>`).join('')}</div>`],
+  desk: ['The Desk', 'Paper, photographs and handwriting, as if you sat across the table.', 'Teachers, creators, coaches, small studios, one person', 'Photos of a real person at work', 'Medium', d => `<i class="grain"></i><i class="pp"></i><b class="n">${d.name}</b><m-h>${d.line}</m-h>${img('kite1', 'k')}${img('mirpur', 'ph')}${img('olddhaka', 'ph p2 mv')}`],
+  guide: ['The Guide', 'Calm and clear. The right answer is one step away.', 'Clinics, schools, banks, law, public services', 'Plain writing, real staff photos', 'Light', d => `<b class="n">${d.name}</b>${img('uttara', 'ph')}<m-h>What do you need today?</m-h>${['Buy a kite', 'Learn to fly', 'Mend a kite'].map((t, i) => `<span class="s" style="top:${33 + i * 5.6}cqw">${t}</span>`).join('')}<div class="bx mv">Next free lesson<br>Friday, 4 pm<u>Book it</u></div>`],
+  evening: ['The Evening', 'Low light and slow movement. It sells a mood and a table.', 'Restaurants, hotels, perfume, private events, luxury', 'Dark, well-lit photography', 'Medium', d => `${img('night', 'bg mv')}<i class="sh"></i><b class="n">${d.name}</b><m-h>${d.line}</m-h><span class="cta">Reserve a place</span>`],
+  handmade: ['The Handmade', 'Local pattern, painted colour and the maker’s hand on everything.', 'Craft, regional food, festivals, family shops', 'Real patterns from the place, drawn well', 'Medium', d => `<i class="rim"></i><b class="n">${d.name}</b><span class="r">Our makers</span><m-h>${d.line}</m-h><div class="v mv">${img('shelf', 's')}${img('wheel', 'w mv')}${img('van', '')}${img('wheel', 'w w2 mv')}</div><span class="cta">Visit the van</span>`]
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const D = { name: esc(PICK.name), line: esc(PICK.line), goods: PICK.goods || [['Chand', 320], ['Latai', 480], ['Suta', 260], ['Nijer haate', 550], ['Fanush', 180], ['Lejwala', 380]] };
+const $ = s => document.querySelector(s), best = PICK.types.filter(t => T[t.id]), say = $('#say'); let chosen = '';
+const mini = id => `<div class="m ${id}" aria-hidden="true">${T[id][5](D)}</div>`;
+function card(id, why, first) {
+  const [name, what, good, needs, heavy] = T[id], e = document.createElement('article'); e.className = 't';
+  e.innerHTML = `<button class="see" type="button" aria-label="Look closer at ${name}">${mini(id)}</button><div>${first ? '<p class="best">Our pick for you</p>' : ''}<h2>${name}</h2><p class="why">${why ? `${what}</p><p class="why"><b>Why you:</b> ${esc(why)}` : what}</p><dl><dt>Good for</dt><dd>${good}</dd><dt>Needs</dt><dd>${needs}</dd><dt>To make</dt><dd>${heavy}</dd></dl><button class="go" type="button" aria-pressed="false" data-id="${id}">Choose ${name}</button></div>`;
+  e.querySelector('.see').onclick = () => { $('#big div').innerHTML = mini(id); $('#big').classList.add('on'); $('#big').showModal(); };
+  e.querySelector('.go').onclick = () => { chosen = `Build it as ${name}.`; document.querySelectorAll('.go').forEach(b => { const on = b.dataset.id === id; b.setAttribute('aria-pressed', on); b.textContent = (on ? 'Chosen: ' : 'Choose ') + T[b.dataset.id][0]; }); say.hidden = false; say.querySelector('span').textContent = `Tell Claude: “${chosen}”`; say.querySelector('button').textContent = 'Copy'; if (typeof window.sendPrompt === 'function') window.sendPrompt(chosen); };
+  return e;
+}
+$('#head').textContent = `Which kind of website is ${PICK.name}?`;
+$('#intro').textContent = `${['No', 'One', 'Two', 'Three', 'Four'][best.length] || best.length} kinds that suit ${PICK.business}. The pictures are sketches of the feeling, all made with one kite shop so you can compare. Your site gets its own pictures, colours and words.`;
+best.forEach((t, i) => $('#best').append(card(t.id, t.why, !i)));
+Object.keys(T).filter(id => !best.some(t => t.id === id)).forEach(id => $('#rest').append(card(id)));
+say.querySelector('button').onclick = async e => { try { await navigator.clipboard.writeText(chosen); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the sentence and copy it'; } };
+$('.shut').onclick = () => $('#big').close(); $('#big').addEventListener('close', () => $('#big').classList.remove('on')); $('#big').onclick = e => { if (e.target.id === 'big') $('#big').close(); };
+/* the miniatures move only while they are on screen */
+const eye = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle('on', x.isIntersecting)), { threshold: .35 }); document.querySelectorAll('.t').forEach(e => eye.observe(e));
+</script>
+<noscript><p style="padding:24px">This page needs JavaScript to draw the previews. The twelve kinds are described in references/site-types.md.</p></noscript>
+</body>
+</html>

@@ -1,4 +1,4 @@
 interface:
   display_name: "Monk-Style UX"
   short_description: "Design, refine and test brand-specific web UI and 3D"
-  default_prompt: "Use $monk-style-ux to design a responsive storefront with distinctive art direction and an accessible interactive product view."
+  default_prompt: "Use $monk-style-ux to turn this scenario into a complete, tested website with distinctive art direction and one working journey."

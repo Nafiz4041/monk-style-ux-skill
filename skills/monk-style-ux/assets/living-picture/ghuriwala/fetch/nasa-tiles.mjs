@@ -1,0 +1,6 @@
+import fs from 'fs'; const z=12,n=2**z,tx=l=>(l+180)/360*n,ty=a=>(1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2*n;
+const x0=Math.floor(tx(90.28)),x1=Math.floor(tx(90.52)),y0=Math.floor(ty(23.92)),y1=Math.floor(ty(23.64)); console.log(x0,x1,y0,y1,tx(90.28),tx(90.52),ty(23.92),ty(23.64)); let mb=0; const J=[];
+for(const d of ['2026-12-01','2026-12-03','2026-12-06','2026-12-16','2026-12-21']) for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)J.push([`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/HLS_S30_Nadir_BRDF_Adjusted_Reflectance/default/${d}/GoogleMapsCompatible_Level12/${z}/${y}/${x}.png`,`c-${d.slice(8)}-${x}-${y}.png`]);
+for(const l of ['SRTM_Color_Index','ASTER_GDEM_Color_Index'])for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)J.push([`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${l}/default/GoogleMapsCompatible_Level12/${z}/${y}/${x}.png`,`${l.slice(0,4)}-${x}-${y}.png`]);
+let bad=0; const run=async()=>{let j;while(j=J.shift()){try{const r=await fetch(j[0],{signal:AbortSignal.timeout(40000)});if(!r.ok){bad++;if(bad<4)console.log(r.status,j[0]);continue}const b=Buffer.from(await r.arrayBuffer());mb+=b.length;fs.writeFileSync(j[1],b)}catch(e){bad++;console.log(j[1],e.message)}}};
+await Promise.all(Array.from({length:8},run)); console.log('MB',(mb/1e6).toFixed(1),'failed',bad);

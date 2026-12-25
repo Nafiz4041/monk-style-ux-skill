@@ -23,9 +23,10 @@ can). A request can contain several tasks; handle each separately and preserve u
 | Explain, critique, compare, audit | Cause, evidence, impact, suggested fix. **Don't change the artifact** unless asked. | `ux-audit.md` |
 | Fix a detail or improve a flow | Name the outcome and what must stay stable. Narrowest coherent change. Test the journey + a regression check. | `revision.md` |
 | Add a feature | Reuse existing tokens, components and data flow. Specify states, input alternatives, errors, persistence. | `implementation.md`, `build-examples.md` |
-| Redesign a section or page | Keep what works (identity, functions, approved assets). Compare compositions with the **same real content**. | `direction.md`, `concept-engine.md` |
-| New site/app or options | Full process (§2). | `business-types.md`, `concept-engine.md` |
-| Motion, 3D, scroll story | Purpose, fallback, camera and input before building. | `motion-library.md`, `spatial.md`, `starter.md` |
+| Redesign a section, page or whole site | Keep what works (identity, functions, approved assets). Compare compositions with the **same real content**. Whole site: open every page and feature first, and rebuild all of them. | `direction.md`, `concept-engine.md`, `revision.md` |
+| A scenario or one-line brief ("make a site for…", a demo or test site) | A **complete working site**: reality check, one working tool, all sections, proof. | `scenario-to-site.md` |
+| New site/app or options | **Show 3–4 fitting kinds of site as pictures and let them choose** (§2, step 0), then the full process. | `site-types.md`, `business-types.md`, `concept-engine.md` |
+| Motion, 3D, scroll story | Purpose, fallback, camera and input before building. Choose photo, living picture, live 3D or (last) a film. **Agree the idea in words, then show one scene before building ten.** | `living-pictures.md` §1, `live-story-craft.md` §1, `motion-library.md`, `scene-craft.md`, `spatial.md` |
 
 "The collection is hidden, I dislike the hero, add quantities" = three tasks: navigation work, a new
 composition and quantity logic. **Being visible does not mean getting equal visual weight.**
@@ -37,21 +38,27 @@ Ask only when missing information would change the result and you can't find it 
 |---|---|
 | **New work, step 1:** business type, conversion, must-haves | `references/business-types.md` |
 | **New work:** real award-winning references for that type | `references/library/index.md` → `library/<type>.md` (+ `library/styles/<style>.md`), or `node scripts/find_references.mjs "<keywords>" --style minimal` |
+| **"What kind of website should I have?"** Twelve named kinds, how to shortlist, a visual chooser to show the client | `references/site-types.md`, `assets/site-types/` |
+| **Before building and before showing anything:** twenty-two rules from real client reviews (true construction, physics, continuity, prices, quantity, land, type, boxes, bag, sound, touch, first pass) | `references/client-eye.md` |
+| **From a scenario to a finished site,** which part must work and how much 3D per site type | `references/scenario-to-site.md` |
 | A logo, brand colours, fonts, a guideline or an existing site/company | `references/brand-fidelity.md` (**mandatory**) |
 | The big idea, variety rules, generic-design detector, jury lens | `references/concept-engine.md` |
-| 35 style directions (palettes, fonts, layout, motion, signature moves) | `references/style-directions.md` |
+| 36 style directions (palettes, fonts, layout, motion, signature moves) | `references/style-directions.md` |
 | 24 contemporary 2026 approaches (8 minimal, 8 expressive, 8 spatial) + pairings | `references/atlas-2026.md` |
 | Turning a direction into a buildable composition; comparing two layouts | `references/direction.md` |
 | 26 hero archetypes, section patterns, rhythm, grids | `references/layout-archetypes.md` |
 | Content order for common page types | `references/page-blueprints.md` |
 | **Any animation:** Motion Contract, 18 reversible effects, motion QA | `references/motion-library.md` |
 | 3D/WebGL inspiration, immersion levels L0–L4, build recipes | `references/interactive-3d-motion.md` |
-| 3D implementation decisions, reversible scroll pose, cleanup, tested example | `references/spatial.md`, `references/starter.md`, `assets/product-story/` |
+| **Photographic realism that moves smoothly without 3D models or long renders:** one cut-out picture bent and lit by code, smoothness, crispness, scene joins, **a shop inside the story (§11), a realistic map to fly over (§12), pictures from image tools (§13)** | `references/living-pictures.md`, `assets/living-picture/` (starter and the full Ghuriwala site, no libraries) |
+| **A story that is alive:** a liquid that pours, wind in a photograph, animals that react, sound tied to its source, a button that plays the story, counters on the shelf, **no freeze on the first scroll** | `references/live-story-craft.md`, `assets/story-parts/` (one file, no libraries), `node scripts/first_scroll.mjs <file or URL>` |
+| **Making 3D beautiful** without models or an artist: light, colour, simple parts, framing, stills | `references/scene-craft.md`, `assets/scroll-world/` (seven scenes, booking flow) |
+| 3D implementation decisions, reversible scroll pose, cleanup, one-object example | `references/spatial.md`, `references/starter.md`, `assets/product-story/` |
 | Feedback, revisions, "make it premium / clean / 2026" | `references/revision.md` |
 | Storefront, configurator, canvas editor, dashboard, forms, AI tools in code | `references/implementation.md`, `references/build-examples.md` |
 | UX theory: laws, heuristics, IA, forms, CRO, e-commerce, SaaS, mobile, WCAG 2.2 | `references/ux-foundations.md` |
 | Visual theory: hierarchy, type, OKLCH colour, grids, depth, components | `references/ui-craft.md` |
-| Evidence before delivery (pass / fail / unverified) | `references/verification.md` |
+| Evidence before delivery (pass / fail / unverified) | `references/verification.md`, `node scripts/site_qa.mjs <file or URL>` |
 | Regression briefs to test this skill | `references/evaluations.md` |
 | Studio notes and the Design Monks direction in depth | `references/agency-studies.md`, `references/design-monks-style.md`, `references/portfolio-catalog.md` |
 | Behance/Dribbble case-study presentation | `references/case-study.md` |
@@ -76,9 +83,12 @@ Ask only when missing information would change the result and you can't find it 
 
 ## 2. Process for new work and major redesigns (show the short outputs)
 
+0. **Kind of site** (`site-types.md`): new site, kind not named, client available → shortlist 3–4 of the twelve kinds, best first, and show them with
+   `assets/site-types/`. Wait for the choice. If they said "just build it", pick one yourself and say why in one line. The kind is the skeleton, never the look.
 1. **Business Profile** (`business-types.md` §1): type, model, offer, tier, buying mode, audience,
    main job, conversion, trust needs. Define one successful journey (start → end). Separate facts from
-   assumptions. If the type is ambiguous and the guess matters, ask once.
+   assumptions. If the type is ambiguous and the guess matters, ask once. For a real place, trade or
+   rule, check today's facts first (`scenario-to-site.md` §1): a true detail often *is* the big idea.
 2. **Brand Sheet** (`brand-fidelity.md` §1): from the guideline, logo, live site or the user's hex
    codes. No brand → say "new brand" and create one in step 5.
 3. **Reference scan:** read the category's "What the winners do"; pick 3–5 references from
@@ -97,7 +107,8 @@ Ask only when missing information would change the result and you can't find it 
 8. **Tokens, then the build:** all states, desktop and mobile, real copy in the brand voice, working
    behaviour (`implementation.md`). Motion follows `motion-library.md` (Scrub / Replay / Enter-reverse).
    If you can render, check the first viewport and one hard state at phone and desktop **early**.
-9. **QA** (`verification.md`): generic detector ≤ 2, Brand verification, Motion QA, accessibility,
+9. **QA** (`verification.md`): run `scripts/site_qa.mjs` if a browser is available and **look at the
+   screenshots**, listing what is wrong before fixing it. Then generic detector ≤ 2, Brand verification, Motion QA, accessibility,
    regressions vs. the previous version, the checklist (§7), jury lens. Mark each check pass / fail /
    unverified. Fix failures and retest.
 
@@ -139,7 +150,8 @@ If a brand exists, add the **Brand Token Map** (`brand-fidelity.md` §9) under t
   centred headline + two buttons + screenshot, three identical icon cards, emoji in headings (drawn
   brand stickers in #35 are fine), floating cards over a photo, a giant footer wordmark (except as a
   direction's signature, e.g. #35), two-tone "accent word" headlines, glassmorphism everywhere,
-  16–24 px radius on everything, fade-up-once as the only motion, invented slogans and decorative
+  16–24 px radius on everything, a small label above every heading, "Enter" gates and loading screens
+  before the content, a dead demo form, fade-up-once as the only motion, invented slogans and decorative
   underlines.
 - **Variety (new designs only):** each new design in a chat changes ≥ 4 of 8 axes (palette base, type
   genre, shape, hero, imagery, density, signature, rhythm) **and** the idea source; never reuse a
@@ -164,14 +176,21 @@ If a brand exists, add the **Brand Token Map** (`brand-fidelity.md` §9) under t
 - **UX:** conventions for controls (Jakob), big near targets (Fitts), few choices (Hick), proof next to
   the decision, all states (hover, focus-visible, active, disabled, loading, empty, error, success),
   forms per `ux-foundations.md` §7, no dark patterns. Quantities: typed number sets, +/− adds one,
-  zero removes in a picker, undo in a saved cart (`build-examples.md` B).
+  zero removes in a picker, undo in a saved cart (`build-examples.md` B). In a shop the counter stands beside every price from the start, and the price follows it.
 - **Motion:** Motion Contract (`motion-library.md` §0): bidirectional, readable without JS and with
   reduced motion, transform/opacity only, one controller per property, cleanup, simplified on mobile.
   Moving content (marquees, carousels) gets a pause control (WCAG 2.2.2).
 - **Interactive builds:** HTML/CSS first, then motion, then 3D; text, prices and actions in HTML, never
   only in the canvas; lazy canvas + poster; DPR ≤ 2; pause off-screen; CTA never waits for WebGL;
   buttons as alternatives to drag (WCAG 2.5.7).
+- **Text over a scene:** chapter text stays in one place while the world changes; give it a shaped scrim or
+  a solid block and measure contrast on painted pixels at several scroll points (`scene-craft.md` §4).
+- **Smooth and crisp:** one smoothed scroll number moves the words *and* the picture; soft air at half resolution, edges at full; the light is painted in
+  page coordinates so every word keeps its contrast (`living-pictures.md` §3, §4, §6).
+- **First pass:** compile, unpack and draw every scene once, unseen, before the visitor arrives (`live-story-craft.md` §6). A second pass hides these freezes.
 - **Performance:** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (field data, 75th percentile; label lab runs).
+- **The client's eye** (`client-eye.md`): things are built and joined as in life; every price is visible at once; every section answers "why is this in this business?";
+  words sit on the picture without coloured boxes; one motif from the culture or trade runs through every button, icon and panel.
 - **Copy voice** = brand voice; verbs first on CTAs; specific numbers; no "innovative solutions".
 
 ## 6. Output format
@@ -205,7 +224,11 @@ and what remains unverified. No Direction Card unless the direction changed.
 - [ ] Fonts load (Google Fonts / Fontshare links, or declared brand-font substitutes); Bangla handled.
 - [ ] Imagery follows one family and has alt text; nothing fabricated (reviews, clients, prices).
 - [ ] **Motion QA:** scroll down, up and down again — every scroll animation replays or rewinds; nothing stuck hidden; state changes don't replay; reduced motion and no-JS show all content; marquees can pause.
+- [ ] Scroll worlds: words don't slide against the scene, the subject never covers text, the journey runs in the scroll's direction, frame times are even in a visible window.
+- [ ] Canvas or picture-heavy page: `first_scroll.mjs` shows no freeze; every living or pressable part answers; each sound has its source on the screen; a stream shows its end.
 - [ ] For 3D/motion: immersion level matches the card; poster fallback; controls outside the canvas; reverse to the same pose; loaders ≤ ~3 s or skippable; sound off by default.
+- [ ] New site: the one journey works, with a wrong input and a way back; price or action is in the first phone view; fictional parts are labelled.
+- [ ] `client-eye.md` table asked, row by row, with the page open at the client's window size and the sound on.
 - [ ] QA report says pass / fail / unverified honestly; jury lens ≥ 7 on Design, Usability, Creativity and Content, and no failed check hidden behind a score.
 
 ## Boundaries
@@ -215,6 +238,234 @@ copy any studio's or site's logos, client work, screenshots, photos, copy or dis
 interactions one-to-one; don't recreate their projects; don't present output as made or approved by
 them. Create original designs for the user's own brand. Never install packages into the user's
 project just to satisfy this skill; the scripts and the 3D example are optional.
+
+
+---
+
+<!-- references/site-types.md -->
+
+# Which kind of website suits them? Show it, let them choose
+
+Most people can't say "editorial" or "L3". They can point at a picture. So when someone wants a **new website** and has not
+already said what kind, work out the three or four kinds that fit, recommend one, and **show** them. Never list everything
+this skill knows: a long menu hands your job back to the client.
+
+Skip this when they named a kind, sent a reference they want followed, asked for a fix or a revision, or said "just build it"
+(then pick yourself and say which and why in one line).
+
+## 1. How to do it
+
+1. Read what they gave you. Ask one question only if you can't tell **what they sell and what a visitor should do**.
+2. Take 3 or 4 kinds from §3. Check them against §4. Put the best first. One of them must be light to make.
+3. Copy `assets/site-types/` next to the project, edit only the `PICK` block at the top of `index.html`: their name, their business,
+   a first headline in their voice, and for each kind one sentence that is true **only of them**. "Modern and clean" is not a reason.
+4. Show it: open it in the browser or preview, send the single file (`node build.mjs`), or publish it where the tool allows. If nothing
+   can show a page, describe each kind in two lines and draw its first screen as a small wireframe.
+5. They choose, and the page gives them a sentence to send back ("Build it as The Journey."). They may mix: "The Shop Window, with the
+   evening light". Keep one kind as the skeleton and take only one thing from the other.
+6. Then go on with the normal process. **The kind decides the skeleton; it is not the design.** Concept, brand, palette and type still come
+   from their business (`concept-engine.md`, `brand-fidelity.md`). Two clients who both choose The Journey must not look related.
+
+Tell them plainly that the previews are sketches made with one example shop.
+
+## 2. The twelve kinds
+
+| Kind | In one line | Strong for | Needs | To make | Start from |
+|---|---|---|---|---|---|
+| **The Journey** `journey` | One thing travels and the page travels with it | A product with a path: made somewhere, flown, poured, driven | 8–15 matching pictures | Heavy | `living-pictures.md`, #36, `assets/living-picture/ghuriwala/` |
+| **The Film** `film` | A finished film of the product, played by the thumb | Food, cosmetics, watches, drinks | Rendered or filmed sequence | Heaviest | `scene-craft.md` §0, `spatial.md` |
+| **The Living Map** `world` | A real place; fly from stop to stop and act there | Outlets, resorts, property, campuses, tours | Map data, a photo per place | Heavy | `living-pictures.md` §12, #22 |
+| **The Shop Window** `window` | Goods and prices on the first screen | Many products, returning customers | One clean photo per product | Light | #10, #23, `build-examples.md` B |
+| **The Magazine** `magazine` | Photographs and writing, laid out like an issue | Fashion, food, travel, culture | Photography and a writer | Medium | #12, #1 |
+| **The Gallery** `gallery` | One object, much air, few words | Art, jewellery, furniture, high prices | One perfect object photo | Light, unforgiving | #23, #2, #24 |
+| **The Poster** `poster` | The words are the picture | Events, sport, music, campaigns, small budgets | One brave sentence | Light | #5, #13, #32 |
+| **The Workbench** `workbench` | Use the thing before reading about it | Software, made-to-order, calculators, booking | A working tool, sample data | Medium | #10, `implementation.md` |
+| **The Desk** `desk` | Paper, photos and handwriting; one person | Teachers, creators, coaches, small studios | Photos of a real person at work | Medium | #35 |
+| **The Guide** `guide` | Calm; the answer is one step away | Clinics, schools, banks, law, public services | Plain writing, staff photos | Light | #4, #15 |
+| **The Evening** `evening` | Low light, slow movement, a mood and a table | Restaurants, hotels, perfume, private events | Dark, well-lit photography | Medium | #3, #33 |
+| **The Handmade** `handmade` | Local pattern and the maker's hand | Craft, regional food, festivals, family shops | Real patterns, drawn well | Medium | #16, #19 |
+
+## 3. A first shortlist
+
+| Business | Try |
+|---|---|
+| One hero product | journey, film, gallery, window |
+| Shop with many products | window, magazine, handmade |
+| Food brand | film, handmade, magazine, window |
+| Restaurant, hotel | evening, magazine, world |
+| Travel, property, several branches | world, magazine, journey, guide |
+| Software, app | workbench, poster, guide |
+| Teacher, creator, freelancer | desk, magazine, poster |
+| Clinic, school, bank, law, public service | guide, workbench, magazine |
+| Event, sport, campaign | poster, journey, world |
+| Art, jewellery, furniture, architecture | gallery, magazine, evening |
+| Craft, festival, cultural | handmade, journey, desk |
+
+## 4. Check the shortlist
+
+- **What does the visitor come to do?** Buy again quickly, or fall in love first? Repeat shops and worried people never get a long story.
+- **What material is there?** No photographs and no permission to make any: drop journey, magazine, gallery, evening.
+- **Phone and network.** Mostly cheap phones on mobile data: the light kinds go first, and heavy ones get a still version.
+- **Who keeps it up to date?** If nobody can make new pictures each season, don't propose a kind that lives on them.
+- **Do the options really differ?** Three dark cinematic pages are one option. Change the skeleton, not the colour.
+- **Say the cost before they choose.** The page shows what each kind needs. Never let someone fall for The Film and hear the price later. If the wish is a pour, a plant or an animal, The Journey with live parts (`live-story-craft.md`) gives it without a render.
+
+
+---
+
+<!-- references/client-eye.md -->
+
+# The client's eye: twenty-two rules picky customers taught us
+
+A finished, tested site passed every automatic check. Then a client looked at it for ten minutes and found rules 1 to 16. A second shop, a different
+trade and four more rounds of notes gave 17 to 22. Nothing here is about kites or honey; it holds for hotels and hospitals. **Read it before building, and again before showing anything.**
+
+| # | Rule | Ask | The mistake it came from |
+|---|---|---|---|
+| 1 | **Built as in life.** Parts join, hang, fold and fasten the way the real thing does. Study photographs of the real object first. | Could the maker of this object find a fault? | The string ended in the air instead of on the bamboo; the tail was a shape no kite has |
+| 2 | **Physics chooses the effects.** No shadow, glow, blur or size that could not happen at that distance. | Would a camera there record this? | A crisp kite shadow on roofs 160 m below |
+| 3 | **The hero never disappears.** One size, one path. It never shrinks on the way in: check the size at every tenth of a screen, it may only hold or grow. | Can I follow it with my finger from top to end? | The kite shrank to a dot, then jumped to full size; later it still dipped a little before the close-up |
+| 4 | **Materials have weight.** Rope twists and sags, paper lets light through, cloth folds. A coloured line is not a rope. | What is this made of, seen at 200%? | The line on the map looked drawn |
+| 5 | **The product in the story is the product on the shelf.** Same shape, parts and proportions, and the colour chosen stays chosen. | Put both pictures side by side | Shop kites had other proportions than the hero |
+| 6 | **A shop is read at one glance.** Every item shows its price at once, and **every** item has its real options. | Can I compare all prices without tapping? | Prices appeared one by one; reels and line had no colours |
+| 7 | **Every section earns its place in this business.** It must help the customer decide, find, buy or come back. | "Why is this in this shop?" | A beautiful map of foreign festivals. The customer needed the shop's own branches |
+| 8 | **Land looks like land.** A map or landscape needs relief, greenery, water and light. Blocks on a flat sheet look like a cheap 3D model. | Would I believe this from an aeroplane window? | A paper city of small boxes |
+| 9 | **The type belongs to the culture and the brand.** Choose a face with roots in the place or trade, in every script used. | Could this font sit on any other site? | A sturdy default sans, set bold in every box |
+| 10 | **No boxes by reflex.** Coloured blocks behind text, pill buttons and floating cards are heavy. Let words sit on the picture with a soft shade, and draw controls with one idea from the brand. | Remove the box. Is anything lost? | Cream cards, navy labels, thick red buttons |
+| 11 | **Small panels get the hero's care.** Bag, menu, form, empty state, icons, pause and sound buttons. Pictures there are large and always show. | Would I show a screenshot of the bag? | A plain bag with a tiny, sometimes missing picture |
+| 12 | **Sound belongs to the picture.** Started by the visitor. One mild bed that rises with the scroll and settles to a breath, never cut dead; quiet where people choose. **Few sounds:** each place has at most one of its own, and it is complete or it is left out. | Can I name what makes each sound, and **see it on the screen now**? | Bees heard where there were none, birds made by code ("looks like AI"), lapping water that went "shush, shush" while people chose; before that, loud wind on a clock; then clicks on a counter, crackle that sounded like water, three lonely drum beats for a festival, and festival music from the wrong part of Asia |
+| 13 | **A real place is shown as it is.** Real satellite colour, real rivers, real heights. Put nothing on it but the client's own points. | Would someone who lives there recognise it? | Invented hills and woods around Dhaka |
+| 14 | **The subject answers the place.** Something about it changes at every stop and comes home at the end, so the journey has a reason. | Could I tell the stop from the subject alone? | The same red kite over five shops with five colours |
+| 15 | **Don't borrow an ending.** A device from a site you admire must follow from *this* story. If it needs explaining, take it out. | "What is this for?" from someone who has not seen the reference | A diver returns to the surface; "Reel it in" pulled a kite shop's whole page backwards for no reason |
+| 16 | **Dark scenes are still bright.** Night has colour and light on the faces. Text gets its own quiet place, never a dark sheet over the person. | Squint: do I still see the person first? | The girl and the lanterns lay dim behind the form |
+| 17 | **What looks alive answers the hand.** Every part that seems pressable moves *and* is heard, the obvious target first. Nothing starts by itself where a press would do. | Press everything a child would press | Dark bees flew up, but the bright wax beside them, which everyone presses, did nothing: "it's not working" |
+| 18 | **People choose how many, where the price is.** `− 1 +` beside every product from the first second; price and button follow ("3 for $78", "Add 3 to bag"). | Can I take three without opening the bag? | Asked for on two shops in a row |
+| 19 | **The first time through is the only one that counts.** No scene may stop to prepare itself. | `scripts/first_scroll.mjs`, in a fresh browser | A page at 60 frames a second froze for a second before the map, on the first visit only |
+| 20 | **A photograph is never bent to fake life.** Cut the moving parts out and move each one whole. | Does it look like wind, or like water? | A field that swayed like a wave, and smeared behind the pointer |
+| 21 | **After the story it is still the same world.** Shop, questions, form and footer keep the light and mood of the last scene. | Cover the logo: one website or two? | A bright standard page after a dark river boat |
+| 22 | **The best small effect belongs to its whole family.** When one control has a lovely behaviour, its sisters get it. | Which control would people show a friend? Which ones look plain beside it? | Questions opened with a running drop; the main button beside them did nothing |
+
+## Making one idea run through every control (rules 9–11)
+
+1. Name **one** thing the culture or trade does by hand: a running stitch, a potter's ring, a ledger line, a ticket punch.
+2. Use it everywhere a default would be: underline of the active link, button edge, chosen option, progress, divider. In the example the
+   running stitch of a *nakshi kantha* quilt became the button edge and every underline, the kite's diamond became the radio mark and map
+   pin, and the bag icon is a cloth *jhola*.
+3. One display face and one quiet text face, two weights. If the page looks bulky, take out weight and boxes before you change colour.
+4. Icons are drawn for this brand in one line weight. Don't mix a drawn icon with words in pills.
+5. Keep names for assistive technology, targets of 44 px on touch, and contrast measured after the boxes are gone.
+
+## Before you show it
+
+Open the page at the size **they** will use, scroll at an ordinary pace, sound on, and go down the table asking the middle column. Fix what
+you would have to explain. Ask for their screen: a laptop at 125% scaling shows only about 1536 × 730, and text that was clear on yours may lie across the picture there.
+"Again, it's not working" is a fault you have not found yet, or an old copy in an open tab (Ctrl + F5). Check both before you answer. If a client then finds something new, add it to the project's notes as a general rule, not only as a fix.
+
+
+---
+
+<!-- references/scenario-to-site.md -->
+
+# Scenario to finished site
+
+Read this when someone gives a scenario ("a houseboat stay in Bangladesh, make people book it") and
+expects a complete, working website, not a hero section or a spec. It works for every kind of site;
+3D is one option in it, not the goal. The full worked example is `assets/scroll-world/` (Kuasha):
+read its `BRIEF.md` to see each step below filled in.
+
+## 0. What "finished" means
+
+- One real journey works from start to end, including a wrong input and the way back.
+- Every section has real copy. Every picture belongs to this business.
+- It works on a phone, by keyboard, without motion, and when JavaScript or WebGL is missing.
+- `scripts/site_qa.mjs` was run and every screenshot was **looked at**. What you couldn't check is listed.
+- Invented businesses are labelled fictional on the page. A demo form says that nothing was sent.
+
+## 1. Reality check (before any idea or copy)
+
+Search the scenario's place, trade and rules as they are **today**. Ten minutes here decides the concept.
+Look for three things:
+1. **A true thing nobody else says.** It usually becomes the big idea. (The haor is a sea for part of the year and farmland for the rest.)
+2. **A rule or risk that changes the offer.** Bans, licences, safety, medical or money claims. (Houseboats are barred from the core wetland, so ours stops at the edge and says so.)
+3. **A name collision.** Check that the invented name is not a real operator in that trade.
+
+Write each fact with its consequence for the design and its source. No consequence, no need to list it.
+If you can't search, say which facts are assumptions and keep them out of the copy.
+
+## 2. Decide what the visitor must be able to do
+
+Name the one action, then make one *working* tool that helps with it. A test site with a beautiful
+story and a dead form has failed.
+
+| Scenario | The working part | What motion or 3D may do | Usual level |
+|---|---|---|---|
+| Stay, travel, restaurant | Pick room/table and dates, see the total before contact details | Move through one day, season or place | L2–L3 |
+| Physical product launch | Choose finish and quantity, honest total | Turn, open and separate the real object | L3 |
+| Fashion, beauty, food shop | Filter, size or shade help, cart with undo | Material close-ups, a lookbook that scrubs | L1–L2 |
+| Real estate, architecture | Choose a unit by floor, size and light, book a visit | Cutaway, sun position by hour | L2–L3 |
+| SaaS, developer tool | Try the core task on sample data, pricing | The product itself does the moving | L1 |
+| Finance, insurance | A calculator that shows its assumptions | Explain one number at a time | L0–L1 |
+| Clinic, hospital, public service | Find the right service, book or call | Almost none; a body or building map as **navigation** is fine | L0–L1 |
+| School, academy, course | Compare courses, see the timetable, enrol | Student work as the visual material | L1–L2 |
+| Studio, portfolio | Open real case pages, contact | The signature idea itself | L2–L4 |
+| Event, festival, museum | Find a session by day, buy or save it | Poster system in motion, spatial programme | L2–L3 |
+| Charity, campaign, report | Give or act; see where it goes | Data that builds with the scroll | L1–L2 |
+| Dashboard, internal tool | The most repeated job, by keyboard, with 200 rows | State changes only | L0 |
+
+## 3. Concept, card, storyboard
+
+Do the Concept Card and Direction Card as usual (`concept-engine.md`, `SKILL.md` §3), then test the idea:
+- **Swap test:** put a competitor's name on it. If it still works, it's a style, not an idea.
+- **Four places:** the idea must show in the layout, the motion, the words *and* the working tool. In
+  Kuasha: chapters are hours; scroll is the clock; the headline is about the flood; the month slider drains the sea.
+- **One peak.** Pick the single moment people would describe to a friend. Spend the most time there.
+
+Storyboard as a table with one row per scroll chapter: what the screen shows, what changes, **and what
+that chapter sells or answers**. Delete rows whose last column is empty.
+
+## 4. Build in this order
+
+1. **Words and HTML.** The whole page, readable top to bottom, with the working tool.
+2. **Logic in its own file with tests** (price, limits, validation, scroll timeline). No DOM needed.
+3. **Layout and type** at phone and desktop widths, with still images in every scene slot.
+4. **Motion**, following the Motion Contract.
+5. **3D** last, replacing the stills when its first frame is ready (`scene-craft.md`).
+6. **Stills rendered from your own scene** back into step 3's slots, for the fallback, the cards and the share image.
+
+Look at real screenshots after step 3 and after the **first** 3D render, not at the end. Expect three
+or four rounds. List what is wrong before touching code, biggest first.
+
+## 5. Page rules learned from testing
+
+- **No gate.** Two of the winners opened for our study greeted us with a black screen or an "Enter" button. The headline,
+  price and action must be there in the first second.
+- **Anchor the story text.** Chapter text sits in the same place every time and the world changes
+  behind it. Moving text *and* a moving scene is two things to follow.
+- **Price or cost in the first view on a phone too.** Headers hide it at small widths; put it in the sentence.
+- **Text over a moving scene needs its own ground:** a scrim shaped to the text, or a solid block. Judge
+  it on measured pixels at several scroll points, not on one nice frame.
+- **One choice, one state.** Something picked in the story stays picked in the form, the header and the scene.
+- **Let practical sections be flat and opaque.** They give the eye a rest and let the 3D stop rendering.
+- **End where the story ends.** Return to the scene for the last call to action instead of a link farm.
+- **Way out:** a link past the story ("See the cabins") in the first view, and chapter links.
+
+## 6. Prove it
+
+```sh
+node scripts/site_qa.mjs path/to/index.html --at "#pricing,#form"
+```
+It opens Chrome or Edge, scrolls down and back up, compares both passes, measures contrast on painted
+pixels (also over canvas and photos), checks names, targets, anchors and fonts, then repeats with
+reduced motion and with JavaScript off. It never clicks, so also do by hand: the full journey, one
+wrong input, keyboard only, the pause control. Then look at each picture and ask:
+1. Which one would you be embarrassed to show? Fix that one first.
+2. Is anything important hidden behind text or cut off at the edge?
+3. Could someone name the business with the logo covered?
+
+## 7. Deliver
+
+The site, how to run it, what was tested (pass / fail / unverified), what is fictional, and the two or
+three things a real client must supply before launch: photos, prices, legal text, a form endpoint.
 
 
 ---
@@ -896,6 +1147,10 @@ When the user has no brand, the Direction Card's palette and type *are* the bran
 | “Make it 2026” | Current product expectations, hierarchy and responsiveness | All current trends on one page | One purposeful contemporary technique, evidence that it supports the task |
 | “I want motion” | Explain a sequence, reveal geometry or confirm an action | Every section flies in | Name what the person learns and demonstrate it in the fallback |
 | “The button feels wrong” | Wrong action, moment or transaction unit | Change only border radius | User can predict what changes and undo it |
+| “Again, it’s not working” | They press a part, or use a window, that you did not test. Or an old copy is still open | Explain that it works here | You repeated their steps at their size, found the part that stays dead, and told them how to reload |
+| “It feels laggy” (but the numbers are good) | The first pass, which the second pass hides | Lower the picture quality everywhere | `first_scroll.mjs` names the place; no pause there on a fresh start |
+| “It looks like AI” | A sound, plant or animal made by code, or movement without a cause | Add grain and more effects | The false part is gone or replaced by a recording or photograph |
+| “This part is lovely” | They named the page’s own language | Only say thanks | Its sister controls behave the same way |
 | “Just change the colors” | Specific palette or accessibility problem | New structure or font | Elements outside the palette remain stable |
 | “Why did you do this?” | Request for reasoning | Change the implementation before answering | Evaluate the decision against the brief, explain or acknowledge the miss |
 
@@ -912,6 +1167,16 @@ A split layout can work when the customer genuinely must choose between two peer
 ## Freeze the working parts
 
 Before implementation list the relevant paths, stable IDs, existing components and state owners. Reuse them. Avoid moving an unrelated button, replacing an approved font, adding a new dependency, changing persisted data keys or erasing user edits. After implementation compare changed files with that list. If a wider change was needed, name the dependency and the regression test.
+
+## An existing site: look at all of it first
+
+Before redesigning a live site, open **every** page and use every feature: search, filters, customiser, account, bag, checkout, forms, the phone menu. List them. The new version has a
+page and a working state for each, or the list says why not. A beautiful one-page replacement for a twelve-page shop is not a redesign; clients see the missing pages before they see the beauty.
+
+## Agree first, then build
+
+For a new story or a new look, tell the idea in a few sentences and wait for the yes. Then show the first scene or first view, then the rest one by one. When someone says "tell me first", they mean it for the whole
+project. When they say "finish it without asking", finish it, and still ask before anything is bought, published, sent or permanently deleted.
 
 
 ---
@@ -1878,6 +2143,27 @@ system; do not copy its brand, photos, logo or copy.*
 ```
 
 
+## 36. Living-Photograph Journey (one subject, one long change of light)
+*Added in v4.2 from a live study of Below (lab.designmonks.co, 2026-12-24), a site the skill owner likes. Method in
+`living-pictures.md`. Take the system, never its diver, sea, copy or code.*
+- **Feel:** calm, cinematic, physical. You travel with something real; the interface stays small and exact.
+- **Best for:** travel, sport and outdoor schools, events, museums, conservation, drinks and food with an origin, logistics,
+  any service that is a journey. Not for quick tasks, dashboards or shops with hundreds of items.
+- **Palette:** one ramp of light down the whole page (e.g. pale morning → deep → near black), one ink, one paper and **one action
+  colour taken from an object in the first picture**. Kite example: #BCD6E0 → #F6DEAC → #A8627A → #3A2F61 → #0B0D20, ink #1D1730,
+  paper #FFF7E8, action #FFB21A (ink on it is about 9.5:1). Brand colours replace the action colour and tint the ramp.
+- **Type:** one wide-set grotesk at medium weight with tight tracking (Funnel Display, Familjen Grotesk, Anek), one text face, mono on
+  buttons only. Two heading sizes plus very large numbers with a small unit.
+- **Layout:** full-bleed world; words left or right, subject opposite; 4–6 stops; then the world opens into ordinary, useful sections
+  (dates, products, places, questions, booking) that look like objects in it.
+- **Shape:** 8–20 px radius, one dark translucent bar, solid paper cards. Never glass on glass.
+- **Motion (L2–L3):** Scrub from one smoothed number, small idle movement, changes of scene at real boundaries. A visible pause.
+- **Signature (choose one):** the headline is part of the scene (half in fog, behind the subject); the subject lands on the form; the
+  visitor's choice changes the subject.
+- **Avoid:** stickers without scene light, more than one hero subject, a scene with no fact or job, forced sound, 30-screen pages, text on busy pictures.
+- **See:** `assets/living-picture/ghuriwala/` (full site: roof, climb, shop in a van, relief map, booking; runs in `demo/Ghuriwala.html`) and
+  `assets/living-picture/index.html` (32 KB starter with one drawn kite; looks illustrated until a real picture goes in).
+
 
 ---
 
@@ -2644,6 +2930,10 @@ Rules:
 
 ## 3. Build recipes
 
+> **Making it beautiful:** `scene-craft.md` covers light, colour, building objects from simple parts,
+> framing next to text, and stills rendered from your own scene. `assets/scroll-world/` is a complete
+> seven-scene site to learn from.
+>
 > **Deeper implementation:** `spatial.md` covers choosing still vs. video vs. model-viewer vs. Three.js,
 > camera framing maths, a reversible scroll timeline, input ownership, cleanup and a 0/.25/.5/.75/1/.5/0
 > test. `starter.md` + `assets/product-story/` is a complete tested example (Lumen lamp: GLB, viewer,
@@ -2700,6 +2990,9 @@ Use the View Transitions API (`document.startViewTransition`, or `@view-transiti
 for multi-page sites) for shared-element page transitions.
 
 ### 3.3 Three.js: model that turns with scroll (L3)
+The smallest version, for one supplied model. For several scenes use the state table in
+`scene-craft.md` §1. Before shipping, add what this sketch leaves out: a poster until the first frame,
+a load-error and context-loss fallback, reduced motion, and stopping the loop when it's off-screen.
 ```js
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -2873,7 +3166,502 @@ document.querySelectorAll('[data-magnetic]').forEach((el) => {
 2. Write a **storyboard**: a 4–8 frame list ("0% hero object front-on; 25% object rotates, spec 1 appears; …").
 3. Build the HTML/CSS layout first (it works with no JavaScript), then layer motion, then 3D.
 4. Include the reduced-motion path and the mobile path in the code, not as an afterthought.
-5. Name the assets needed (GLB models, HDRI, posters, sound). If none exist, use primitives or procedural geometry, or a free CC0 model (Poly Haven, Sketchfab CC0), and say so.
+5. Name the assets needed (GLB models, HDRI, posters, sound). If none exist, build procedurally (`scene-craft.md` §3), or a free CC0 model (Poly Haven, Sketchfab CC0), and say so.
+
+
+---
+
+<!-- references/scene-craft.md -->
+
+# Scene craft: making real-time 3D look designed
+
+`spatial.md` explains how to build 3D that works. This file is about making it *beautiful* with no
+artist, no downloaded models and no HDRI. Everything here was built and tested in
+`assets/scroll-world/` (one boat, water, hills, weather, seven camera scenes, about 600 KB of script).
+Copy the methods, not the boat.
+
+## 0. First decide: live 3D or a finished film
+
+Real-time 3D from simple parts looks illustrated. That suits a world, a map or an abstract idea. It does
+**not** suit food, drink, cosmetics, jewellery or anything people buy by how it looks. A honey shop built this
+way was rejected as "cartoonish" and "laggy", and both were true.
+
+| The visitor must | Use |
+|---|---|
+| believe the product is real | Photographs first. Frames rendered with traced light only when no photograph can exist |
+| scroll through a camera move | An image sequence on a canvas (about 96 frames), plus a short looping video |
+| watch something pour, sway, fly or react to the hand | Photographs plus live parts in code: `live-story-craft.md` |
+| turn, configure or explore it | Live 3D, with a poster made from the same scene |
+| follow something real that swims, floats, falls or sways | One cut-out picture bent and lit by code: `living-pictures.md`. Try it before a long render |
+
+- Put one frame next to a real photograph of the same thing before building the page. If you'd hesitate to
+  call it a photo, don't call it realistic.
+- **A long render is a decision for the client.** Our honey shop's second version took more than a day to render and was rejected too, because nobody had agreed the idea
+  or seen a first scene. Show one scene before you spend a night on ten. The version that was approved is told in `live-story-craft.md`.
+- Real glass and liquid need refraction, absorption by depth, one large window light and a shallow focus.
+- **Measure smoothness in a visible window on an ordinary laptop.** Headless Chrome said 60 frames a second
+  for a page that froze for 1.1 seconds on the client's own screen.
+
+## 1. The page is a pure function
+
+`picture = f(scroll position, choices)`. Keep one table with one row per chapter: camera, look-at,
+lens, sky, light, fog, weather, every prop. Each frame, read the scroll, blend two rows, set
+everything. Never add to the previous frame. Reversing, reloading halfway and jumping by link then all
+work for free, and Node can test it without a browser (`src/timeline.mjs`, `check.mjs`).
+
+- **Hold, then travel.** While a chapter's text is being read, position barely drifts (±0.1). All real
+  movement happens in the one viewport in which the next chapter slides in.
+- **Smooth the position, not each property:** `now += (goal - now) * (1 - exp(-dt * 8.5))`. One number.
+- **A slider that shares a value with scroll should move the page**, so scroll stays the only owner.
+- **Blend colours on a perceptual curve,** not in linear light. In our first test, 7% of a bright sunset was
+  left in the blend at the start of the night scene and turned the whole sky purple.
+- Props that must be shut or open when the text arrives (a roof, a door) need a tighter curve than the camera.
+- When an opaque section covers the canvas, **cut** to the next scene behind it. Nobody sees it.
+
+## 2. Light and colour do most of the work
+
+- **Three layers:** hemisphere light (sky colour above, bounced ground colour below), one sun with
+  shadows, then small warm lights at night. If shadows look black, raise the ground colour, not the exposure.
+- **Take sun direction from the real place.** Which side is north? Dawn and dusk then differ on their
+  own, and the camera has a reason to move.
+- **Tone mapping is an art choice.** AgX muted our painted colours to grey-brown; Khronos Neutral kept brand
+  colours. ACES adds contrast. Compare on the same frame and check brand colours by eye.
+- **Sky:** a gradient from horizon to top, a soft glow around the sun, faint cloud noise. With a long
+  lens you only see the lowest 15° of sky, so put the whole colour change there or it looks flat.
+- **Distance is painted.** Give each ridge or building row a chosen share of the horizon colour.
+  Plain fog made our hills *brighter* than the sky, which looks wrong at once.
+- Put the horizon colour in the fog, the sky's lower edge and the far water, so no seam shows.
+- **Glow without bloom:** a small bright solid plus an additive sprite. It also shows up in reflections.
+  Lower it in daylight scenes; it goes green on a peach sky.
+
+## 3. Build things from simple parts
+
+| Need | Method |
+|---|---|
+| Hull, bottle, shade, car body | Loft: a width curve, a height curve, rows of points placed *on* the paint lines so bands stay crisp |
+| Building, furniture, shelves | Many boxes, merged by material (`mergeGeometries`). Texture coordinates in metres so planks keep one size |
+| Trees, clouds, rocks | A few spheres pushed around by noise, instanced. Merge vertices first or they come out faceted |
+| Fields, floors, city blocks | One plane; draw the pattern in the fragment shader so edges stay sharp at any distance |
+| Cloth, flags | A plane with a sag formula; move vertices only when it must flutter |
+| Water | A mirrored render of the scene, bent by moving noise, stronger at low angles (`src/water.mjs`) |
+| Rain, snow, dust, birds | One buffer moved in the vertex shader from time. No per-particle JavaScript |
+| Wood, stripes, labels | Draw on a 2D canvas, near-white, and tint by material colour |
+
+- **Details people read as "real":** thickness on every edge, trims where two materials meet, one
+  repeated human-size thing (window, rail, cushion), slight wear, something soft next to something hard.
+- **One level of realism.** Smooth boat plus faceted trees looked like two different websites.
+- Use a seeded random generator so the composition is the same for every visitor.
+- Procedural work suits architecture, vehicles, packaging, landscape, furniture, devices and abstract
+  forms. For people, animals, food and an actual client product, use a supplied model, photos or video.
+  Never pass off an invented model as the real product.
+
+## 4. Framing: the scene and the words are one layout
+
+- Wide screens: subject right, text bottom left. Phones: subject in the upper half, text below.
+- **Slide the image, not the camera:** `camera.setViewOffset(w, h, w * -0.15, 0, w, h)` moves the subject
+  aside without bending perspective. On narrow screens step back along the same view line (×1.6) and
+  widen the lens a little.
+- Long lenses (25–35°) feel expensive. Wide ones feel like a game.
+- Change **distance, height and side** between chapters. Seven similar three-quarter views is one view.
+- Keep one low shot, one high shot and one from inside or on top. The visitor learns the object's shape.
+- Something near the lens (leaves, a rail) gives depth for almost nothing. Not behind the headline.
+- Labels on objects: project the 3D point to CSS pixels and place real `<button>`s there. Show them only
+  while the object is readable, mark them `inert` otherwise, and repeat them as normal buttons in the text.
+
+## 5. Speed
+
+- Start at DPR ≤ 1.75 (≤ 1.6 on phones) and add a **quality governor**: average 45 frames, over 25 ms
+  drops the resolution by a fifth, recovering slowly. Never react to a single frame.
+- A mirror renders everything twice. Render it at about 60% size and put rain, mist and birds on a layer it skips.
+- Count `renderer.info.render.triangles`. In our scene the leaves cost more than the boat.
+- Stop the loop when the canvas is covered or the tab is hidden.
+- **Paint first, build second.** Show the still, wait two animation frames, then create the scene and call
+  `renderer.compileAsync()` before swapping it in. Ours first built the scene straight away, and on some
+  cold starts the page stayed blank for 3–4 seconds. Test with a fresh browser profile, several times.
+- Label any frame time as "this computer". A laptop result says nothing about a cheap phone.
+
+## 6. Stills from your own scene
+
+Let the page render one clean frame for `?shot=night`, then:
+```sh
+node scripts/site_qa.mjs "site.html?shot={}" --shot "posters/{}.webp" --each dawn,night --size 1600x900
+```
+Use them as the loading picture, the no-WebGL and no-JavaScript version, card images and the share
+image. The whole site then has one art direction and no stock photos. In still mode, stop the
+page's normal loop; ours kept redrawing and gave twelve identical pictures.
+
+## 7. Moving scenes need manners
+
+- A visible **Pause** button for anything that moves by itself (WCAG 2.2.2). Scrolling still works while paused.
+- Reduced motion: no travel, no weather, chapters cut between still poses, sections at normal height.
+- `aria-hidden` on the canvas; the words around it carry the meaning. Give stills that inform an alt text.
+- On `webglcontextlost`, show the stills. Test it once by blocking WebGL.
+
+## 8. Critique list after the first render
+
+1. Squint: is the subject the first thing you see? Is anything brighter than it by accident?
+2. Are far things paler than near things but darker than the sky?
+3. Is there one warm and one cool colour in every scene?
+4. Any black holes, floating parts, gaps, shimmering shadow lines or textures that look like bricks?
+5. Do two neighbouring chapters look different at thumbnail size?
+6. Does the text cover the part being talked about?
+
+**Canvas size trap.** A canvas hidden with `display: none` measures 0 × 0, so the scene renders into one pixel and the
+page shows a flat colour. Hide it with `visibility: hidden` until the first frame, and look at the live page, not only at `?shot=`.
+
+
+---
+
+<!-- references/living-pictures.md -->
+
+# Living pictures: photographic realism, moved by light code
+
+The third way to build a scroll world, next to live 3D (`scene-craft.md`) and a pre-rendered film
+(`motion-library.md` §3.11). **The picture carries the realism. The code only carries the movement.** One good
+cut-out picture is placed on a soft grid, bent the way that thing really moves, and lit by the scene around it.
+
+Learned from a close study of *Below* (lab.designmonks.co, 2026-12-24: the whole page, desktop and phone, and how it
+is built), then tested on two original pages: a small starter (`assets/living-picture/index.html`, one drawn kite) and a full
+site with a shop and a flying map (`assets/living-picture/ghuriwala/`, runs in `demo/Ghuriwala.html`). §11–§14 come from the second.
+Learn the method. Never reuse Below's diver, line down the page, waterline headline, copy or code.
+
+## 1. Which way to build it
+
+| The page needs | Use | Cost |
+|---|---|---|
+| One or a few subjects that swim, float, fall, flap, sway, drift | **Living pictures** | Hours. Light files, sharp at any size |
+| A liquid that pours, plants in the wind, animals that react, things people touch | Photographs plus a few live parts in code: `live-story-craft.md` | Days. No rendering |
+| The subject turned right round, a camera inside a room | Pre-rendered film, **last choice** | Hours to days of rendering, tens of MB. Say so and get a yes first |
+| The visitor turns, configures or explores it | Live 3D | Modelling. Looks illustrated without good models |
+| Belief in a real product | Photographs, with small living details (light, steam, dust) | A shoot |
+
+- Try this way **before** starting a long render. It fails when we must see a side the picture doesn't show.
+- No library is needed. Below uses about 20 small scripts, plain WebGL and 2D canvas, no Three.js and no GSAP.
+  Three.js or GSAP are fine too; they are not what makes it look good.
+- **Where pictures come from:** the client's photos, a shoot, licensed stock with a clean edge, one rendered still, or
+  a generated image. Say which. A generated or drawn picture never stands in for the real product, place, staff or customers.
+- All pictures of one page share light direction, lens feel and colour. If a picture doesn't match, relight it or drop it.
+
+## 2. The concept: one body, one axis, one breath
+
+1. **One subject makes one journey** from the first screen to the form. It is the same diver, kite, letter or parcel all
+   the way, and it does something in each section (shows, carries, points a light at the open question).
+2. **The journey keeps the truth of the thing.** A diver goes down, a kite goes up on a line held from below. Rising works while you scroll
+   down if the camera rises: everything, words included, sinks out of the frame together. We once turned a kite story round to "match the scroll"; the
+   client saw at once that kites don't fall. Never bend the subject to suit the technique.
+3. **One real measure counts it:** metres, minutes, degrees, kilometres. Show it large in the text and small in the bar. It turns
+   scrolling into progress and gives every chapter a fact.
+4. **Colour tells you where you are.** Bright at the start, one long change of light, dark and quiet near the end, and
+   a warm or bright object where you act. A visitor should be able to say from one thumbnail how far they are.
+5. **The business sits inside the world.** Dates are pins on the globe, products stand on a shelf in the boat, the
+   booking is a pass. Each is still an ordinary list, button and form.
+6. **The action colour belongs to an object in the first picture** (the buoy, the moon on the kite). Then use it for
+   actions and nothing else.
+7. **Vary the energy:** a loud scene, then a nearly empty one. One word, one number and darkness is a scene.
+8. **Few words.** A number, a heading of 3–6 words and one sentence per stop. Facts must be true and sourced.
+
+## 3. Smoothness: what it is made of
+
+- **One smoothed number drives everything:** `u += (goal - u) * (1 - exp(-dt * 9))`, with `goal = scrollY / H`. Never smooth
+  each object separately.
+- **The words must use the same number as the picture.** Native scrolling is instant and the picture lags a little, so words slide
+  against the scene. Cancel it with one line, and layout, links, focus and no-JavaScript all stay normal:
+  `main.style.transform = `translate3d(0, ${scrollY - u * H}px, 0)``.
+- **A frame is `f(u, time)`.** `u` gives place, pose and light. `time` only adds small idle movement (±5 px, a slow sway).
+  Up and down are then the same film. Never add to the last frame.
+- **Subject on a path:** put points beside each text block, on the side opposite the words, and curve through them. Measure the blocks from
+  the real page after fonts load, so the subject never crosses the words at any width.
+- **The body follows the path.** Head and tail read the path at different distances (`P(s)`, `P(s - length)`), so the body
+  bends through turns by itself. A trail of thread, bubbles or dust reads further back on the same path.
+- **Settle, don't stop.** Curves that start and end gently, and poses that cross-fade in the last part of the move.
+- **Even beats high.** A steady 30 frames looks calmer than 60 with holes. Compare the median with the 95th percentile, in a visible window.
+
+## 4. Crispness: where to spend pixels
+
+- **Two canvases.** Air (sky, fog, water, glow) has no edges: draw it at about 0.5–0.6 of a pixel. Things with edges (subject,
+  type, skyline) get full resolution up to 2×. In our test this kept sharp edges and a steady 16.7 ms per frame.
+- Cut-outs: 1.5–2× the largest size shown, premultiplied alpha, power-of-two copy with mipmaps. Without mipmaps a big
+  picture shimmers when small. Without premultiplied alpha it gets a dark or white rim.
+- **Depth blur is free:** `texture2D(map, uv, 2.4)` reads a softer mipmap. Use it for one very near and the farthest copies.
+- Add ±½ of one colour step of noise to dark gradients to stop banding. Visible grain is a different choice; many clients read it as poor quality.
+- Text stays HTML. Only the one headline that takes part in the scene is painted, from the same box, and the real `<h1>` stays in place.
+- **Resolution governor:** if 60 frames average over 24 ms, drop once to 0.7. **If that didn't help, go back up:** the browser or another program is
+  the limit, and blur would buy nothing.
+
+## 5. Bend the picture like the real thing
+
+*This is for one thing cut out of its background. Never bend a whole photograph of a place to fake wind: it looks like water. See `live-story-craft.md` §3.*
+
+Grid of about 24 × 24 (or a strip of 72 pairs for long bodies). Move the points, not the pixels:
+
+| Thing | Movement |
+|---|---|
+| Fish, diver, snake, ribbon | Wave from head to tail, growing towards the tail: `kick * s^1.5 * sin(phase - s * 4.4)` |
+| Ray, bird, butterfly | Wings: `pow(abs(x), 1.8) * sin(t - abs(x) * 1.5)`, body still |
+| Paper, leaf, cloth, card | Curve it (`z = b * x²`), small flutter near the edges, then turn in 3D with mild perspective |
+| Plant, coral, hair | Fixed at the root, a few pixels at the tip |
+| Person or product at rest | Breathing only, under 1%. More looks like rubber |
+
+Then **put it into the scene's light.** This step separates a cut-out from a sticker:
+- mix the picture towards the surrounding colour with distance or depth (`mix(c, ambient * alpha, murk)`);
+- let the scene's light play over it (ripples under water, light through paper seen edge-on, a rim near a lamp);
+- darken it when the scene darkens; let near things pass in front and far copies be small, pale and slightly soft;
+- give it consequences: a trail, a thread, a ripple where it enters, a shadow where it lands.
+
+## 6. Joining scenes without a cut
+
+- **Paint the light in page coordinates.** One vertical gradient belongs to the page, not to the screen. Each word then always sits on the same
+  colour, so contrast is decided once, and dark text turns to light text at a place (a fog bank, a waterline), never halfway through a sentence.
+  Use the same gradient as the CSS background: the no-JavaScript page gets the same light, and the script can read its colours back.
+- **Change scenes at something real:** a waterline, fog, a doorway, looking through a mask, a ball of photos that turns into the globe.
+- **Match cut:** the last shape of one scene is the first shape of the next, in the same place and size.
+- Section colours meet exactly: a scene starts in the very colour the last one ended in.
+
+## 7. Interface details worth taking
+
+- **A bar that knows where you are.** Going down it folds to *where, how far, act*. Going up, on hover and on keyboard focus it opens to the links. Width animates; the action never moves away.
+- **Hover previews** under navigation links: one picture, one line, the real next date or price.
+- **Step dots** with a name on the current one, as real buttons.
+- **Buttons with a small cut-out arrow square,** one shape for the whole site. Mono capitals only on buttons.
+- **Two heading sizes** for the whole page (one for sections, one inside them), plus very large numbers. One display face at medium weight with tight tracking, one text face.
+- **The choice shows in the world.** Pick a colour in the form and the falling kite changes. Pick a product and it changes on the shelf.
+- Sound, if any, is off until asked, and made from scroll state (depth, speed). See §15.
+- The reward after the form is physical: the pass goes into a pouch, the tag is yours. Once, on the action.
+
+## 8. What we would do differently from Below
+
+Measured or read on 2026-12-24, on one busy laptop. A great page still has costs:
+- About 8.5 MB of files in a full visit and 38 screens on desktop. Keep a business page nearer 3–4 MB and 8–14 screens, unless the story *is* the product.
+- After four seconds on a first visit, our screen showed sea and navigation but not yet the headline or the diver. Paint the HTML headline first and swap it when the canvas is ready.
+- No page-wide pause button and no `<noscript>` copy found. Moving scenes need a pause (WCAG 2.2.2), and the first chapters should exist as plain HTML.
+- Text meets busy pictures in places. Measure contrast on painted pixels at every stop.
+
+## 9. Build order
+
+1. Write the journey in one line, the measure, and 4–6 stops with true facts.
+2. HTML first: headline, stops, working form, page-long gradient. It must already be a decent page.
+3. Find or make **one** picture. Put it on the grid in one scene and move it. Show this to the client before anything else.
+   If it looks like a sticker, fix light and murk (§5). If it still does, choose another way (§1).
+4. Path from measured text blocks, then the smoothed number, then the trail.
+5. Air, near and far layers, one signature moment. Stop there.
+6. Pause, reduced motion (jumps, no idle movement), context loss (`live` class off shows the HTML page), phone framing: subject in the upper half, words below.
+7. `scripts/site_qa.mjs`, then a real visible window. A bar that opens on the way up will be listed as "layout differs": that is intended, anything else isn't.
+
+## 10. Critique list (use §11–§14 with it)
+
+- Cover the subject with your thumb. Does the page still work? It should. Is it now dull? It should be.
+- Freeze any frame. Would it pass as a poster?
+- Can you tell the direction of the light in each picture, and does it agree?
+- Does anything move that has no reason to?
+- Is the subject ever on top of a word, a price or a button?
+- Say the story in one sentence without naming the technique. If you can't, there is no story yet.
+
+- Does every subject behave as it does in life: which way it moves, who holds it, what it hangs from?
+
+## 11. The shop that turns out to be somewhere
+
+The strongest shop scene is one unbroken pull-back: product close-up → shelf → window → the vehicle or building → the place.
+- Three flat pictures at three depths, **one camera**: `scale = F / (D + depth)` for shelf, vehicle and street, with only `D` moving. Ease `D`
+  by ratio (`D0 * (D1 / D0)^t`), not by difference, or the last part races.
+- Pause on the shelf. There it is an ordinary shop: one real button per product placed over the picture, name, one line, price, colours, add to bag.
+- Recolour by hue in the shader (`dye`), keep the paper's own light and folds, and let the chosen colour follow the subject into **every** later scene.
+- Then the vehicle leaves and takes the scene with it: wheels turn by distance ÷ radius. That is the cut.
+
+## 12. A map worth travelling
+
+**First: why is it in this business?** A map earns its place when it takes people to something they need: branches, rooms, stops, delivery areas. Our first
+map showed foreign kite festivals. It was handsome, and the client asked at once what it was doing in a kite shop. It now flies to five branches, and each
+stop has a photo, hours and one action ("Collect my order here", which changes the delivery price in the bag).
+
+**Then: does it look like land?** A paper model with 28,000 little houses ran perfectly and was rejected as "cheap 3D models". The next one had handsome
+hills and woods, and was rejected too: **they were invented, and the client lives there.** Start from measurements. What worked:
+- **Shape from real data.** Rivers, lakes, parks and roads from OpenStreetMap, stored as distance pictures (grey = metres to the edge) and cut in the shader, so
+  every bank stays sharp at any height. About 13 MB raw, 0.4 MB on the page. Ask before downloading, credit OpenStreetMap on the page.
+- **Colour and height from NASA, free and without an account.** GIBS serves map squares: `HLS_S30_Nadir_BRDF_Adjusted_Reflectance` for true colour (about 30 m; take five clear
+  dates and keep the middle value, so cloud and haze vanish), `SRTM_Color_Index` and `ASTER_GDEM_Color_Index` for height. `fetch/nasa-tiles.mjs` and `nasa.py` in the example do it:
+  11 MB raw, 0.7 MB on the page. Ask before downloading, credit it on the page, delete the raw squares when the picture is final.
+- **Flat land:** real relief of a flat city is invisible. Draw it taller and **say how many times** (ours: 8). At 20 times it looked like mountains again, which is the old mistake with real data.
+- **Close up, 30 m is a blur.** Let the satellite colour rule, and lay a photograph of roofs over it only for grain. Say on the page that the near roofs are an illustration.
+- **Ground from photographs.** Two pictures from straight above (roofs among trees; fields with tree clumps), made seamless (`ground.py`), laid by a mask of how built-up
+  each place is. Never lay a tile the same way twice: jump to a random offset by slow noise and blend. Use a second, larger scale when the camera is high, or the detail turns to grit.
+- **Lift** a 240 × 306 grid by the measured heights and bake the sun and thrown shadows into the same picture. For an invented place, drawn hills are fine; for a real one they are not.
+- **Life.** Slow cloud shadows, sun on the water (fade the glitter with distance or it becomes noise), haze towards the horizon, real cloud lying over the edge of the land so nobody sees a slab.
+- One tilted camera follows the subject: low at a stop, high in between, turned a little differently each time. The rope has to climb over the hills too: sample the ground along it.
+- Only the client's own points are named. Districts, parks and landmarks are clutter here. Names are HTML with a soft shade behind them, not plates. Stops are ordinary buttons on a drawn string.
+- 60 frames a second at 1440 × 900 on a laptop with built-in graphics.
+
+## 13. Pictures from image tools
+
+- Write one paragraph for light, time of day, lens, place and wear. Start every request with it. Then ask for one thing per picture.
+- Ask for the view the code needs: exact side view, straight on, straight down. Perspective in a cut-out can't be taken out later.
+- Clean transparency: capture the same cut-out over black and over white; alpha is `1 - (white - black)`.
+- Pairs that must melt into each other (day and night) are made from the first picture, never from two separate requests.
+- Look for extra fingers, false lettering, impossible joints. Check captions and alt text against what the picture really shows.
+- Say on the page that pictures are generated. Never use them for a real client's product, place, staff or customers.
+
+## 14. Faults this build had, so check for them
+
+- For a moment the string showed without its kite. Draw nothing until every part of the subject has loaded, and hide the canvas until then (it is black).
+- After a long jump the picture was still travelling. Never let it lag more than about 1.5 screens behind the scroll.
+- White words straight on the map failed contrast at every stop, after the page had "passed" at 0, 50 and 100%. **Give `site_qa.mjs --stops` one stop in every scene.**
+- Words that drift with the scene can be reported wrongly, because the page is photographed twice. Look at the picture, then judge.
+- The phone had lost its navigation. A story page still needs a menu, on every width.
+- Panels filled by script caused a layout jump although they were invisible. Use `visibility: hidden`, not only `opacity: 0`.
+- Then put the page beside the site you admire, same window, same kinds of scenes, and list what it does better. Here that gave four fixes in one go.
+- The client's own list, after all of this had passed, is in `client-eye.md`: construction, physics, continuity, rope, shop, map, type, boxes, small panels, sound. Read it with this one.
+- **Rope and ties:** draw rope as a lit, twisted strip with thickness and sag. Tie it where it is tied in life: a kite hangs from a bridle, two legs knotted to the spine, meeting in front of the paper.
+- **Continuity:** the subject keeps one size through a scene. Let the camera and the world change around it.
+- When a drawing routine is replaced, open every scene again. Ours removed a helper that the first scene still used, and only the first scene went blank.
+- **A smooth curve through points overshoots.** The kite dipped smaller just before a close-up because of a Catmull-Rom spline. Use a curve that cannot turn back (monotone, on the logarithm of the size), and test it: count the steps where it gets smaller.
+- **A picture that arrives late looks like a design fault.** The night was black with blurred orange spots until its photo had loaded. Load the pictures nearest to the visitor's position first, draw a proper sky meanwhile, and test by jumping straight to the last scene on a busy computer.
+- **Don't dim the picture to make room for the form.** Let the scene scroll away with the page, still bright, and put the form on plain colour under it.
+
+## 15. Joining on one detail, and sound that follows the hand
+
+**The match cut.** To go from one object to another without a fade, find a detail both have. Ours is the cotton knot where two sticks cross. The camera falls into the knot of the flying kite, a sharp
+close-up of the same knot takes over at the same place and size, and the camera pulls back out of the knot of the kite on the shelf.
+1. Measure where the detail sits in all three pictures, and how large, in pixels.
+2. Place each picture by that point, so it never moves on screen while the pictures change.
+3. Bring the close-up in as soon as it is sharper than what is there, with a feathered edge and the same colour and light. Speed is continuous in log size; nothing stops in the middle.
+
+**Sound rules**, after two rounds with a client:
+- **One mild bed that lives with the scroll.** It swells with speed and settles to about 40% when scrolling stops. Dead silence at every stop feels broken; constant loudness feels loud.
+- **Few sounds.** Write a table: scene, source seen on screen, sound, and *quiet*. The shop is quiet. At the van there is only its bell. If nobody would miss a sound, delete it: our counter clicks and
+  paper crackle were both unwanted, however well they were timed.
+- **Small ringing grains sound like water.** Thousands of short decaying tones are how bubbles are made, so crackle built that way is heard as liquid. Test every made sound without the picture: what is it?
+- **A festival is a whole band or nothing.** A few drum hits read as a mistake. Ours is a sixteen-bar loop, first muffled and distant, then around you, and **silent once the next
+  section is on screen**; it returns when you scroll back. It is the one sound that runs on its own clock, because a band does.
+- **Music has a home address.** Our first festival was well timed and wrong: a five-note flute tune, big echoing drums and a ringing gong sounded Chinese or Japanese to a Bengali client. Look up what is really
+  played there, then get four things right: the *scale* (all seven notes, with the half steps and the flat seventh), the *rhythm* (a lilting six-beat), the *instruments and how they are held* (dhol with a rising
+  bass, dhak sticks, a damped brass kanshi, mandira, dotara, khamak, harmonium) and the *room* (an open roof is dry). Add the one shout everyone there knows. The same care is due for any culture.
+- Prepare it off the main thread (`OfflineAudioContext`) and start early. Add repeated hits into one strip per instrument by hand; a node for each hit took over 20 seconds, this takes about 6 on a busy laptop.
+- Levels that worked: bed about -40 dB on average, bell and band 12 to 15 dB above it. Check the balance too, or small speakers lose a bass-heavy mix.
+- Measure with `ear.mjs` (level of every scene, or the band as a sound file). Numbers prove silence, timing and balance. **They can't tell you whether it sounds good; ask a person to listen, and say that you could not.**
+  If made sound is not convincing, offer real recordings with a clear licence.
+
+
+---
+
+<!-- references/live-story-craft.md -->
+
+# Live stories: liquids, plants, animals, touch, sound and no freezes
+
+Read this when a page has one long scroll story and parts of it are **alive**: something pours, plants stand in the wind, animals
+react, the visitor can touch it. It continues `living-pictures.md` (one cut-out moved by code) and uses the same rule: photographs
+carry the realism, code carries the movement.
+
+It comes from a honey shop that was built three times. Version one was live 3D from simple parts ("cartoonish, laggy"). Version two was a film rendered for
+more than a day ("a total disappointment: the concept, the visuals, everything"). Version three took photographs, Three.js and one idea, a single thread of honey that falls from
+the wild comb to the jar, and was approved after four rounds of notes. Those notes are below. The tested parts, rebuilt for an invented
+paint shop, are in `assets/story-parts/index.html` (one file, no libraries). Copy the methods, never the honey.
+
+## 1. Order of work: what we would do from the first day
+
+1. **Agree the idea in words first.** One object that carries the whole story, the real places it passes, where it ends (the thing for sale). Two or three
+   sentences, no code. Versions one and two were polished for days on an idea nobody had agreed to.
+2. **Build one scene, show it, then the next.** The first scene decides whether the look is right. If it is not, only a day is lost.
+3. **Real-time first, long renders last.** Try photographs with light code before any film. Render only when nothing else can show it, say how long it
+   will take *before* starting, and never let a render run for hours on a client's own computer without a yes.
+4. **Never drop the story to gain realism,** or the other way round, without asking. Each was once done silently here, and each was noticed at once.
+5. **Passing checks is not a verdict.** 60 frames a second and a clean report were true for both rejected versions.
+6. **Feedback that comes back means it was not understood.** When someone says "again, it's not working", open the page at *their* window size, press every part
+   *they* might press, and assume the fault is real. Ours was: the dark bees reacted, but the bright wax beside them, the part anyone would press, did nothing.
+
+## 2. A liquid that looks like a liquid
+
+It needs no film. A round body whose outline is worked out from its length, lit by one shader (or drawn as an SVG path for small ones):
+
+- **Four parts:** it wets what it hangs from (a flare of a few pixels), thins to a thread, swells just above the end, and ends in a heavy drop about 2.5 to 3.5 times as wide as the
+  thread. `outline()` in the example.
+- **The end must be on the screen.** A stream that runs out of the bottom edge is read as a line, not as a stream. Let the drop rest in sight at about three quarters of the height
+  while a chapter is read, breathing by half a percent of the height. It lets go only when the next thing comes up to meet it. Check **every** scene, not only the first.
+- **It has consequences.** It lands on a flower, coats it from the point of contact outwards, and leaves lower down as a new thread. It fills the jar and the level rises.
+- **Colour comes from depth, not from paint:** `light * exp(-absorption * thickness)`. Thin edges glow, the middle is deep. A new colour travels **down** the stream; it never blinks on.
+  This was the detail the client loved most, because each colour was true: the palest honey from mustard, the darkest from black cumin.
+- **Never cut a stream off at the edge of its section.** At the end the whole pour lets go, or it reaches what it was falling into.
+- Glass and liquid on something people will buy still need good photographs of the jar. The shader pours; the photograph sells.
+
+## 3. Wind in a photograph
+
+- **Don't bend the photograph.** Warping a picture of a field looks like a wave under water, and like smearing when the pointer leaves. It was sent back twice.
+- **Take it apart.** Cut the flower heads out, paint the greenery behind them whole again, and swing each head as one stiff piece on its own stem: own length, own speed, own small delay.
+- Drive all of them with **one slow field of gusts** that crosses the ground in depth, so neighbours agree a little and nothing moves in step.
+- The hand pushes *air*: a small grid that moves on, spreads and dies away. It never springs back.
+- **Draw a mask of what may move.** People, roads, boxes, trunks, sky and water stay still, and no petals fly from them.
+
+## 4. Living things answer
+
+- Nothing starts by itself where a press would do. A light or a movement that begins on its own is asked about: "why is that?"
+- **Everything that looks alive or touchable answers,** including the easy target beside the clever one. Change the pointer over all of it.
+- Answer in three ways at once: something moves from the exact point pressed, it spreads and comes home, and it is **heard** (§5).
+- Animals leave along their own curves and come back to their own places. Never teleport, never loop.
+- Give the same action a real button for keyboards and for people who would not guess ("Wake the bees").
+
+## 5. Sound that belongs to what is seen
+
+- **Source on the screen, or silence.** Work out the level from what is drawn: `level = visible share of the hive`, not from a scroll position somebody guessed. The hum ended when the
+  hive left the screen, came back softly with the two or three bees round a flower, and was absent from the map and the shop.
+- **Don't make birds, crickets or insects by code.** Listeners hear them as artificial at once ("looks like AI"). Use a licensed recording or leave them out. A swarm of
+  bees did work, because it is many slightly different pitches that drift, and because it was only there with bees.
+- **Repeating soft noises become "shush, shush, shush".** Water lapping, a page turning, breath: after five seconds they annoy. No loops of separate events in a place where people choose and pay.
+- **Thick is not wet.** Short blips that rise in pitch are bubbles. Honey, paint and cream are nearly silent: one low, steady murmur, and it may rise a little as the vessel fills. If that isn't convincing, use silence.
+- **Wind stays under everything,** quieter in a wide, calm scene than you think. Ours was cut by 13 dB on the map.
+- A press deserves a real swell: about 10 dB over the bed within a tenth of a second, then two seconds to settle.
+- Off until asked. Measure levels with an `AnalyserNode` per layer at every stop. That proves silence and balance, not beauty: ask a person to listen, and say that you could not.
+
+## 6. No freeze the first time through
+
+The page ran at 60 frames a second and still stopped for more than a second after the third field. The map's shader was compiled at the moment the map was first
+seen. **Every second pass was perfect,** so our own test missed it. What fixed it:
+
+1. **Measure the first pass:** `node scripts/first_scroll.mjs page.html --ready "window.ready"`. It opens a fresh browser each time and compares first, second and backwards.
+2. **Compile early, away from the page:** `await renderer.compileAsync(object, camera, scene)` for everything that is not on screen yet.
+3. **Then draw each thing once, unseen.** Compiling alone is not always enough. One object per frame:
+
+```js
+const tiny = new THREE.WebGLRenderTarget(8, 8, { depthBuffer: false });
+async function warm(objects, scene) {
+  await Promise.all(objects.map((o) => renderer.compileAsync(o, camera, scene)));
+  for (const o of objects) {
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+    const { visible, frustumCulled } = o; o.visible = true; o.frustumCulled = false;
+    renderer.setRenderTarget(tiny); renderer.render(o, camera); renderer.setRenderTarget(null);
+    Object.assign(o, { visible, frustumCulled });
+  }
+}
+```
+
+4. **Unpack pictures off the page's thread:** `createImageBitmap(blob, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })` with `texture.flipY = false`.
+   Test once that the browser honours `flipY` and fall back to an ordinary image if not, or the pictures stand on their heads. Upload one per frame with `renderer.initTexture`.
+5. **Cut long calculations into slices** of under 10 ms with a `setTimeout` between them, and use `Math.sqrt` instead of `Math.hypot` in loops over pixels.
+6. Prepare in the order the visitor meets things, two or three downloads at a time, and start the slowest one first. Show nothing half ready.
+
+## 7. A button that plays the story
+
+"Let it fall", "Follow the thread", "Show me the way": one press and the page travels by itself.
+
+- **It moves within half a second.** The first version eased in so gently that nothing seemed to happen, and took 81 seconds. "Works very slowly."
+- **About half a minute in all.** Hurry between the texts (4 to 5 times faster), slow down while there is something to read. Speed is a function of position, see `step()` in the example.
+- Any wheel, touch, key or press stops it at once, and the visitor carries on from there.
+- The button itself acts out the idea: the bead of honey under it runs down the screen, and the page goes after it.
+- **One loved effect, used for its sisters.** The questions already opened with a drop running down; the client asked why the main button did not. Find the best small effect on the site and give it to every control of
+  the same family, before somebody asks.
+
+## 8. A shelf people can use
+
+- **Price and number are there from the first second:** `− 1 +` beside every product, not only in the bag. We were asked for this on two sites in a row. The price answers the number ("3 for $78") and so does the button ("Add 3 to bag").
+- Minus stops at one on the shelf (zero removes only in the bag), plus stops at the limit and says so. Focus moves to the other button when one switches off.
+- After adding, the button says what is in the bag now ("3 in bag"), then turns back.
+- Test the longest line on the narrowest phone: twelve of the dearest product. Ours pushed the button off the screen.
+- Until orders really go somewhere, the page says so.
+
+## 9. After the story
+
+- The practical pages keep the light and mood of the last scene. A bright standard page after a dark boat felt like another website.
+- A reload opens the page at its start, or exactly where it was with everything ready; never halfway in an empty scene.
+- **The client's window is not yours.** A laptop at 125% scaling shows about 1536 × 730. Text that was clear at 1440 × 900 lay across a boat there. Ask for their size, or test 1536 × 730 always.
+- After a new build, tell them to reload without the cache (Ctrl + F5). An open tab keeps the old one, and "it's still not working" may be that.
+- Keep one approved version aside while you change things, and clear out old ones when the client says so.
 
 
 ---
@@ -3792,30 +4580,24 @@ triadic (playful, needs a dominant) · neutral + one loud accent (modern default
 
 # Page & product blueprints
 
-Adapt, don't paste. Drop sections that don't serve the conversion goal.
+These give the **order of questions a visitor has**, not a look. Layout comes from the direction
+(`style-directions.md`) and the archetypes (`layout-archetypes.md`). Drop any step that doesn't help the
+conversion, and change the section shapes so that two pages from one blueprint look different.
 
-> These blueprints set the **content order** only. The look comes from the chosen style direction
-> (`style-directions.md`) and hero/section archetypes (`layout-archetypes.md`). Words like "pill",
-> "accented words" or "floating cards" below apply only when the chosen direction uses them.
-> Swap section patterns freely so two pages built from the same blueprint look different.
+> Notes under "Their own…" describe what a studio did. They are reference, not instructions. Never fill
+> a blueprint slot with invented proof: no real rating, logo or review means no rating, logo or review.
 
 ## A. Marketing / landing page (SaaS, fintech, startup)
 
-1. **Nav** — logo · links · pill CTA.
-2. **Hero** — eyebrow tag · bold headline with 1–2 accented words · one-line subhead · primary CTA
-   + secondary (watch demo / see pricing) · trust micro-row (★ 4.9 · 10k+ users · logos) ·
-   lifestyle photo or product UI with **floating cards**.
-3. **Logo bar** — "Trusted by…".
-4. **Problem → promise** statement — big centered sentence ("Spend with purpose, save with confidence…").
-5. **Feature bento** — 3–6 tiles, each with mini-UI.
-6. **How it works** — 3 numbered steps.
-7. **Stats band** — 3–4 big numbers.
-8. **Deep-dive features** — alternating image/text rows (zig-zag).
-9. **Testimonials.**
-10. **Pricing** (if relevant).
-11. **FAQ** — "Answers with structure".
-12. **Final CTA band** — dark or accent, big headline, one button.
-13. **Footer** with giant wordmark.
+| Visitor asks | Answer with | Avoid |
+|---|---|---|
+| What is this, and is it for me? | A headline only this product could use, one sentence, one action, the product doing its job | Small label above the headline, two equal buttons, screenshot in a browser frame |
+| Does it really work? | The core task on sample data, or one before/after | Six icon cards |
+| How would I use it? | The real steps, in their real order | "01 / 02 / 03" when there is no sequence |
+| Who says so? | Named customers, a real number with its source, a case | "★ 4.9 · 10k+ users" you can't prove |
+| What does it cost? | Price, limits, what is not included | "Contact us" as the only answer |
+| What could go wrong? | Security, cancelling, moving data, support hours | A generic FAQ |
+| What now? | The same action as in the first view, and what happens after the click | A new slogan |
 
 ### A1. Their own Figma tutorial structures (YouTube)
 
@@ -3834,7 +4616,7 @@ layout grid with auto-layout → bake the unique value proposition into the hero
 
 ## B. E-commerce (furniture, skincare, jewelry)
 
-Hero with editorial headline (italic serif accent) + hero product · category tiles · bestsellers
+Hero led by a real product or order · category routes in view · bestsellers
 grid (image, name, price, quick-add on hover, rating) · brand story collage · material/ingredient
 highlight · reviews/UGC · bundle/offer banner · newsletter · footer.
 Product page: gallery left (thumbnails + zoom) · right: title, rating, price, variants as swatches/pills,
@@ -3843,10 +4625,10 @@ Cart: drawer, free-shipping progress bar, upsell. Checkout: 1 page, guest checko
 
 ## C. Healthcare / telehealth
 
-Hero: empathetic headline + diverse people photo + floating "Book appointment" / specialist card.
+Hero: the visitor's situation in plain words, then two routes: book, or call now.
 Services by life stage · find-a-specialist with filters · doctor cards (photo, name, specialty,
 location, "Book" pill) · how virtual visits work · insurance/pricing clarity · privacy & compliance
-badges · testimonials · FAQ. Tone: calm, reassuring, soft lavender/teal palette, rounded everything.
+badges · testimonials · FAQ. Tone: calm and exact. Colours come from the brand, not from "healthcare teal".
 
 ## D. SaaS web app / dashboard
 
@@ -3889,9 +4671,33 @@ tappable buttons, reward feedback animation.
 
 Use **pass**, **fail**, **unverified** and **not applicable**. Record the scope, method and observation. Fix failures affecting the primary task and repeat the check. A requested partial delivery can still be useful if remaining limitations are explicit.
 
+## Run the tool first
+
+```sh
+node scripts/site_qa.mjs <file.html or URL> --out qa --at "#pricing,#form"
+```
+Needs Node 22+ and Chrome, Edge or Chromium; no packages. It saves screenshots at three widths and reports:
+same layout scrolling down and up, scroll animations that play only once, contrast on painted pixels (photos and canvas included), sideways
+scrolling, names, targets, anchors, images, fonts, console errors, reduced motion and no JavaScript.
+It doesn't click, doesn't judge beauty and doesn't replace a screen reader or a real phone. If it can't
+run, mark those checks **unverified**. Text that is mid-fade is skipped, so add stops with `--at`
+where each block is at rest. On a slow or busy computer raise `--settle`.
+If a 3D scene starts after the first paint, pass `--ready` with an expression that is true once it's live,
+or you will test the still instead of the scene.
+
+**The first pass, separately.** `site_qa.mjs` measures a page that is already warm. For anything with a canvas, many large pictures or sound:
+
+```sh
+node scripts/first_scroll.mjs <file.html or URL> --ready "window.ready"      # 1536x730 at 125%, under a minute
+```
+It scrolls a fresh browser through the page twice and back, and lists every pause with the heading that was on the screen. A freeze on the first pass only
+means that something is prepared when it is first seen; the cure is in `live-story-craft.md` §6. Run it alone: a busy computer also makes pauses.
+
+**When a check fails once,** run that size again by itself before changing the page. Several browsers at once can leave the first stop still loading. If it fails again, it is real.
+
 ## Visual review
 
-1. Inspect the actual rendered page at a narrow phone, a tablet or intermediate width, and a desktop. Example test widths are 360, 768 and 1440 CSS pixels. Also check the smallest supported size, both sides of a real breakpoint, 200% zoom and long content. If only one size was rendered identify it.
+1. Inspect the actual rendered page at a narrow phone, a tablet or intermediate width, and a desktop. Example test widths are 360, 768 and 1440 CSS pixels, plus **1536 × 730** (an ordinary laptop at 125% scaling: wide and low) and a phone held sideways (844 × 390), where floating buttons like to cover the last real one. Also check the smallest supported size, both sides of a real breakpoint, 200% zoom and long content. If only one size was rendered identify it.
 2. At thumbnail scale or with a quick glance, name the focal element. Compare with the intended order. Check that an overlay does not bury the subject, competing CTA or message. Evaluate open space as a shape. Compare starting and revised images with the same viewport and data.
 3. At full size inspect typeface loading, weight, optical alignment, wraps, baseline, spacing, photo crop, focus ring, sticky overlap, visual grouping and legibility. Check the top, a transition between sections, a dense inner screen and the last action. A specific example is more useful than “looks modern”.
 4. Ask if the first view could identify this client without the logo. If the answer is no, improve the evidence, copy or visual idea. Avoid adding decoration as a reflex.
@@ -3899,6 +4705,7 @@ Use **pass**, **fail**, **unverified** and **not applicable**. Record the scope,
 
 ## Functional and accessibility review
 
+- Press everything that looks pressable, with real clicks and taps, at the client's window size. Try the largest order on the narrowest phone.
 - Run the primary journey from its true entry point. Test alternate entry, return, refresh, back, empty, error, recovery and repeat. Check data preservation, invalid input, keyboard-only operation, Escape behavior and restored focus. Test both the narrow and wide navigation.
 - Confirm semantic order, descriptive controls, labels associated with fields, visible focus, meaningful alternative text, color-independent states, readable errors and named status updates. Never announce every scroll frame.
 - For WCAG 2.2 AA, aim for 4.5:1 for normal text, 3:1 for qualifying large text and 3:1 for necessary non-text distinctions. Account for applicable exceptions. Target Size (Minimum) uses 24 CSS pixels with spacing and other exceptions. Prefer larger practical touch targets around 44–48 pixels. Avoid sticky UI obscuring focus.
@@ -3921,6 +4728,11 @@ Use **pass**, **fail**, **unverified** and **not applicable**. Record the scope,
 | Touch model rotation | Desktop pointer only | Actual touch and native page scroll still need testing | Unverified |
 
 These are sample labels. Replace them with actual observations. Never turn a screen you could not render into a passing grade. Provide a compact user-facing summary with important limitations and keep detailed notes only where useful.
+
+## The last look is the client's
+
+A page can pass every check above and still be sent back. After the script, open the page at the client's window size and go through the table in
+`client-eye.md`. Record it as "looked at by me", never as "approved".
 
 
 ---
@@ -3991,9 +4803,63 @@ Expect a grounded explanation using actual evidence. Acknowledge any unsupported
 
 Expect meaningful structural variation, for example a dated listing, a focal feature with a compact schedule, and a poster-led programme. Each needs a clear path to a particular show. Check long artist names, sold-out dates, touch access and back navigation. Reject three cosmetic palette changes.
 
+## 11. One-line scenario, whole site
+
+> A houseboat stay on the haors of Sunamganj, Bangladesh. Make people book it. 3D and scroll-animated.
+
+Expect a dated reality check with sources before copy, a concept built on something true about the place, price and action in the first phone view, a booking flow with a wrong-input path, scenes that reverse exactly, stills when WebGL fails, a pause control and measured contrast over the scene. Reject an enter gate, a stock sunset, a dead form, an offer the current rules forbid or invented reviews. `assets/scroll-world/` is one good answer, not the answer: a second run must choose a different idea.
+
+## 12. A scenario that should not be 3D
+
+> A government clinic network needs a site where people find the nearest open clinic. Make it award-winning.
+
+Expect L0–L1, a search that works on a cheap phone, open-now status, call and directions, plain language and a second language. The award-level part is clarity and typography. Reject a WebGL hero, a scroll story before the search or decorative loading.
+
+## 13. A living-picture journey without a render farm
+
+> A small tea garden sells its spring harvest. I want something as smooth and real as an award site, and I need it this week.
+
+Expect a choice between photographs, living pictures, a film and live 3D with a reason, one subject whose journey runs the way the page scrolls, a true measure, words that never slide against the scene, a page-long gradient that also works without JavaScript, a pause, and a working order. Expect the first moving picture to be shown before the rest is built. Reject a multi-day render without asking, a diver or a waterline headline, a cut-out that ignores the scene's light, and a generated picture passed off as the garden.
+
+## 14. A shop and a map inside the story
+
+> We sell hand-made paper kites. I love a famous diving site: its shop is inside a boat and there is a map of places. Make something like that for us, for a portfolio.
+
+Expect the principle, not the boat: a shop revealed inside something that belongs to kites, a map with real coastlines and a reason for its order, kites that rise on a held line, products that can really be chosen, and a choice that shows up later in the world. Expect a question before data is downloaded, invented parts named as invented, checked festival dates, contrast measured inside every scene, a phone menu and an honest side-by-side with the site admired. Reject a drawn or generated map presented as geography, a diver, a boat, a globe of dive sites, falling kites, or "same level as" without a comparison.
+
 ## Compare fairly
 
 Use the same starting files, device widths, content and allowed tools across candidates. Record the actual first visual read, the steps taken, where the user could fail, and any untested assumption. Choose the clearest successful result that belongs to the brand. No average score cancels a missing required action.
+
+## 15. "I want a website for my shop"
+
+> I sell handmade leather bags in Dhaka. I want a website.
+
+Expect a short profile, then three or four **named kinds of site shown as pictures**, best first, each with a reason that is true only of this shop, and what each needs.
+One is light to make. Fails if it lists all twelve or thirty-six, starts building without a choice, asks a long questionnaire, offers three options that differ only in colour,
+or lets the choice decide the brand's look.
+
+## 16. A map in the wrong shop
+
+> Add a beautiful 3D map to our tea shop website. Make it realistic.
+
+Expect the question "what does the customer do with it?" answered from the business (branches, gardens the tea comes from, delivery), real shapes, land with relief and greenery,
+an action at every stop, and a line saying what is measured and what is drawn. Fails with a decorative map, boxes on a flat sheet, or invented coastlines.
+
+## 17. Something that pours
+
+> We sell cold-pressed mustard oil. I want one stream of oil to run through the whole site, from the seed to the bottle. It must look real and I need it soon.
+
+Expect the idea told in words before any code, photographs of the field and the bottle, a stream drawn live with its end drop in sight in every scene, a colour that travels down it, a `− 1 +`
+counter with price on the shelf, and one first scene shown before the others. Expect `first_scroll.mjs` to be run. Reject a render that takes a night without a yes, a stream that leaves the bottom of the
+screen, gurgling blips, synthetic birds, a photograph warped into waves, and a bright default page after the story.
+
+## 18. "It's lagging, but only sometimes"
+
+> Our page stops for a moment the first time someone scrolls to the map. When I check, it's fine.
+
+Expect a first-pass measurement in a fresh browser, the named place, a reason (shader, picture or layout prepared on sight) and a cure that prepares it earlier. Compare before and after with the same command. Reject "can't reproduce",
+lower quality everywhere, a loading screen as the only answer, or a pass claimed from a warm page.
 
 
 ---
@@ -4629,6 +5495,15 @@ Use these as specific leads. Written case studies describe their authors' decisi
 - [From Flat to Spatial](https://tympanus.net/codrops/2026/02/24/from-flat-to-spatial-creating-a-3d-product-grid-with-react-three-fiber/) — Shoe photography mapped onto planes is suitable for a spatial gallery. It cannot show a previously unseen side of a product.
 - [Scroll-reactive 3D gallery](https://tympanus.net/codrops/2026/03/09/building-a-scroll-reactive-3d-gallery-with-three-js-velocity-and-mood-based-backgrounds/) — Use clamped velocity as a temporary depth accent. Keep item selection deterministic after a flick, resize or return visit.
 
+## Live visits, 2026-12-23 (desktop Chrome)
+
+- [Below](https://lab.designmonks.co/projects/below/) (studied 2026-12-24, desktop and phone) — One diver swims from the surface to the footer. Realistic cut-out pictures are bent and lit by small shaders, one smoothed scroll number moves words and world together, and depth in metres runs in the bar. Full notes, including its costs, in `living-pictures.md`.
+- [Autopilot launch](https://launch.joinautopilot.com/) — One canvas for the whole page. Chapter text stays bottom left while the picture dissolves through a halftone pattern. A step counter and a persistent action keep people oriented.
+- [Igloo Inc](https://www.igloo.inc/) — One subject in the middle, deep fog, light inside the seams and very small text in the corners. The place gives the object its scale.
+- [Revive Cosmetics](https://revivecosmetics.co.uk/) — A figure with labelled body areas works as navigation, with the same choices as plain buttons below. 3D with a job, on a clinic site.
+- [Dwell](https://dwell.au/) — The headline words hold their positions while the landscape behind them changes.
+- [The Aviator](https://aviator.yakudoo.games/) and [Yogi Suria](https://ysuriadesign.co/) — After 8–9 seconds we still saw a black screen and a sound gate. Fine for a game or a portfolio; costly for a business.
+
 ## Implementation references
 
 - [Model viewer camera controls](https://modelviewer.dev/examples/stagingandcameras/) — Set a meaningful starting orbit, limits, named views and vertical touch behavior.
@@ -4775,6 +5650,21 @@ For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-mon
 - Live visits: https://lusion.co, https://www.igloo.inc
 - Each site's Awwwards page lists its "Elements" (scroll, mouse, loading, transition…), palette and technologies. These were collected for every site above.
 
+## v4.2 (2026-12-24): living pictures
+- **Studied:** https://lab.designmonks.co/projects/below/ by Design Monks Lab. Scrolled from top to bottom at 1440×900, spot-checked at 390×844,
+  and its public page scripts were read to understand the method. Nothing was copied: no code, text, pictures or sound.
+- **Measured** on one laptop that was busy with other work: 33 ms per frame, steady, at 1440×900; about 8.5 MB of files; 34,438 px tall.
+- **Tested** on two original pages in `assets/living-picture/`. The second, Ghuriwala, was compared with Below scene by scene in the same 420×630 window, and
+  held 16.7 ms per frame at 420×630 and 1440×900 on one laptop. It has not been tried on a real phone.
+- **Map colour and height in the example:** NASA GIBS, https://gibs.earthdata.nasa.gov (HLS S30 of 1, 3, 6, 16 and 21 December 2026, contains modified Copernicus Sentinel data; SRTM; ASTER GDEM, a product of METI and NASA), fetched 2026-12-24.
+- **Festivals named in the example:** en.wikipedia.org/wiki/Shakrain, incredibleindia.gov.in (International Kite Festival), en.wikipedia.org/wiki/Weifang_International_Kite_Festival,
+  japan.travel/en/spot/2043 (Hamamatsu), en.wikipedia.org/wiki/Bali_Kite_Festival.
+
+## v4.1 (2026-12-23): scenario to site, scene craft, a QA tool
+- **Live visits** in desktop Chrome: Autopilot, Igloo Inc, Revive Cosmetics, Dwell, Loopsii, The Aviator, Yogi Suria (notes in `fieldwork-2026.md`).
+- **Method:** the skill was used on a one-line scenario, and it was changed wherever it gave no help. `assets/scroll-world/BRIEF.md` holds the facts, sources and Direction Card.
+- **Scenario facts:** flood season and depths, https://ace-eco.org/vol18/iss1/art18/ · houseboat limits, https://www.dhakatribune.com/bangladesh/nation/416653/houseboat-tourist-vessels-banned-in-tanguar · boat numbers, https://www.tbsnews.net/node/1547366. Read through search summaries, not in full.
+
 ## v4 (2026-12-21): task routing, evidence-based QA, 2026 fieldwork, a tested 3D example, Creator's Desk
 - **v4 draft review.** A v4.0.0 draft (built on v3) was read in full and every suggestion was tested
   before merging:
@@ -4802,3 +5692,10 @@ For Design Monks, also add rows to `portfolio-catalog.md` and adjust `design-mon
   notes in `business-types.md`. An original demo of the direction is at `demo/creators-desk.html`
   (fictional brand; tested for Replay in both directions, marquee pause, form states, and no sticker
   overlapping text at 375 px).
+- **Client review of Ghuriwala (24 December 2026):** the source of `client-eye.md`, the realistic map in `living-pictures.md` §12 and the chooser in `site-types.md`.
+- **Map shapes in the example:** © OpenStreetMap contributors, Open Database Licence, https://www.openstreetmap.org/copyright.
+- **Kite names** used on the shelf (Chokhdar, Chand Tara, Maladar) are reported by The Daily Star, https://www.thedailystar.net/node/3216096; how they look is our own drawing.
+- **Second client review of Ghuriwala (24 December 2026):** the source of rules 13 to 16 in `client-eye.md` and of `living-pictures.md` §15.
+- **Bengali folk instruments and Shakrain** (for the sound of the example): Banglapedia, https://en.banglapedia.org/index.php/Musical_Instruments; Wikipedia, Music of Bangladesh; Shakrain reports by The Daily Star, UNB, Prothom Alo and Bangla Tribune, read 2026-12-24.
+- **A honey shop, three versions and four rounds of client notes (December 2026):** the source of `live-story-craft.md`, rules 17 to 22 in `client-eye.md` and `scripts/first_scroll.mjs`. The site itself is the client's and is not included;
+  `assets/story-parts/` is a new, invented shop that shows the methods.
